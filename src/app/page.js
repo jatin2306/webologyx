@@ -1,6 +1,9 @@
 "use client";
 
 import Hero from "@/components/Hero";
+import TrustedByBar from "@/components/TrustedByBar";
+import ServicePicker from "@/components/ServicePicker";
+import FeaturedWork from "@/components/FeaturedWork";
 import HomeScrollReveal from "@/components/HomeScrollReveal";
 import FeaturedClients from "@/components/FeaturedClients";
 import HeroSection from "@/components/HeroSection";
@@ -18,6 +21,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <TrustedByBar />
+      <ServicePicker />
+      <FeaturedWork />
 
       <HomeScrollReveal>
         <FeaturedClients />

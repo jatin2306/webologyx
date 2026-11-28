@@ -75,10 +75,20 @@ export default function Hero() {
     hero.addEventListener("pointermove", onMove);
     hero.addEventListener("pointerleave", onLeave);
 
+    const onScroll = () => {
+      play.classList.toggle("is-away", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
     const draw = () => {
       items.forEach((item) => {
-        const { x, y } = item.body.position;
-        item.el.style.transform = `translate(${x - item.w / 2}px, ${y - item.h / 2}px) rotate(${item.body.angle}rad)`;
+        if (item.body.isSleeping && item.settled) return;
+        const x = Math.round(item.body.position.x - item.w / 2);
+        const y = Math.round(item.body.position.y - item.h / 2);
+        const angle = Math.round(item.body.angle * 1000) / 1000;
+        item.el.style.transform = `translate(${x}px, ${y}px) rotate(${angle}rad)`;
+        item.settled = item.body.isSleeping;
       });
     };
 
@@ -102,11 +112,27 @@ export default function Hero() {
       const world = engine.world;
       const wall = { isStatic: true };
       const floorTop = height - 14;
-      Matter.Composite.add(world, [
+      const walls = [
         Matter.Bodies.rectangle(width / 2, floorTop + 40, width * 3, 80, wall),
         Matter.Bodies.rectangle(-40, height / 2, 80, height * 4, wall),
         Matter.Bodies.rectangle(width + 40, height / 2, 80, height * 4, wall),
-      ]);
+      ];
+      const actions = hero.querySelector(".wx-actions");
+      if (actions) {
+        const playRect = play.getBoundingClientRect();
+        const box = actions.getBoundingClientRect();
+        const gap = 48;
+        walls.push(
+          Matter.Bodies.rectangle(
+            box.left - playRect.left + box.width / 2,
+            box.top - playRect.top + box.height / 2,
+            box.width + gap * 2,
+            box.height + gap * 2,
+            { ...wall, friction: 1, restitution: 0 }
+          )
+        );
+      }
+      Matter.Composite.add(world, walls);
 
       items = chipRefs.current.filter(Boolean).map((el, index) => {
         const w = el.offsetWidth;
@@ -114,11 +140,11 @@ export default function Hero() {
         const x = w / 2 + Math.random() * Math.max(width - w, 1);
         const y = -h - index * (reduce ? 10 : 110) - Math.random() * 60;
         const options = {
-          restitution: 0.15,
-          friction: 0.6,
-          frictionAir: 0.008,
+          restitution: 0.02,
+          friction: 0.9,
+          frictionAir: 0.02,
           density: 0.002,
-          sleepThreshold: 40,
+          sleepThreshold: 20,
           angle: (Math.random() - 0.5) * 0.22,
         };
         const body = el.classList.contains("wx-b")
@@ -180,6 +206,7 @@ export default function Hero() {
       window.clearTimeout(resizeTimer);
       observer.disconnect();
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
       hero.removeEventListener("pointermove", onMove);
       hero.removeEventListener("pointerleave", onLeave);
       if (engine && Matter) Matter.Engine.clear(engine);

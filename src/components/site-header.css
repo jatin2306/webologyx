@@ -1,6 +1,7 @@
 /* Site header — MindInventory-inspired (Webologyx brand) */
 
 .site-header {
+  --site-header-h: 4.25rem;
   position: fixed;
   top: 0;
   left: 0;
@@ -26,9 +27,34 @@
 }
 
 .site-header--scrolled {
+  --site-header-h: 3.4rem;
   background: rgba(255, 255, 255, 0.94);
   border-bottom-color: transparent;
   box-shadow: 0 12px 30px -18px rgba(22, 50, 92, 0.45);
+}
+
+.site-header--scrolled .brand-lockup-mark {
+  height: 1.8rem;
+}
+
+@media (min-width: 640px) {
+  .site-header--scrolled .brand-lockup-mark {
+    height: 2.15rem;
+  }
+}
+
+.site-header--scrolled .site-header-link {
+  padding: 0.28rem 0.5rem;
+}
+
+.site-header--scrolled .site-header-btn-outline,
+.site-header--scrolled .site-header-btn-gradient {
+  height: 2.05rem;
+}
+
+.site-header--scrolled .site-header-btn-orb {
+  width: 1.45rem;
+  height: 1.45rem;
 }
 
 .site-header-bar {
@@ -40,8 +66,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: var(--dp-nav-bar-h);
+  min-height: var(--site-header-h);
   padding: 0.35rem 0;
+  transition: min-height 0.25s ease, padding 0.25s ease;
 }
 
 .site-header-nav {
@@ -266,7 +293,7 @@
   border: 1px solid rgba(36, 108, 216, 0.16);
   border-radius: 9999px;
   background: #e8f1fc;
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s ease, border-color 0.3s ease;
+  transition: height 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s ease, border-color 0.3s ease;
   white-space: nowrap;
 }
 
@@ -290,7 +317,7 @@
   background: #246cd8;
   color: #ffffff;
   box-shadow: 0 8px 20px -12px rgba(36, 108, 216, 0.9);
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease, background 0.3s ease;
+  transition: height 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease, background 0.3s ease;
   white-space: nowrap;
   cursor: pointer;
 }

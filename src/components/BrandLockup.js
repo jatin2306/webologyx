@@ -12,8 +12,8 @@ export default function BrandLockup({ className = "", ...props }) {
       <img
         src="/images/logo-wordmark.png"
         alt=""
-        width={284}
-        height={56}
+        width={901}
+        height={155}
         className="brand-lockup-mark"
         draggable="false"
       />

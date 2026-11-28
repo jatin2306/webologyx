@@ -1,0 +1,133 @@
+.nav-mega-panel--bento {
+  margin: 8px 18px 0;
+  border: 1px solid #e4edf8;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 22px 50px -28px rgba(22, 50, 92, 0.45);
+  overflow: hidden;
+}
+
+.nav-mega-panel--bento .nav-mega-panel-inner {
+  padding: 12px;
+}
+
+.nav-bento {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.nav-bento-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100%;
+  padding: 22px 20px 18px;
+  border-radius: 16px;
+  background: #16325c;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-bento-spark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #e8f1fc;
+  color: #246cd8;
+}
+
+.nav-bento-feature strong {
+  margin-top: 22px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.nav-bento-feature p {
+  margin: 8px 0 0;
+  max-width: 14em;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.nav-bento-explore {
+  margin-top: auto;
+  padding-top: 28px;
+  color: #8eb6ef;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-bento-feature:hover .nav-bento-explore {
+  color: #ffffff;
+}
+
+.nav-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+  padding: 6px 8px;
+}
+
+.nav-bento-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px 8px;
+  border-radius: 12px;
+  color: #16325c;
+  text-decoration: none;
+}
+
+.nav-bento-item:hover {
+  background: #f4f8fd;
+}
+
+.nav-bento-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #e8f1fc;
+  color: #246cd8;
+}
+
+.nav-bento-label,
+.nav-bento-desc {
+  display: block;
+}
+
+.nav-bento-label {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.nav-bento-desc {
+  margin-top: 2px;
+  color: #5c6b7c;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+@media (max-width: 800px) {
+  .nav-mega-panel--bento {
+    margin: 8px 10px 0;
+  }
+
+  .nav-bento {
+    grid-template-columns: 1fr;
+  }
+}

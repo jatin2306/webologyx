@@ -255,7 +255,7 @@ export default function Navbar() {
         className={`lg:hidden fixed inset-0 z-40 transition-opacity duration-300 ${
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
-        style={{ top: "var(--dp-nav-bar-h)" }}
+        style={{ top: scrolled ? "3.4rem" : "var(--dp-nav-bar-h)" }}
       >
         <div
           className="absolute inset-0 bg-[var(--color-text)]/20 backdrop-blur-sm"

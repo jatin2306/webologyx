@@ -1,10 +1,10 @@
-/** Public site identity. Contact and social URLs stay on the live accounts. */
-export const siteUrl = "https://www.logiclume.com";
+/** Public site identity. */
+export const siteUrl = "https://webologyx.com";
 export const brandName = "Webologyx Technologies";
 export const brandShort = "Webologyx";
-export const contactEmail = "info@logiclume.com";
+export const contactEmail = "info@webologyx.com";
 
 export const socialLinks = [
-  "https://www.linkedin.com/company/logic-lume",
-  "https://www.instagram.com/logiclume/",
+  "https://www.linkedin.com/company/webologyx",
+  "https://www.instagram.com/webologyx/",
 ];

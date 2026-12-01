@@ -21,7 +21,7 @@ const navLinks = [
 ];
 
 const sectionIds = ["home", "services", "industries", "about", "team", "testimonials"];
-const CONTACT_DISMISS_KEY = "logiclume-landing-contact-dismissed";
+const CONTACT_DISMISS_KEY = "webologyx-landing-contact-dismissed";
 
 function contactAlreadyDismissed() {
   try {

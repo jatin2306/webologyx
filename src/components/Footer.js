@@ -50,12 +50,12 @@ const companyLinks = [
 
 const socialLinks = [
   {
-    href: "https://www.linkedin.com/company/logic-lume",
+    href: "https://www.linkedin.com/company/webologyx",
     icon: FaLinkedinIn,
     label: "LinkedIn",
   },
   {
-    href: "https://www.instagram.com/logiclume/",
+    href: "https://www.instagram.com/webologyx/",
     icon: FaInstagram,
     label: "Instagram",
   },

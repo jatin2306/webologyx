@@ -13,7 +13,7 @@ const routes = [
 ];
 
 export default function sitemap() {
-  const lastModified = new Date("2026-11-24");
+  const lastModified = new Date("2026-12-02");
 
   return routes.map((route) => ({
     url: `${siteUrl}${route.path === "/" ? "/" : route.path}`,

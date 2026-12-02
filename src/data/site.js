@@ -1,5 +1,5 @@
 /** Public site identity. */
-export const siteUrl = "https://webologyx.com";
+export const siteUrl = "https://www.webologyx.com";
 export const brandName = "Webologyx Technologies";
 export const brandShort = "Webologyx";
 export const contactEmail = "info@webologyx.com";

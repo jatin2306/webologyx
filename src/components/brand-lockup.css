@@ -9,13 +9,13 @@
 
 .brand-lockup-mark {
   display: block;
-  height: 2.15rem;
+  height: 1.7rem;
   width: auto;
   transition: height 0.25s ease;
 }
 
 @media (min-width: 640px) {
   .brand-lockup-mark {
-    height: 2.65rem;
+    height: 1.95rem;
   }
 }

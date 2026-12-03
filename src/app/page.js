@@ -1,5 +1,3 @@
-"use client";
-
 import Hero from "@/components/Hero";
 import TrustedByBar from "@/components/TrustedByBar";
 import ServicePicker from "@/components/ServicePicker";

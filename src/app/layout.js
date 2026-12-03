@@ -27,7 +27,7 @@ const ogImage = {
 };
 
 export const metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL("https://www.webologyx.com"),
   title: {
     default: "Webologyx Technologies | Web & App Development Company",
     template: "%s | Webologyx Technologies",
@@ -53,7 +53,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteUrl,
+    url: "https://www.webologyx.com",
     siteName: brandName,
     title: "Webologyx Technologies | Web & App Development Company",
     description:

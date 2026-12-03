@@ -1,5 +1,9 @@
+import { brandName } from "@/data/site";
+import "../privacy-policy/privacy.css";
+
 export const metadata = {
-  robots: { index: false, follow: true },
+  title: "About Us Has Moved",
+  description: `The ${brandName} about page now lives at /about-us. Follow the link to read about our team and how we build software.`,
   alternates: { canonical: "/about-us" },
 };
 

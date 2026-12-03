@@ -1,15 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import SiteContainer from "./SiteContainer";
 import PortfolioWorkCard from "./PortfolioWorkCard";
-import { PortfolioWorkGridSkeleton } from "./PortfolioWorkCardSkeleton";
 import PortfolioViewFilterTabs from "./PortfolioViewFilterTabs";
 import Button from "./Button";
 import {
+  getPortfolioPageProjects,
   portfolioFilters,
   portfolioServiceFilters,
   projectMatchesIndustryFilter,
@@ -24,70 +24,39 @@ import {
 import "./portfolio-page.css";
 
 const industryFilters = portfolioFilters.filter((f) => f.id !== "all");
-const GRID_LOAD_MIN_MS = 320;
-const SKELETON_COUNT = 8;
-
 /** Real client work — same set the homepage treats as best projects, not sample cards. */
 function isBestProject(project) {
   if (project.featuredTier === "flagship" || project.featuredTier === "spotlight") return true;
   return typeof project.imageSrc === "string" && project.imageSrc.startsWith("/images/");
 }
 
-export default function PortfolioPageContent() {
+/**
+ * Rendered on the server (static export): filters come from the route segments and
+ * the project list is computed synchronously, so crawlers get the full page.
+ */
+export default function PortfolioPageContent({ segments }) {
   const router = useRouter();
-  const params = useParams();
-  const searchParams = useSearchParams();
-  const [filters, setFilters] = useState(defaultPortfolioFilterState);
-  const [allProjects, setAllProjects] = useState(null);
-  const [gridLoading, setGridLoading] = useState(true);
+  const filters = useMemo(() => parsePortfolioPathSegments(segments), [segments]);
+  const allProjects = useMemo(() => getPortfolioPageProjects(), []);
 
-  const segments = params?.segments;
-
+  // Legacy ?category= / ?capability= / ?view= links redirect to the path URLs.
   useEffect(() => {
-    if (searchParams.toString()) {
-      const legacy = parsePortfolioFiltersFromSearchParams(searchParams);
-      const target = portfolioPathWithFilters(legacy);
-      router.replace(target, { scroll: false });
-      return;
-    }
-    setFilters(parsePortfolioPathSegments(segments));
-  }, [segments, searchParams, router]);
-
-  useEffect(() => {
-    let cancelled = false;
-    const started = performance.now();
-
-    async function loadCatalog() {
-      setGridLoading(true);
-      const { getPortfolioPageProjects } = await import("@/data/portfolioProjects");
-      const list = getPortfolioPageProjects();
-      const elapsed = performance.now() - started;
-      const wait = Math.max(0, GRID_LOAD_MIN_MS - elapsed);
-      await new Promise((r) => setTimeout(r, wait));
-      if (!cancelled) {
-        setAllProjects(list);
-        setGridLoading(false);
-      }
-    }
-
-    loadCatalog();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    const query = new URLSearchParams(window.location.search);
+    const legacy = parsePortfolioFiltersFromSearchParams(query);
+    if (legacy.viewMode === defaultPortfolioFilterState.viewMode) return;
+    router.replace(portfolioPathWithFilters(legacy), { scroll: false });
+  }, [router]);
 
   const { viewMode, industryFilter, serviceFilter } = filters;
 
   const pushFilters = useCallback(
     (next) => {
-      setFilters(next);
       router.push(portfolioPathWithFilters(next), { scroll: false });
     },
     [router]
   );
 
   const projects = useMemo(() => {
-    if (!allProjects) return [];
     let list = allProjects.filter(isBestProject);
     if (viewMode === "industries" && industryFilter !== "all") {
       list = list.filter((p) => projectMatchesIndustryFilter(p, industryFilter));
@@ -98,8 +67,6 @@ export default function PortfolioPageContent() {
     return list;
   }, [allProjects, viewMode, industryFilter, serviceFilter]);
 
-  const totalCount = allProjects?.length ?? 0;
-
   const activeIndustryLabel =
     industryFilter === "all"
       ? "All industries"
@@ -109,7 +76,6 @@ export default function PortfolioPageContent() {
     portfolioServiceFilters.find((f) => f.id === serviceFilter)?.label ?? "All capabilities";
 
   const showFilterHeading =
-    !gridLoading &&
     ((viewMode === "industries" && industryFilter !== "all") ||
       (viewMode === "services" && serviceFilter !== "all"));
 
@@ -126,13 +92,7 @@ export default function PortfolioPageContent() {
               Our Best <span className="portfolio-work-title-accent">Projects</span>
             </h1>
             <p className="portfolio-work-lead">
-              {totalCount > 0 ? (
-                <>
-                  Selected client products and platforms, from healthcare and fintech to real estate and AI.
-                </>
-              ) : (
-                <>Loading our best projects…</>
-              )}
+              Selected client products and platforms, from healthcare and fintech to real estate and AI.
             </p>
           </SiteContainer>
         </section>
@@ -176,9 +136,7 @@ export default function PortfolioPageContent() {
               Showing <strong>{filterHeadingLabel}</strong>
             </p>
           ) : null}
-          {gridLoading ? (
-            <PortfolioWorkGridSkeleton count={SKELETON_COUNT} pair />
-          ) : projects.length === 0 ? (
+          {projects.length === 0 ? (
             <p className="portfolio-work-empty">
               Nothing matched that filter. Try &ldquo;All projects&rdquo; or another option.
             </p>

@@ -1,3 +1,4 @@
+import { portfolioFilters, portfolioServiceFilters } from "@/data/portfolioFilterConfig";
 import { siteUrl } from "@/data/site";
 
 export const dynamic = "force-static";
@@ -10,6 +11,17 @@ const routes = [
   { path: "/book-a-call", priority: 0.7, changeFrequency: "monthly" },
   { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly" },
+  // Filtered work pages that canonicalize to themselves.
+  ...portfolioFilters
+    .filter((filter) => filter.id !== "all")
+    .map((filter) => ({ path: `/work/${filter.id}`, priority: 0.5, changeFrequency: "monthly" })),
+  ...portfolioServiceFilters
+    .filter((filter) => filter.id !== "all")
+    .map((filter) => ({
+      path: `/work/capabilities/${filter.id}`,
+      priority: 0.5,
+      changeFrequency: "monthly",
+    })),
 ];
 
 export default function sitemap() {

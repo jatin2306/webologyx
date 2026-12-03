@@ -235,7 +235,7 @@ export default function Hero() {
           AI-first software company
         </p>
         <h1>
-          Whatever you need
+          Whatever you need{" "}
           <br />
           built, <em>we ship it</em>
         </h1>

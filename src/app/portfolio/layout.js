@@ -1,5 +1,9 @@
+import { brandName } from "@/data/site";
+import "../privacy-policy/privacy.css";
+
 export const metadata = {
-  robots: { index: false, follow: true },
+  title: "Portfolio Has Moved",
+  description: `The ${brandName} portfolio now lives at /work. Follow the link to browse our best projects.`,
   alternates: { canonical: "/work" },
 };
 

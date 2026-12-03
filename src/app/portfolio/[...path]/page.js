@@ -18,10 +18,16 @@ export function generateStaticParams() {
   ];
 }
 
-export const metadata = {
-  robots: { index: false, follow: true },
-  alternates: { canonical: "/work" },
-};
+export async function generateMetadata({ params }) {
+  const { path } = await params;
+  const target = `/work/${path.join("/")}`;
+
+  return {
+    title: `Portfolio Moved: ${path.join(" / ")}`,
+    description: `This portfolio page now lives at ${target}. Follow the link to see these projects.`,
+    alternates: { canonical: target },
+  };
+}
 
 export default function PortfolioPathPage() {
   return <PortfolioPathRedirect />;

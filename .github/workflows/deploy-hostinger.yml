@@ -33,6 +33,8 @@ jobs:
           echo "Checking ${{ secrets.FTP_SERVER }}:21 ..."
           nc -zv -w 10 "${{ secrets.FTP_SERVER }}" 21
 
+      # timeout is milliseconds. Hostinger drops the control socket on slow
+      # large-file uploads, so retries resume from the sync state.
       - name: Upload build to Hostinger (attempt 1)
         id: deploy1
         continue-on-error: true
@@ -44,19 +46,18 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./out/
-          # Main FTP user home is /home/u618546808 — live site is under domains.
           server-dir: ./domains/webologyx.com/public_html/
-          # Ignore the stale Nov 25 sync state that references missing folders.
           state-name: .ftp-deploy-sync-state-v3.json
-          timeout: 600
+          timeout: 600000
           log-level: verbose
 
-      - name: Wait before retry
+      - name: Wait before retry 2
         if: steps.deploy1.outcome == 'failure'
-        run: sleep 30
+        run: sleep 45
 
       - name: Upload build to Hostinger (attempt 2)
         id: deploy2
+        continue-on-error: true
         if: steps.deploy1.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -68,5 +69,25 @@ jobs:
           local-dir: ./out/
           server-dir: ./domains/webologyx.com/public_html/
           state-name: .ftp-deploy-sync-state-v3.json
-          timeout: 600
+          timeout: 600000
+          log-level: verbose
+
+      - name: Wait before retry 3
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload build to Hostinger (attempt 3)
+        id: deploy3
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: ./out/
+          server-dir: ./domains/webologyx.com/public_html/
+          state-name: .ftp-deploy-sync-state-v3.json
+          timeout: 600000
           log-level: verbose

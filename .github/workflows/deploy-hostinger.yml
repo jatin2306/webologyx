@@ -40,9 +40,9 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: ./out/
-          # Hostinger serves webologyx.com from domains/webologyx.com/public_html
-          # (relative to the FTP login folder).
-          server-dir: ./domains/webologyx.com/public_html/
+          # The FTP login folder is domains/webologyx.com, so public_html here is
+          # the live webologyx.com folder.
+          server-dir: ./public_html/
           timeout: 180
           log-level: verbose
 
@@ -63,6 +63,6 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: ./out/
-          server-dir: ./domains/webologyx.com/public_html/
+          server-dir: ./public_html/
           timeout: 180
           log-level: verbose

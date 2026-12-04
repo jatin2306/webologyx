@@ -28,7 +28,9 @@ jobs:
       - name: Build static site (outputs ./out)
         run: npm run build
 
-      - name: Upload build to Hostinger
+      - name: Upload build to Hostinger (attempt 1)
+        id: deploy1
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -41,3 +43,26 @@ jobs:
           # Hostinger serves webologyx.com from domains/webologyx.com/public_html
           # (relative to the FTP login folder).
           server-dir: ./domains/webologyx.com/public_html/
+          timeout: 180
+          log-level: verbose
+
+      # The FTPS connection sometimes drops mid-upload (ECONNRESET).
+      # Retry once; files already uploaded are skipped by the sync state.
+      - name: Wait before retry
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Upload build to Hostinger (attempt 2)
+        id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./out/
+          server-dir: ./domains/webologyx.com/public_html/
+          timeout: 180
+          log-level: verbose

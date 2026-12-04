@@ -28,6 +28,11 @@ jobs:
       - name: Build static site (outputs ./out)
         run: npm run build
 
+      - name: Check FTP port is reachable
+        run: |
+          echo "Checking ${{ secrets.FTP_SERVER }}:21 ..."
+          nc -zv -w 10 "${{ secrets.FTP_SERVER }}" 21
+
       - name: Upload build to Hostinger (attempt 1)
         id: deploy1
         continue-on-error: true
@@ -36,18 +41,16 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          # Use "ftp" instead if the TLS connection is refused.
-          protocol: ftps
+          # Plain FTP — FTPS times out from GitHub runners against this host.
+          protocol: ftp
           port: 21
           local-dir: ./out/
-          # The FTP login folder is the live webologyx.com folder (domains/webologyx.com/public_html),
-          # so upload straight into it.
+          # FTP login folder is the live site root (domains/webologyx.com/public_html).
           server-dir: ./
-          timeout: 180
+          timeout: 600
           log-level: verbose
 
-      # The FTPS connection sometimes drops mid-upload (ECONNRESET).
-      # Retry once; files already uploaded are skipped by the sync state.
+      # Retry once if the first upload drops (ECONNRESET / timeout).
       - name: Wait before retry
         if: steps.deploy1.outcome == 'failure'
         run: sleep 30
@@ -60,9 +63,9 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
+          protocol: ftp
           port: 21
           local-dir: ./out/
           server-dir: ./
-          timeout: 180
+          timeout: 600
           log-level: verbose

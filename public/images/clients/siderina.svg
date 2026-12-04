@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 113 40" width="113" height="40" role="img" aria-label="Siderina">
+  <rect x="0" y="6" width="28" height="28" rx="8" fill="#e11d74"/>
+  <circle cx="14" cy="20" r="7.5" fill="#fff"/>
+  <circle cx="17.5" cy="17.5" r="6.5" fill="#e11d74"/>
+  <text x="36" y="27" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#1b2a41" textLength="75" lengthAdjust="spacingAndGlyphs">Siderina</text>
+</svg>

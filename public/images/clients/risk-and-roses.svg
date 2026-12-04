@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" width="160" height="40" role="img" aria-label="Risk &amp; Roses">
+  <rect x="0" y="6" width="28" height="28" rx="8" fill="#be123c"/>
+  <circle cx="14" cy="20" r="7.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <circle cx="14" cy="20" r="4" fill="none" stroke="#fff" stroke-width="1.8"/>
+  <circle cx="14" cy="20" r="1.4" fill="#fff"/>
+  <text x="36" y="27" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#1b2a41" textLength="122" lengthAdjust="spacingAndGlyphs">Risk &amp; Roses</text>
+</svg>

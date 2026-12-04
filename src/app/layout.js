@@ -20,9 +20,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 const ogImage = {
-  url: "/images/logo-mark.png",
-  width: 740,
-  height: 301,
+  url: "/images/logo-wordmark.png",
+  width: 901,
+  height: 155,
   alt: "Webologyx Technologies",
 };
 
@@ -66,7 +66,7 @@ export const metadata = {
     title: "WebologyX | Technology & Software Development Company",
     description:
       "Custom software, web development and digital solutions.",
-    images: ["/images/logo-mark.png"],
+    images: ["/images/logo-wordmark.png"],
   },
   robots: {
     index: true,
@@ -90,9 +90,9 @@ export default function RootLayout({ children }) {
         url: `${siteUrl}/`,
         logo: {
           "@type": "ImageObject",
-          url: `${siteUrl}/images/logo-mark.png`,
+          url: `${siteUrl}/images/logo-wordmark.png`,
         },
-        image: `${siteUrl}/images/logo-mark.png`,
+        image: `${siteUrl}/images/logo-wordmark.png`,
         description:
           "Technology company providing software development and digital solutions.",
         slogan: "Product engineering for startups and enterprises.",

@@ -38,8 +38,6 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: ./out/
-          # Hostinger serves the main domain from public_html.
-          server-dir: ./public_html/
-          # Wipe server-dir and upload the full build each time. Incremental sync
-          # breaks whenever files on the server are changed outside this workflow.
-          dangerous-clean-slate: true
+          # Hostinger serves webologyx.com from domains/webologyx.com/public_html
+          # (relative to the FTP login folder).
+          server-dir: ./domains/webologyx.com/public_html/

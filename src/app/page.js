@@ -2,18 +2,19 @@ import Hero from "@/components/Hero";
 import TrustedByBar from "@/components/TrustedByBar";
 import ServicePicker from "@/components/ServicePicker";
 import FeaturedWork from "@/components/FeaturedWork";
-import HomeScrollReveal from "@/components/HomeScrollReveal";
-import FeaturedClients from "@/components/FeaturedClients";
-import HeroSection from "@/components/HeroSection";
-import FeaturedServices from "@/components/FeaturedServices";
-import HomeServices from "@/components/Services";
-import IndustriesSection from "@/components/IndustriesSection";
-import ProcessSection from "@/components/ProcessSection";
-import CTABanner from "@/components/CTABanner";
-import PortfolioSection from "@/components/PortfolioSection";
-import TeamMembers from "@/components/TeamMember";
-import AwardsSection from "@/components/AwardsSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
+import HomeAfterWork from "@/components/HomeAfterWork";
+// import HomeScrollReveal from "@/components/HomeScrollReveal";
+// import FeaturedClients from "@/components/FeaturedClients";
+// import HeroSection from "@/components/HeroSection";
+// import FeaturedServices from "@/components/FeaturedServices";
+// import HomeServices from "@/components/Services";
+// import IndustriesSection from "@/components/IndustriesSection";
+// import ProcessSection from "@/components/ProcessSection";
+// import CTABanner from "@/components/CTABanner";
+// import PortfolioSection from "@/components/PortfolioSection";
+// import TeamMembers from "@/components/TeamMember";
+// import AwardsSection from "@/components/AwardsSection";
+// import TestimonialsSection from "@/components/TestimonialsSection";
 
 export default function Home() {
   return (
@@ -22,7 +23,9 @@ export default function Home() {
       <TrustedByBar />
       <ServicePicker />
       <FeaturedWork />
+      <HomeAfterWork />
 
+      {/*
       <HomeScrollReveal>
         <FeaturedClients />
       </HomeScrollReveal>
@@ -75,6 +78,7 @@ export default function Home() {
           <TestimonialsSection />
         </section>
       </HomeScrollReveal>
+      */}
     </>
   );
 }

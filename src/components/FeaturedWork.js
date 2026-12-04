@@ -20,22 +20,27 @@ const featured = [
     result: "42% faster reporting",
     tags: ["Web platform", "Fintech"],
     visual: "chart",
+    image: "/images/work/first-rewards.jpg",
   },
   {
     id: "altuwell",
-    category: "Healthcare app",
+    name: "Sideria",
+    href: "/work",
+    category: "Clinic management",
     description: "Patient booking and records app for clinics.",
     result: "30k+ patients onboarded",
     tags: ["Mobile app", "Healthcare"],
     visual: "phones",
+    image: "/images/work/altuwell.jpg",
   },
   {
     id: "shopwise",
-    category: "E-commerce",
-    description: "Custom storefront with AI product search.",
+    category: "Gift cards & rewards",
+    description: "A platform to buy gift cards, browse offers, and earn rewards.",
     result: "+38% conversions",
-    tags: ["E-commerce", "AI"],
+    tags: ["E-commerce", "Rewards"],
     visual: "panels",
+    image: "/images/work/shopwise.jpg",
   },
 ];
 
@@ -45,18 +50,26 @@ const projects = featured
     if (!project) return null;
     return {
       index: String(index + 1).padStart(2, "0"),
-      name: project.title,
+      name: item.name || project.title,
       category: item.category,
       description: item.description,
       tags: item.tags,
       result: item.result,
-      href: project.url || "/work",
+      href: item.href || project.url || "/work",
       visual: item.visual,
+      image: item.image,
     };
   })
   .filter(Boolean);
 
-function WorkVisual({ type }) {
+function WorkVisual({ type, image, name }) {
+  if (image) {
+    return (
+      <div className="work-feat-visual work-feat-visual-photo">
+        <img src={image} alt={`${name} project`} />
+      </div>
+    );
+  }
   if (type === "chart") {
     return (
       <div className="work-feat-visual work-feat-visual-chart" aria-hidden="true">
@@ -120,7 +133,7 @@ export default function FeaturedWork() {
               className={`work-feat-row${index % 2 === 1 ? " is-flip" : ""}`}
             >
               <div className="work-feat-media">
-                <WorkVisual type={project.visual} />
+                <WorkVisual type={project.visual} image={project.image} name={project.name} />
               </div>
               <div className="work-feat-body">
                 <p className="work-feat-meta">
@@ -134,10 +147,17 @@ export default function FeaturedWork() {
                   ))}
                 </div>
                 <p className="work-feat-result">{project.result}</p>
-                <a href={project.href} className="work-feat-link" target="_blank" rel="noreferrer">
-                  Case study
-                  <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
-                </a>
+                {project.href.startsWith("/") ? (
+                  <Link href={project.href} className="work-feat-link">
+                    Case study
+                    <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <a href={project.href} className="work-feat-link" target="_blank" rel="noreferrer">
+                    Case study
+                    <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </article>
           ))}

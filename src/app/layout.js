@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CookieConsent from "../components/CookieConsent";
 import AnalyticsGate from "../components/AnalyticsGate";
-import { brandName, brandShort, contactEmail, siteUrl, socialLinks } from "@/data/site";
+import { brandName, brandShort, contactEmail, siteUrl } from "@/data/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -29,19 +29,20 @@ const ogImage = {
 export const metadata = {
   metadataBase: new URL("https://www.webologyx.com"),
   title: {
-    default: "Webologyx Technologies | Web & App Development Company",
-    template: "%s | Webologyx Technologies",
+    default: "WebologyX | Technology & Software Development Company",
+    template: "%s | WebologyX",
   },
   description:
-    "Webologyx Technologies is a web and app development company building websites, mobile apps, and custom software for startups and enterprises.",
+    "WebologyX is a technology and software development company delivering custom web development, mobile applications, UI/UX design, SaaS platforms and digital solutions.",
   keywords: [
-    "Webologyx Technologies",
-    "Webologyx",
-    "Webologyx Technologies web development",
-    "Webologyx Technologies app development",
+    "WebologyX",
+    "WebologyX technology",
+    "WebologyX software development",
     "web development company",
-    "mobile app development",
     "custom software development",
+    "mobile app development",
+    "SaaS development",
+    "UI UX design",
   ],
   applicationName: brandName,
   authors: [{ name: brandName, url: siteUrl }],
@@ -55,16 +56,16 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.webologyx.com",
     siteName: brandName,
-    title: "Webologyx Technologies | Web & App Development Company",
+    title: "WebologyX | Technology & Software Development Company",
     description:
-      "Webologyx Technologies builds websites, mobile apps, and custom software for startups, businesses, and enterprises.",
+      "Building digital products, scalable software and modern web experiences.",
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webologyx Technologies | Web & App Development Company",
+    title: "WebologyX | Technology & Software Development Company",
     description:
-      "Webologyx Technologies builds websites, mobile apps, UI/UX, and custom software for startups and enterprises.",
+      "Custom software, web development and digital solutions.",
     images: ["/images/logo-mark.png"],
   },
   robots: {
@@ -73,9 +74,6 @@ export const metadata = {
     googleBot: {
       index: true,
       follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
     },
   },
 };
@@ -87,16 +85,16 @@ export default function RootLayout({ children }) {
       {
         "@type": "Organization",
         "@id": `${siteUrl}/#organization`,
-        name: brandName,
-        alternateName: [brandShort],
-        url: siteUrl,
+        name: "WebologyX",
+        alternateName: [brandName, brandShort],
+        url: `${siteUrl}/`,
         logo: {
           "@type": "ImageObject",
           url: `${siteUrl}/images/logo-mark.png`,
         },
         image: `${siteUrl}/images/logo-mark.png`,
         description:
-          "Webologyx Technologies is a product engineering company delivering web development, mobile apps, UI/UX design, and custom software.",
+          "Technology company providing software development and digital solutions.",
         slogan: "Product engineering for startups and enterprises.",
         email: contactEmail,
         telephone: "+91-9205210930",
@@ -108,7 +106,6 @@ export default function RootLayout({ children }) {
           postalCode: "201309",
           addressCountry: "IN",
         },
-        sameAs: socialLinks,
         contactPoint: {
           "@type": "ContactPoint",
           telephone: "+91-9205210930",

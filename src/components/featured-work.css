@@ -4,8 +4,9 @@
   --feat-blue: #246cd8;
   --feat-tint: #e8f1fc;
   --feat-line: #d7e3f2;
-  padding: 28px 18px 40px;
-  background: #ffffff;
+  padding: 56px 18px 64px;
+  background: #f7f9fc;
+  border-top: 1px solid #e4ebf4;
   color: var(--feat-ink);
   font-family: var(--font-display), system-ui, sans-serif;
 }
@@ -13,10 +14,10 @@
 .work-feat-shell {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 36px 28px 28px;
-  border-radius: 28px;
-  background: #eef2f7;
-  border: 1px solid #e4ebf4;
+  padding: 0 28px;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
 }
 
 .work-feat-head {
@@ -125,6 +126,19 @@
   height: 100%;
   min-height: 214px;
   border-radius: 18px;
+}
+
+.work-feat-visual-photo {
+  overflow: hidden;
+  background: #e8f1fc;
+}
+
+.work-feat-visual-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .work-feat-visual-chart {
@@ -316,12 +330,12 @@
 
 @media (max-width: 640px) {
   .work-feat {
-    padding: 16px 12px 28px;
+    padding: 40px 12px 48px;
   }
 
   .work-feat-shell {
-    padding: 24px 14px 18px;
-    border-radius: 22px;
+    padding: 0 14px;
+    border-radius: 0;
   }
 
   .work-feat-body {

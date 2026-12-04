@@ -33,9 +33,10 @@ jobs:
           echo "Checking ${{ secrets.FTP_SERVER }}:21 ..."
           nc -zv -w 10 "${{ secrets.FTP_SERVER }}" 21
 
-      # timeout is milliseconds. Hostinger drops the control socket on slow
-      # large-file uploads, so retries resume from the sync state.
-      - name: Upload build to Hostinger (attempt 1)
+      # First attempt wipes the live folder and uploads everything.
+      # That avoids the 550 error from stale sync state trying to delete
+      # folders that no longer exist on the server.
+      - name: Upload build to Hostinger (full sync)
         id: deploy1
         continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -47,15 +48,17 @@ jobs:
           port: 21
           local-dir: ./out/
           server-dir: ./domains/webologyx.com/public_html/
-          state-name: .ftp-deploy-sync-state-v3.json
+          state-name: .ftp-deploy-sync-state-v4.json
+          dangerous-clean-slate: true
           timeout: 600000
           log-level: verbose
 
-      - name: Wait before retry 2
+      - name: Wait before retry
         if: steps.deploy1.outcome == 'failure'
         run: sleep 45
 
-      - name: Upload build to Hostinger (attempt 2)
+      # Retries only upload missing/changed files (no wipe).
+      - name: Upload build to Hostinger (resume)
         id: deploy2
         continue-on-error: true
         if: steps.deploy1.outcome == 'failure'
@@ -68,15 +71,15 @@ jobs:
           port: 21
           local-dir: ./out/
           server-dir: ./domains/webologyx.com/public_html/
-          state-name: .ftp-deploy-sync-state-v3.json
+          state-name: .ftp-deploy-sync-state-v4.json
           timeout: 600000
           log-level: verbose
 
-      - name: Wait before retry 3
+      - name: Wait before final retry
         if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         run: sleep 60
 
-      - name: Upload build to Hostinger (attempt 3)
+      - name: Upload build to Hostinger (final resume)
         id: deploy3
         if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -88,6 +91,6 @@ jobs:
           port: 21
           local-dir: ./out/
           server-dir: ./domains/webologyx.com/public_html/
-          state-name: .ftp-deploy-sync-state-v3.json
+          state-name: .ftp-deploy-sync-state-v4.json
           timeout: 600000
           log-level: verbose

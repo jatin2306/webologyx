@@ -40,5 +40,6 @@ jobs:
           local-dir: ./out/
           # Hostinger serves the main domain from public_html.
           server-dir: ./public_html/
-          # Fresh sync state: a stale one referenced files already removed on the server.
-          state-name: .ftp-deploy-sync-state-v2.json
+          # Wipe server-dir and upload the full build each time. Incremental sync
+          # breaks whenever files on the server are changed outside this workflow.
+          dangerous-clean-slate: true

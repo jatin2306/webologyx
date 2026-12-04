@@ -40,9 +40,9 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: ./out/
-          # The FTP login folder is domains/webologyx.com, so public_html here is
-          # the live webologyx.com folder.
-          server-dir: ./public_html/
+          # The FTP login folder is the live webologyx.com folder (domains/webologyx.com/public_html),
+          # so upload straight into it.
+          server-dir: ./
           timeout: 180
           log-level: verbose
 
@@ -63,6 +63,6 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: ./out/
-          server-dir: ./public_html/
+          server-dir: ./
           timeout: 180
           log-level: verbose

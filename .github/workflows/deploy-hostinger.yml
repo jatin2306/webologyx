@@ -41,16 +41,16 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          # Plain FTP — FTPS times out from GitHub runners against this host.
           protocol: ftp
           port: 21
           local-dir: ./out/
-          # FTP login folder is the live site root (domains/webologyx.com/public_html).
-          server-dir: ./
+          # Main FTP user home is /home/u618546808 — live site is under domains.
+          server-dir: ./domains/webologyx.com/public_html/
+          # Ignore the stale Nov 25 sync state that references missing folders.
+          state-name: .ftp-deploy-sync-state-v3.json
           timeout: 600
           log-level: verbose
 
-      # Retry once if the first upload drops (ECONNRESET / timeout).
       - name: Wait before retry
         if: steps.deploy1.outcome == 'failure'
         run: sleep 30
@@ -66,6 +66,7 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./out/
-          server-dir: ./
+          server-dir: ./domains/webologyx.com/public_html/
+          state-name: .ftp-deploy-sync-state-v3.json
           timeout: 600
           log-level: verbose

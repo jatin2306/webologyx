@@ -30,118 +30,109 @@ const featuredMeta = {
   "first-rewards": {
     category: "Loyalty & Rewards",
     description:
-      "Earn, redeem, and shop with offers, gift cards, and brand partnerships.",
-    result: "Earn & redeem",
-    metric: "Enterprise",
-    metricLabel: "Scale",
+      "A rewards ecosystem to earn, redeem, and shop with exclusive offers, gift cards, and brand partnerships at enterprise scale.",
     points: [
       "Travel, shopping, gift cards, and offers",
+      "Brand partnerships and reward catalogues",
       "Secure member portal and admin tooling",
     ],
-    tags: ["FinTech", "Rewards"],
+    tags: ["FinTech", "Rewards", "Enterprise"],
     image: "/images/portfolio/first-rewards-featured.jpg",
   },
   myclinicdesk: {
     category: "Health Tech · SaaS",
     description:
-      "Clinic ops for Indian doctors — bookings, WhatsApp, records, and billing.",
-    result: "Daily clinic ops",
-    metric: "SaaS",
-    metricLabel: "Model",
+      "Clinic management for Indian doctors — bookings, WhatsApp reminders, patient records, billing, and reports in one product.",
     points: [
       "Appointments and online booking",
-      "WhatsApp reminders and billing",
+      "WhatsApp reminders and prescriptions",
+      "Billing, staff logins, and reports",
     ],
-    tags: ["SaaS", "Healthcare"],
+    tags: ["SaaS", "Healthcare", "Automation"],
     image: "/images/portfolio/myclinicdesk-featured.jpg",
   },
   shopwise: {
     category: "Rewards commerce",
     description:
-      "Premium rewards marketplace for Amex cardmembers in GiftStacc.",
-    result: "Higher conversion",
-    metric: "Marketplace",
-    metricLabel: "Type",
+      "Premium shopping and rewards marketplace for American Express cardmembers inside the GiftStacc ecosystem.",
     points: [
-      "Rewards shopping and checkout",
+      "Rewards shopping marketplace",
+      "Product discovery and checkout",
       "Partner catalogue integration",
     ],
-    tags: ["E-commerce", "Rewards"],
+    tags: ["E-commerce", "Rewards", "Enterprise"],
     image: "/images/portfolio/shopwise-featured.jpg",
   },
   propti: {
     category: "Real Estate · 3D",
     description:
-      "Property discovery with immersive previews and configuration for buyers.",
-    result: "3D discovery",
-    metric: "Web",
-    metricLabel: "Surface",
+      "Digital real-estate sales platform with project sites, unit selection, virtual viewings, and sales insights for developers.",
     points: [
       "Immersive property previews",
+      "Unit selection and project sites",
       "Buyer and developer configuration tools",
     ],
-    tags: ["Real Estate", "3D"],
+    tags: ["Real Estate", "3D", "Web"],
     image: "/images/portfolio/propti-featured.jpg",
   },
   siderina: {
     category: "Health Tech · SaaS",
     description:
-      "UK practice management — booking, consent, notes, and invoicing.",
-    result: "UK-hosted",
-    metric: "2FA + audit",
-    metricLabel: "Compliance",
+      "UK practice management for small clinics — booking, consent, diary, clinical notes, and invoicing in one patient record.",
     points: [
-      "Online booking and consent",
-      "Locked notes with audit trail",
+      "Online booking and consent forms",
+      "Locked clinical notes with audit trail",
+      "Invoicing and UK data hosting",
     ],
-    tags: ["SaaS", "UK"],
+    tags: ["SaaS", "Healthcare", "UK"],
     image: "/images/portfolio/siderina-featured.jpg",
   },
   careadjustor: {
     category: "Health Tech · SaaS",
     description:
-      "GDPR-ready clinic software for chiropractors and physiotherapists.",
-    result: "8 languages",
-    metric: "EU hosted",
-    metricLabel: "Footprint",
+      "GDPR-ready clinic software for chiropractors and physiotherapists — booking, records, invoicing, and reporting in eight languages.",
     points: [
-      "Booking and practitioner calendar",
-      "Encrypted records and invoicing",
+      "Online booking and practitioner calendar",
+      "Encrypted patient records and invoicing",
+      "GDPR-compliant EU hosting",
     ],
-    tags: ["SaaS", "GDPR"],
+    tags: ["SaaS", "Healthcare", "GDPR"],
     image: "/images/portfolio/careadjustor-featured.jpg",
   },
   "tr-capital": {
     category: "Wealth & broking",
     description:
-      "Investment and stock-broking platform for Motilal Oswal associate investors.",
-    result: "18K+ investors",
-    metric: "Since 1995",
-    metricLabel: "Track record",
-    points: ["Multi-product investor journeys", "Demat and trading platforms"],
-    tags: ["FinTech", "Wealth"],
+      "Full-service investment and stock-broking experience for a Motilal Oswal associate serving investors since 1995.",
+    points: [
+      "Multi-product investor journeys",
+      "Demat lead forms and contact funnels",
+      "Platform showcase for digital trading",
+    ],
+    tags: ["FinTech", "Wealth", "Web"],
     image: "/images/portfolio/tr-capital-featured.jpg",
   },
   goldsky: {
     category: "Equestrian recruiting",
     description:
-      "Recruitment platform connecting employers with equestrian talent.",
-    result: "Hire & match",
-    metric: "Web app",
-    metricLabel: "Surface",
-    points: ["Employer hiring flows", "Job matching for talent"],
-    tags: ["Recruiting", "Web"],
+      "AI-powered recruiting platform that matches stables with skilled equestrian professionals and speeds hiring.",
+    points: [
+      "Employer job posts and profile workflows",
+      "Smart matching for employers and talent",
+      "Plans, notifications, and referral flows",
+    ],
+    tags: ["Recruiting", "AI", "Web"],
     image: "/images/portfolio/goldsky-featured.jpg",
   },
   wasalt: {
     category: "Real estate",
     description:
-      "Marketplace to buy, rent, or auction properties in Saudi Arabia.",
-    result: "Buy & auction",
-    metric: "KSA",
-    metricLabel: "Market",
-    points: ["Buy and rent properties", "Property auctions"],
-    tags: ["Marketplace", "React"],
+      "A high-traffic real estate marketplace to buy, rent, or auction properties across Saudi Arabia.",
+    points: [
+      "Buy and rent property discovery",
+      "Property auctions and listings",
+      "Verified professionals and scalable UX",
+    ],
+    tags: ["Marketplace", "Real estate", "React"],
     image: "/images/portfolio/wasalt-featured.jpg",
   },
 };
@@ -157,10 +148,7 @@ const projects = featuredIds
       category: meta.category,
       description: meta.description,
       tags: meta.tags,
-      result: meta.result,
-      metric: meta.metric,
-      metricLabel: meta.metricLabel,
-      points: meta.points.slice(0, 2),
+      points: meta.points.slice(0, 3),
       href: `/work/case/${id}`,
       liveUrl: project.url?.startsWith("http") ? project.url : null,
       image: meta.image || project.imageSrc,
@@ -172,9 +160,9 @@ export default function FeaturedWork() {
   const itemListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Featured product work by Webologyx",
+    name: "Featured product work by Webologyx Technologies",
     description:
-      "Selected Webologyx products across fintech, healthcare, commerce, recruiting, and real estate.",
+      "Selected Webologyx Technologies products across fintech, healthcare, commerce, recruiting, and real estate.",
     numberOfItems: projects.length,
     itemListElement: projects.map((project, index) => ({
       "@type": "ListItem",
@@ -226,7 +214,7 @@ export default function FeaturedWork() {
               <div className="work-feat-media">
                 <img
                   src={project.image}
-                  alt={`${project.name} — ${project.category} product preview by Webologyx`}
+                  alt={`${project.name} — ${project.category} product preview by Webologyx Technologies`}
                   width={1168}
                   height={560}
                   loading="lazy"

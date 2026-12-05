@@ -16,6 +16,8 @@ export default function CookieConsent() {
   const [preferences, setPreferences] = useState(false);
   const [analytics, setAnalytics] = useState(false);
 
+  const visible = ready && (!consent || preferences);
+
   useEffect(() => {
     const current = readConsent();
     setConsent(current);
@@ -32,8 +34,12 @@ export default function CookieConsent() {
     return () => window.removeEventListener(CONSENT_EVENT, open);
   }, []);
 
-  if (!ready) return null;
-  if (consent && !preferences) return null;
+  useEffect(() => {
+    document.documentElement.classList.toggle("cookie-consent-open", visible);
+    return () => document.documentElement.classList.remove("cookie-consent-open");
+  }, [visible]);
+
+  if (!visible) return null;
 
   function acceptAll() {
     setConsent(writeConsent({ analytics: true }));
@@ -53,65 +59,77 @@ export default function CookieConsent() {
   }
 
   return (
-    <div className="cookie-consent" role="dialog" aria-labelledby={titleId}>
-      <div className="cookie-consent-card">
-        <div className="cookie-consent-copy">
-          <p id={titleId} className="cookie-consent-title">
-            Cookies
-          </p>
-          <p>
-            We use a cookie to remember this choice. Analytics cookies run only if you allow them.{" "}
-            <Link href="/privacy-policy">Privacy</Link>
-          </p>
-        </div>
+    <div className="cookie-consent" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+      <div className="cookie-consent-backdrop" aria-hidden="true" />
+      <div className="cookie-consent-bar">
+        <div className="cookie-consent-inner">
+          <div className="cookie-consent-copy">
+            <p id={titleId} className="cookie-consent-title">
+              We value your privacy
+            </p>
+            <p>
+              We use essential cookies to remember your choice. Optional analytics
+              cookies help us improve the site and run only if you allow them.{" "}
+              <Link href="/privacy-policy">Privacy policy</Link>
+            </p>
+          </div>
 
-        {preferences ? (
-          <fieldset className="cookie-consent-options">
-            <legend className="sr-only">Cookie categories</legend>
-            <label className="cookie-consent-option">
-              <input type="checkbox" checked disabled readOnly />
-              <span>
-                <strong>Essential</strong>
-                <small>Stores your cookie choice on this browser.</small>
-              </span>
-            </label>
-            <label className="cookie-consent-option">
-              <input
-                type="checkbox"
-                checked={analytics}
-                onChange={(event) => setAnalytics(event.target.checked)}
-              />
-              <span>
-                <strong>Analytics</strong>
-                <small>Helps us see which pages are used. Off until you allow it.</small>
-              </span>
-            </label>
-          </fieldset>
-        ) : null}
-
-        <div className="cookie-consent-actions">
           {preferences ? (
-            <>
-              <button type="button" className="cookie-consent-ghost" onClick={() => setPreferences(false)}>
-                Back
-              </button>
-              <button type="button" className="cookie-consent-accept" onClick={savePreferences}>
-                Save
-              </button>
-            </>
-          ) : (
-            <>
-              <button type="button" className="cookie-consent-text" onClick={() => setPreferences(true)}>
-                Customize
-              </button>
-              <button type="button" className="cookie-consent-ghost" onClick={rejectOptional}>
-                Reject
-              </button>
-              <button type="button" className="cookie-consent-accept" onClick={acceptAll}>
-                Accept
-              </button>
-            </>
-          )}
+            <fieldset className="cookie-consent-options">
+              <legend className="sr-only">Cookie categories</legend>
+              <label className="cookie-consent-option">
+                <input type="checkbox" checked disabled readOnly />
+                <span>
+                  <strong>Essential</strong>
+                  <small>Required to store your cookie preference.</small>
+                </span>
+              </label>
+              <label className="cookie-consent-option">
+                <input
+                  type="checkbox"
+                  checked={analytics}
+                  onChange={(event) => setAnalytics(event.target.checked)}
+                />
+                <span>
+                  <strong>Analytics</strong>
+                  <small>Helps us understand which pages are useful.</small>
+                </span>
+              </label>
+            </fieldset>
+          ) : null}
+
+          <div className="cookie-consent-actions">
+            {preferences ? (
+              <>
+                <button
+                  type="button"
+                  className="cookie-consent-ghost"
+                  onClick={() => setPreferences(false)}
+                >
+                  Back
+                </button>
+                <button type="button" className="cookie-consent-accept" onClick={savePreferences}>
+                  Save preferences
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="cookie-consent-text"
+                  onClick={() => setPreferences(true)}
+                >
+                  Manage
+                </button>
+                <button type="button" className="cookie-consent-ghost" onClick={rejectOptional}>
+                  Reject optional
+                </button>
+                <button type="button" className="cookie-consent-accept" onClick={acceptAll}>
+                  Accept all
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>

@@ -153,7 +153,7 @@ const menus = {
     items: [
       { label: "Our story", desc: "How Webologyx Technologies builds", href: "/about-us", icon: BookOpen },
       { label: "Leadership", desc: "The people guiding delivery", href: "/about-us", icon: Users },
-      { label: "Life at Webologyx", desc: "The Noida office and team", href: "/#team", icon: Building2 },
+      { label: "Life at Webologyx Technologies", desc: "The Noida office and team", href: "/#team", icon: Building2 },
       { label: "Book a call", desc: "Talk through your roadmap", href: "/book-a-call", icon: Phone },
       { label: "Contact", desc: "Start a project with the team", href: "/contact-us", icon: Mail },
       { label: "Our work", desc: "Products we have already shipped", href: "/work", icon: Globe },

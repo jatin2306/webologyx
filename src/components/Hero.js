@@ -232,7 +232,7 @@ export default function Hero() {
       <div className="wx-stage">
         <p className="wx-pill">
           <i />
-          AI-first software company
+          Webologyx Technologies · AI-first software company
         </p>
         <h1>
           Whatever you need{" "}
@@ -240,7 +240,8 @@ export default function Hero() {
           built, <em>we ship it</em>
         </h1>
         <p className="wx-sub">
-          Custom software, AI and automation for growing businesses, delivered by one dedicated team.
+          Custom software, AI and automation for growing businesses, delivered by
+          one dedicated team.
         </p>
         <div className="wx-actions">
           <Link href="/contact-us" className="wx-btn wx-btn-solid">

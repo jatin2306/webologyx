@@ -141,8 +141,9 @@ export default function HomeAfterWork() {
               <em> what matters.</em>
             </h2>
             <p className="after-lead">
-              We are engineers, designers, and product thinkers who help
-              businesses turn ideas into scalable, real-world digital products.
+              Webologyx Technologies is engineers, designers, and product thinkers
+              who help businesses turn ideas into scalable, real-world digital
+              products.
             </p>
             <dl className="after-why-stats">
               {aboutStats.map((stat) => (

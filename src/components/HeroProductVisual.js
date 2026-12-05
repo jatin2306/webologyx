@@ -29,7 +29,7 @@ export default function HeroProductVisual() {
           <span className="dp-hero-product-dot" />
           <span className="dp-hero-product-dot" />
           <span className="dp-hero-product-url">
-            {active.url ? active.url.replace(/^https?:\/\//, "").split("/")[0] : "Webologyx"}
+            {active.url ? active.url.replace(/^https?:\/\//, "").split("/")[0] : "Webologyx Technologies"}
           </span>
         </div>
         <div className="dp-hero-product-screen">
@@ -40,7 +40,7 @@ export default function HeroProductVisual() {
             >
               <Image
                 src={slide.imageSrc}
-                alt={`${slide.title || slide.client || "Webologyx"} project screenshot`}
+                alt={`${slide.title || slide.client || "Webologyx Technologies"} project screenshot`}
                 fill
                 className="object-cover object-top"
                 sizes="(max-width: 1024px) 90vw, 520px"

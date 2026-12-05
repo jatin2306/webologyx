@@ -68,20 +68,20 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
         run: |
           set -euo pipefail
-          for i in 1 2 3 4 5 6; do
-            echo "FTP check $i/6..."
-            if nc -zv -w 15 "$FTP_SERVER" 21; then
+          for i in 1 2 3 4; do
+            echo "FTP check $i/4..."
+            if nc -zv -w 10 "$FTP_SERVER" 21; then
               echo "FTP port is open"
               exit 0
             fi
-            echo "Port not ready — waiting 60s"
-            sleep 60
+            echo "Port not ready — waiting 15s"
+            sleep 15
           done
           echo "::error::FTP port still unreachable after retries"
           exit 1
 
-      # lftp creates missing dirs and reconnects; avoids SamKirkland 550 on
-      # hashed _next/static/<buildId> folders after a stale sync state.
+      # Parallel mirror + ignore CI mtimes (skip unchanged sizes).
+      # Avoids SamKirkland 550 on hashed _next/static folders.
       - name: Upload with lftp
         if: ${{ inputs.dry_run != true }}
         env:
@@ -94,7 +94,6 @@ jobs:
           REMOTE_DIR="${FTP_REMOTE_DIR:-public_html}"
           echo "Uploading ./$BUILD_DIR → /$REMOTE_DIR"
 
-          # Ensure remote _next tree exists before mirror (Hostinger 550 guard).
           HASH_DIRS=$(find "$BUILD_DIR/_next/static" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null || true)
 
           {
@@ -103,12 +102,14 @@ jobs:
             echo 'set ftp:ssl-force false'
             echo 'set ftp:passive-mode true'
             echo 'set ftp:list-options -a'
-            echo 'set net:max-retries 40'
-            echo 'set net:reconnect-interval-base 15'
+            echo 'set net:max-retries 20'
+            echo 'set net:reconnect-interval-base 8'
             echo 'set net:reconnect-interval-multiplier 1'
-            echo 'set net:timeout 180'
+            echo 'set net:timeout 120'
+            echo 'set net:connection-limit 8'
             echo 'set xfer:clobber on'
-            echo 'set mirror:parallel-transfer-count 1'
+            echo 'set mirror:parallel-directories true'
+            echo 'set mirror:parallel-transfer-count 8'
             echo "open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" ftp://${FTP_SERVER}"
             # Hostinger returns 550 "File exists" on mkdir — ignore with -f + fail-exit off.
             echo 'set cmd:fail-exit no'
@@ -123,10 +124,11 @@ jobs:
                 echo "mkdir -f -p _next/static/${hash}"
               done <<< "$HASH_DIRS"
             fi
-            # Fail the job if the actual sync breaks.
             echo 'set cmd:fail-exit yes'
             echo "lcd ${BUILD_DIR}"
-            echo "mirror --reverse --delete --verbose --parallel=1 --no-perms --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
+            # --ignore-time: CI always has fresh mtimes; skip files with same size.
+            # --parallel=8: FileZilla-like multi-connection speed on Hostinger.
+            echo "mirror --reverse --delete --ignore-time --parallel=8 --no-perms --no-umask --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
             echo 'bye'
           } > /tmp/lftp-deploy.txt
 

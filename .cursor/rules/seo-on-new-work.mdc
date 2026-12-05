@@ -27,6 +27,13 @@ When adding or changing pages, sections, routes, portfolio items, or marketing c
 - Prefer real project images under `/public/images/portfolio/` and reference them in metadata/OG when the page is project-specific.
 - Keep `portfolioProjects` / featured lists in sync with public copy so titles and URLs stay consistent.
 
+## Brand naming (SEO)
+
+- Prefer the full brand **Webologyx Technologies** in titles, descriptions, headings, body copy, alts, schema, and testimonials.
+- Spelling: **Webologyx** (W-E-B-O-L-O-G-Y-X). Never Webologix / Webologics / Webology.
+- Short “Webologyx” alone is OK only in tight UI chrome (logo wordmark styling) when space forces it — still set `aria-label` / alt to the full name.
+- Do not change domains, emails, CSS class names, or file paths.
+
 ## Copy & markup habits
 
 - Write for humans first; include natural keywords for the service/industry.

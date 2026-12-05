@@ -1,0 +1,16 @@
+---
+description: Always use Webologyx Technologies brand naming for SEO
+alwaysApply: true
+---
+
+# Brand name
+
+- Canonical brand: **Webologyx Technologies**
+- Short form: **Webologyx** (W-E-B-O-L-O-G-Y-X)
+- Wrong: Webologix, Webologics, Webology, WeboLogix
+
+When writing or editing user-facing copy, metadata, schema, image alts, or testimonials, use **Webologyx Technologies** wherever it reads naturally.
+
+Use short **Webologyx** only for constrained logo/wordmark UI. Keep `aria-label` / `alt` as the full name.
+
+Leave unchanged: `webologyx.com`, emails, repo paths, CSS identifiers, `brandShort` for code keys.

@@ -7,7 +7,7 @@ export const metadata = buildPageMetadata({
   description: `Contact ${brandName} about your project. Share your goals and the team will reply with a plan for web, mobile, and custom software.`,
   path: "/contact-us",
   keywords: [
-    "contact Webologyx",
+    "contact Webologyx Technologies",
     "hire software developers",
     "start a software project",
     brandName,

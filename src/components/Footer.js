@@ -115,7 +115,7 @@ export default function Footer() {
 
         <div className="site-footer-bar">
           <p className="site-footer-bar-copy">
-            {currentYear} Webologyx. All rights reserved.
+            {currentYear} Webologyx Technologies. All rights reserved.
           </p>
           <div className="site-footer-social" aria-label="Social media">
             {socialLinks.map(({ href, icon: Icon, label }) => (

@@ -12,7 +12,11 @@ import {
   aboutMission,
   aboutValues,
   aboutDomains,
+  aboutEngagement,
+  aboutCulture,
   aboutTimeline,
+  aboutOfficeNotes,
+  aboutOfficeCities,
   aboutFaqs,
 } from "@/data/aboutPage";
 import { brandName } from "@/data/site";
@@ -26,8 +30,17 @@ const wxSerif = Instrument_Serif({
   display: "swap",
 });
 
-const heroPhoto = officePhotos.find((p) => p.id === "team") || officePhotos[0];
-const galleryPhotos = officePhotos.filter((p) => p.id !== heroPhoto.id).slice(0, 4);
+const photoById = Object.fromEntries(officePhotos.map((p) => [p.id, p]));
+const heroPhoto = photoById.team || officePhotos[0];
+const storyPhotos = ["corridor", "celebration", "standup"]
+  .map((id) => photoById[id])
+  .filter(Boolean);
+const culturePhotos = ["standup", "review", "celebration", "corridor", "floor"]
+  .map((id) => photoById[id])
+  .filter(Boolean);
+const orderedOffices = [...allOffices].sort(
+  (a, b) => Number(b.id === "noida") - Number(a.id === "noida")
+);
 
 const aboutJsonLd = {
   "@context": "https://schema.org",
@@ -49,7 +62,7 @@ export default function AboutPageContent() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
       />
 
-      {/* ── Hero: brand + one line + CTA + full-bleed image ── */}
+      {/* Hero */}
       <section className="ap-hero" aria-labelledby="ap-hero-brand">
         <div className="ap-hero-media" aria-hidden="true">
           <Image
@@ -60,178 +73,266 @@ export default function AboutPageContent() {
             sizes="100vw"
             className="ap-hero-img"
           />
-          <div className="ap-hero-shade" />
         </div>
-        <div className="ap-hero-inner">
-          <p id="ap-hero-brand" className="ap-hero-brand">
-            Webologyx
-          </p>
-          <h1 className="ap-hero-title">
-            The engineering partner that{" "}
-            <em>ships what it promises</em>
-          </h1>
-          <p className="ap-hero-lead">
-            Product squads for web, mobile, and AI — from Noida to New York and
-            London.
-          </p>
-          <div className="ap-hero-actions">
-            <Link href="/book-a-call" className="ap-btn ap-btn-primary">
-              Book a call
-              <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden />
-            </Link>
-            <Link href="/work" className="ap-btn ap-btn-ghost">
-              See the work
-              <ArrowRight size={16} strokeWidth={2.2} aria-hidden />
-            </Link>
+        <div className="ap-hero-veil" aria-hidden="true" />
+        <div className="ap-hero-frame">
+          <div className="ap-hero-copy">
+            <p id="ap-hero-brand" className="ap-hero-brand">
+              Webologyx Technologies
+            </p>
+            <h1 className="ap-hero-title">
+              The engineering partner that <em>ships what it promises</em>
+            </h1>
+            <p className="ap-hero-lead">
+              Product squads for web, mobile, and AI — from Noida to New York
+              and London.
+            </p>
+            <div className="ap-actions">
+              <Link href="/book-a-call" className="ap-btn ap-btn-primary">
+                Book a call
+                <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden />
+              </Link>
+              <Link href="/work" className="ap-btn ap-btn-ghost">
+                See the work
+                <ArrowRight size={16} strokeWidth={2.2} aria-hidden />
+              </Link>
+            </div>
           </div>
         </div>
-        <a href="#our-story" className="ap-hero-scroll" aria-label="Continue to our story">
-          <span />
-          Read on
-        </a>
       </section>
 
-      {/* ── Proof strip ── */}
+      {/* Proof */}
       <section className="ap-proof" aria-label="Company highlights">
         <ul className="ap-proof-list">
           {aboutStats.map((stat) => (
-            <li key={stat.label} className="ap-proof-item">
+            <li key={stat.label}>
               <strong>{stat.value}</strong>
               <span>{stat.label}</span>
+              <em>{stat.detail}</em>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* ── Story ── */}
-      <section className="ap-section ap-story" id="our-story" aria-labelledby="ap-story-title">
-        <div className="ap-shell">
-          <p className="ap-kicker">Our story</p>
-          <h2 id="ap-story-title" className="ap-display">
-            {aboutStory.heading}
-          </h2>
-          <p className="ap-lead">{aboutStory.lead}</p>
-          <div className="ap-story-columns">
-            {aboutStory.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-            ))}
+      {/* Story */}
+      <section className="ap-block ap-story" id="our-story" aria-labelledby="ap-story-title">
+        <div className="ap-wrap ap-story-grid">
+          <div className="ap-story-copy">
+            <p className="ap-eyebrow">Our story</p>
+            <p className="ap-quote">{aboutStory.manifesto}</p>
+            <h2 id="ap-story-title">{aboutStory.heading}</h2>
+            <p className="ap-lead">{aboutStory.lead}</p>
+            <div className="ap-prose">
+              {aboutStory.paragraphs.map((p) => (
+                <p key={p.slice(0, 32)}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <aside className="ap-story-side">
+            <p className="ap-side-title">{aboutStory.asideTitle}</p>
+            <ul>
+              {aboutStory.asidePoints.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <div className="ap-story-shots" aria-hidden="true">
+              {storyPhotos.map((photo) => (
+                <div key={photo.id} className="ap-shot">
+                  <Image
+                    src={photo.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 900px) 45vw, 200px"
+                  />
+                </div>
+              ))}
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* Promises */}
+      <section className="ap-block ap-promises" aria-labelledby="ap-promises-title">
+        <div className="ap-wrap">
+          <header className="ap-head">
+            <p className="ap-eyebrow">How we work</p>
+            <h2 id="ap-promises-title">
+              Three promises we keep <em>on every build</em>
+            </h2>
+            <p className="ap-lead">
+              Standards we use when estimating, reviewing architecture, and
+              deciding what ships this sprint.
+            </p>
+          </header>
+          <div className="ap-promise-grid">
+            {aboutChapters.map((chapter) => {
+              const photo = photoById[chapter.photoId];
+              return (
+                <article key={chapter.id} className="ap-promise">
+                  <div className="ap-promise-photo">
+                    {photo ? (
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 900px) 100vw, 33vw"
+                      />
+                    ) : null}
+                    <span aria-hidden="true">{chapter.number}</span>
+                  </div>
+                  <p className="ap-promise-label">{chapter.kicker}</p>
+                  <h3>
+                    {chapter.title} <em>{chapter.titleEm}</em>
+                  </h3>
+                  <p>{chapter.text}</p>
+                  <ul>
+                    {chapter.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ── Chapters ── */}
-      <section className="ap-section ap-chapters" aria-labelledby="ap-chapters-title">
-        <div className="ap-shell">
-          <p className="ap-kicker">How we work when no one is watching</p>
-          <h2 id="ap-chapters-title" className="ap-display ap-display-sm">
-            Three promises we keep <em>on every build</em>
-          </h2>
-          <ol className="ap-chapter-list">
-            {aboutChapters.map((chapter) => (
-              <li key={chapter.id} className="ap-chapter">
-                <p className="ap-chapter-kicker">{chapter.kicker}</p>
-                <h3>{chapter.title}</h3>
-                <p>{chapter.text}</p>
+      {/* Mission */}
+      <section className="ap-mission" aria-labelledby="ap-mission-title">
+        <div className="ap-wrap ap-mission-grid">
+          <div>
+            <p className="ap-eyebrow ap-eyebrow-light">Mission</p>
+            <h2 id="ap-mission-title">{aboutMission.statement}</h2>
+          </div>
+          <div>
+            <p className="ap-eyebrow ap-eyebrow-light">Vision</p>
+            <p className="ap-mission-vision">{aboutMission.vision}</p>
+            <p className="ap-mission-note">{aboutMission.detail}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Engagement */}
+      <section className="ap-block ap-engage" aria-labelledby="ap-engage-title">
+        <div className="ap-wrap">
+          <header className="ap-head">
+            <p className="ap-eyebrow">Engagement</p>
+            <h2 id="ap-engage-title">
+              How an engagement <em>actually feels</em>
+            </h2>
+            <p className="ap-lead">{aboutEngagement.lead}</p>
+          </header>
+          <ol className="ap-steps">
+            {aboutEngagement.steps.map((step, i) => (
+              <li key={step.title}>
+                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* ── Mission band ── */}
-      <section className="ap-mission" aria-labelledby="ap-mission-title">
-        <div className="ap-shell ap-mission-grid">
-          <div>
-            <p className="ap-kicker ap-kicker-on-dark">Mission</p>
-            <h2 id="ap-mission-title" className="ap-mission-title">
-              {aboutMission.mission}
-            </h2>
-          </div>
-          <div>
-            <p className="ap-kicker ap-kicker-on-dark">Vision</p>
-            <p className="ap-mission-vision">{aboutMission.vision}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Domains ── */}
-      <section className="ap-section ap-domains" aria-labelledby="ap-domains-title">
-        <div className="ap-shell">
-          <p className="ap-kicker">Where we go deep</p>
-          <h2 id="ap-domains-title" className="ap-display ap-display-sm">
-            Industries we know by <em>shipping inside them</em>
-          </h2>
+      {/* Domains */}
+      <section className="ap-block ap-domains" aria-labelledby="ap-domains-title">
+        <div className="ap-wrap">
+          <header className="ap-head ap-head-row">
+            <div>
+              <p className="ap-eyebrow">Where we go deep</p>
+              <h2 id="ap-domains-title">
+                Industries we know by <em>shipping inside them</em>
+              </h2>
+            </div>
+            <Link href="/work" className="ap-link">
+              Browse featured work
+              <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden />
+            </Link>
+          </header>
           <ul className="ap-domain-list">
             {aboutDomains.map((domain) => (
               <li key={domain.name}>
-                <strong>{domain.name}</strong>
-                <span>{domain.note}</span>
+                <div>
+                  <strong>{domain.name}</strong>
+                  <span>{domain.note}</span>
+                </div>
+                <p>{domain.detail}</p>
               </li>
             ))}
           </ul>
-          <Link href="/work" className="ap-text-link">
-            Browse featured work
-            <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden />
-          </Link>
         </div>
       </section>
 
-      {/* ── Gallery atmosphere ── */}
-      <section className="ap-gallery" aria-label="Life at Webologyx">
-        <div className="ap-gallery-track">
-          {[...galleryPhotos, ...galleryPhotos].map((photo, index) => (
-            <figure
-              key={`${photo.id}-${index}`}
-              className="ap-gallery-item"
-              aria-hidden={index >= galleryPhotos.length ? true : undefined}
-            >
-              <Image
-                src={photo.src}
-                alt={index >= galleryPhotos.length ? "" : photo.alt}
-                width={720}
-                height={480}
-                sizes="(max-width: 768px) 80vw, 360px"
-              />
-              <figcaption>{photo.caption}</figcaption>
-            </figure>
-          ))}
+      {/* Culture */}
+      <section className="ap-block ap-culture" aria-labelledby="ap-culture-title">
+        <div className="ap-wrap">
+          <header className="ap-head">
+            <p className="ap-eyebrow">Inside the studio</p>
+            <h2 id="ap-culture-title">
+              A studio that still looks like a <em>studio</em>
+            </h2>
+            <p className="ap-lead">{aboutCulture.lead}</p>
+          </header>
+        </div>
+        <div className="ap-gallery" aria-label="Life at Webologyx Technologies">
+          <div className="ap-gallery-track">
+            {[...culturePhotos, ...culturePhotos].map((photo, i) => (
+              <figure
+                key={`${photo.id}-${i}`}
+                aria-hidden={i >= culturePhotos.length ? true : undefined}
+              >
+                <Image
+                  src={photo.src}
+                  alt={i >= culturePhotos.length ? "" : photo.alt}
+                  width={640}
+                  height={420}
+                  sizes="(max-width: 768px) 70vw, 320px"
+                />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ── Values ── */}
-      <section className="ap-section ap-values" aria-labelledby="ap-values-title">
-        <div className="ap-shell">
-          <p className="ap-kicker">What we refuse to dilute</p>
-          <h2 id="ap-values-title" className="ap-display ap-display-sm">
-            Values that show up in <em>standups and pull requests</em>
-          </h2>
-          <div className="ap-values-list">
-            {aboutValues.map((value, index) => (
-              <article key={value.title} className="ap-value">
-                <span className="ap-value-num">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3>{value.title}</h3>
-                  <p>{value.text}</p>
-                </div>
+      {/* Values */}
+      <section className="ap-block ap-values" aria-labelledby="ap-values-title">
+        <div className="ap-wrap">
+          <header className="ap-head">
+            <p className="ap-eyebrow">What we refuse to dilute</p>
+            <h2 id="ap-values-title">
+              Values that show up in <em>standups and PRs</em>
+            </h2>
+            <p className="ap-lead">
+              If a value can’t survive a late Friday incident, it isn’t a value
+              — it’s marketing.
+            </p>
+          </header>
+          <div className="ap-value-grid">
+            {aboutValues.map((value, i) => (
+              <article key={value.title}>
+                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{value.title}</h3>
+                <p>{value.text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── Timeline ── */}
-      <section className="ap-section ap-timeline" aria-labelledby="ap-timeline-title">
-        <div className="ap-shell">
-          <p className="ap-kicker">The arc</p>
-          <h2 id="ap-timeline-title" className="ap-display ap-display-sm">
-            From a Noida studio to a <em>global delivery rhythm</em>
-          </h2>
+      {/* Timeline */}
+      <section className="ap-block ap-timeline" aria-labelledby="ap-timeline-title">
+        <div className="ap-wrap">
+          <header className="ap-head">
+            <p className="ap-eyebrow">The arc</p>
+            <h2 id="ap-timeline-title">
+              From a Noida studio to a <em>global rhythm</em>
+            </h2>
+          </header>
           <ol className="ap-timeline-list">
             {aboutTimeline.map((item) => (
               <li key={item.title}>
-                <span className="ap-timeline-year">{item.year}</span>
+                <span>{item.year}</span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </li>
@@ -240,49 +341,72 @@ export default function AboutPageContent() {
         </div>
       </section>
 
-      {/* ── Leadership ── */}
-      <section className="ap-section ap-people" aria-labelledby="ap-people-title">
-        <div className="ap-shell">
-          <p className="ap-kicker">People</p>
-          <h2 id="ap-people-title" className="ap-display ap-display-sm">
-            Leadership that still <em>touches the product</em>
-          </h2>
-          <div className="ap-leadership">
-            <LeadershipSpotlight />
-          </div>
+      {/* People */}
+      <section className="ap-block ap-people" aria-labelledby="ap-people-title">
+        <div className="ap-wrap">
+          <header className="ap-head">
+            <p className="ap-eyebrow">People</p>
+            <h2 id="ap-people-title">
+              Leadership that still <em>touches the product</em>
+            </h2>
+            <p className="ap-lead">
+              Strategy without delivery is theatre. Our technology leadership
+              stays close to architecture and the releases that reach users.
+            </p>
+          </header>
+          <LeadershipSpotlight />
         </div>
       </section>
 
-      {/* ── Offices ── */}
-      <section className="ap-section ap-offices" aria-labelledby="ap-offices-title">
-        <div className="ap-shell">
-          <p className="ap-kicker">Presence</p>
-          <h2 id="ap-offices-title" className="ap-display ap-display-sm">
-            Close enough for workshops. Spread enough for <em>time zones</em>.
-          </h2>
-          <div className="ap-office-list">
-            {allOffices.map((office) => (
-              <article key={office.id} className="ap-office">
-                <h3>{office.label}</h3>
-                <p>{formatOfficeBlock(office)}</p>
+      {/* Offices */}
+      <section className="ap-block ap-offices" aria-labelledby="ap-offices-title">
+        <div className="ap-wrap">
+          <header className="ap-head">
+            <p className="ap-eyebrow">Presence</p>
+            <h2 id="ap-offices-title">
+              Close for workshops. Spread for <em>time zones</em>.
+            </h2>
+            <p className="ap-lead">
+              Noida carries the engineering floor. New York and London keep
+              stakeholders in the room.
+            </p>
+          </header>
+          <div className="ap-office-grid">
+            {orderedOffices.map((office) => (
+              <article
+                key={office.id}
+                className={office.id === "noida" ? "is-hq" : undefined}
+              >
+                <h3>{aboutOfficeCities[office.id] || office.label}</h3>
+                <p className="ap-office-tag">
+                  {office.id === "noida" ? "Headquarters" : office.label}
+                </p>
+                <p className="ap-office-note">
+                  {aboutOfficeNotes[office.id] || ""}
+                </p>
+                <p className="ap-office-addr">{formatOfficeBlock(office)}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── FAQ ── */}
-      <section className="ap-section ap-faq" aria-labelledby="ap-faq-title">
-        <div className="ap-shell ap-faq-grid">
-          <div>
-            <p className="ap-kicker">FAQ</p>
-            <h2 id="ap-faq-title" className="ap-display ap-display-sm">
-              Straight answers before the first call
+      {/* FAQ */}
+      <section className="ap-block ap-faq" aria-labelledby="ap-faq-title">
+        <div className="ap-wrap ap-faq-grid">
+          <header className="ap-head">
+            <p className="ap-eyebrow">FAQ</p>
+            <h2 id="ap-faq-title">
+              Straight answers before the <em>first call</em>
             </h2>
-          </div>
+            <p className="ap-lead">
+              Curious about how we work or whether we can embed with your team?
+              Start here.
+            </p>
+          </header>
           <div className="ap-faq-list">
             {aboutFaqs.map((item) => (
-              <details key={item.q} className="ap-faq-item">
+              <details key={item.q}>
                 <summary>{item.q}</summary>
                 <p>{item.a}</p>
               </details>
@@ -291,24 +415,24 @@ export default function AboutPageContent() {
         </div>
       </section>
 
-      {/* ── Closing CTA ── */}
+      {/* Close */}
       <section className="ap-close" aria-labelledby="ap-close-title">
-        <div className="ap-shell ap-close-inner">
-          <p className="ap-kicker ap-kicker-on-dark">Next step</p>
-          <h2 id="ap-close-title" className="ap-close-title">
-            Bring us the problem you can’t ignore.
+        <div className="ap-wrap ap-close-inner">
+          <p className="ap-eyebrow ap-eyebrow-light">Next step</p>
+          <h2 id="ap-close-title">
+            Bring us the problem you <em>can’t ignore</em>.
           </h2>
           <p className="ap-close-lead">
-            Whether you are starting fresh, modernizing a legacy system, or
-            scaling what already works — we’ll help you define the path and move
-            toward production.
+            Starting fresh, modernizing legacy, or scaling what already works —
+            we’ll define the path and ship with a squad that stays accountable
+            after launch.
           </p>
-          <div className="ap-hero-actions">
+          <div className="ap-actions">
             <Link href="/book-a-call" className="ap-btn ap-btn-light">
               Book a 30-minute call
               <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden />
             </Link>
-            <Link href="/contact-us" className="ap-btn ap-btn-ghost-light">
+            <Link href="/contact-us" className="ap-btn ap-btn-ghost">
               Contact us
             </Link>
           </div>

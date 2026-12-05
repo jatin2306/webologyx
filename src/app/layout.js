@@ -27,15 +27,16 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "WebologyX | Technology & Software Development Company",
-    template: "%s | WebologyX",
+    default: `${brandName} | Technology & Software Development Company`,
+    template: `%s | ${brandName}`,
   },
   description:
-    "WebologyX is a technology and software development company delivering custom web development, mobile applications, UI/UX design, SaaS platforms and digital solutions.",
+    "Webologyx Technologies is a technology and software development company delivering custom web development, mobile applications, UI/UX design, SaaS platforms and digital solutions.",
   keywords: [
-    "WebologyX",
-    "WebologyX technology",
-    "WebologyX software development",
+    brandName,
+    brandShort,
+    "Webologyx Technologies company",
+    "Webologyx Technologies software development",
     "web development company",
     "custom software development",
     "mobile app development",
@@ -60,16 +61,16 @@ export const metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: brandName,
-    title: "WebologyX | Technology & Software Development Company",
+    title: `${brandName} | Technology & Software Development Company`,
     description:
-      "Building digital products, scalable software and modern web experiences.",
+      "Building digital products, scalable software and modern web experiences with Webologyx Technologies.",
     images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "WebologyX | Technology & Software Development Company",
+    title: `${brandName} | Technology & Software Development Company`,
     description:
-      "Custom software, web development and digital solutions.",
+      "Custom software, web development and digital solutions from Webologyx Technologies.",
     images: [`${siteUrl}${defaultOgImage.url}`],
   },
   robots: {
@@ -92,8 +93,8 @@ export default function RootLayout({ children }) {
       {
         "@type": "Organization",
         "@id": `${siteUrl}/#organization`,
-        name: "WebologyX",
-        alternateName: [brandName, brandShort],
+        name: brandName,
+        alternateName: [brandShort, "WebologyX"],
         url: `${siteUrl}/`,
         logo: {
           "@type": "ImageObject",
@@ -103,7 +104,7 @@ export default function RootLayout({ children }) {
         },
         image: `${siteUrl}/images/logo-wordmark.png`,
         description:
-          "Technology company providing software development and digital solutions.",
+          "Webologyx Technologies is a product engineering company providing software development and digital solutions.",
         slogan: "Product engineering for startups and enterprises.",
         email: contactEmail,
         telephone: "+91-9205210930",

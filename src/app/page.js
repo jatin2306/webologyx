@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Technology & Software Development Company",
   description:
-    "Webologyx builds custom software, web platforms, mobile apps, and AI solutions for growing businesses — with featured work across fintech, healthcare, and commerce.",
+    "Webologyx Technologies builds custom software, web platforms, mobile apps, and AI solutions for growing businesses — with featured work across fintech, healthcare, and commerce.",
   path: "/",
   keywords: [
     brandName,

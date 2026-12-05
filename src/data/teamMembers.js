@@ -8,13 +8,13 @@ export const officePhotos = [
   {
     id: "review",
     src: "/images/team/office/review.png",
-    alt: "Engineers reviewing work together at the office",
+    alt: "Webologyx Technologies engineers reviewing work together at the office",
     caption: "Delivery review with the team",
   },
   {
     id: "team",
     src: "/images/team/office/team.jpg",
-    alt: "The Webologyx Technologies team together in the office",
+    alt: "The Webologyx Technologies product engineering team together in the Noida office",
     caption: "The Webologyx Technologies team",
   },
   {

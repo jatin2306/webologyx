@@ -6,7 +6,7 @@ export const homeSections = [
     label: "Services",
     title: "Software Development Services",
     description:
-      "Webologyx builds web platforms, mobile apps, AI solutions, and cloud systems end to end for growing businesses.",
+      "Webologyx Technologies builds web platforms, mobile apps, AI solutions, and cloud systems end to end for growing businesses.",
     keywords: [
       "software development services",
       "web development",
@@ -29,7 +29,7 @@ export const homeSections = [
     label: "Featured work",
     title: "Featured Product Work",
     description:
-      "Featured Webologyx builds across fintech, healthcare SaaS, rewards commerce, recruiting, and real estate — live products shipped end to end.",
+      "Featured Webologyx Technologies builds across fintech, healthcare SaaS, rewards commerce, recruiting, and real estate — live products shipped end to end.",
     keywords: [
       "software portfolio",
       "product case studies",
@@ -40,7 +40,7 @@ export const homeSections = [
       "SaaS product engineering",
     ],
     summary:
-      "Selected live products — First Rewards, clinic platforms, ShopWise, Propti, Goldsky, Wasalt, and more — designed, built, and shipped by Webologyx.",
+      "Selected live products — First Rewards, clinic platforms, ShopWise, Propti, Goldsky, Wasalt, and more — designed, built, and shipped by Webologyx Technologies.",
     points: [
       "Enterprise rewards and commerce platforms",
       "Clinic and practice-management SaaS",
@@ -54,7 +54,7 @@ export const homeSections = [
     label: "How we work",
     title: "How We Work",
     description:
-      "Webologyx follows a clear collaborative process from discovery to launch and ongoing support.",
+      "Webologyx Technologies follows a clear collaborative process from discovery to launch and ongoing support.",
     keywords: [
       "software development process",
       "agile product delivery",
@@ -75,7 +75,7 @@ export const homeSections = [
     label: "Tech stack",
     title: "Our Tech Stack",
     description:
-      "Webologyx adapts to your setup — existing stacks, greenfield builds, and mixed or legacy systems.",
+      "Webologyx Technologies adapts to your setup — existing stacks, greenfield builds, and mixed or legacy systems.",
     keywords: [
       "tech stack",
       "Next.js",
@@ -99,11 +99,11 @@ export const homeSections = [
     label: "Clients",
     title: "Client Testimonials",
     description:
-      "Notes from recent Webologyx work with clients across the US and Europe in web, mobile, AI, and IoT.",
+      "Notes from recent Webologyx Technologies work with clients across the US and Europe in web, mobile, AI, and IoT.",
     keywords: [
       "client testimonials",
       "software development reviews",
-      "Webologyx clients",
+      "Webologyx Technologies clients",
     ],
     summary:
       "Feedback from recent product engagements spanning web development, mobile apps, AI solutions, and IoT systems.",

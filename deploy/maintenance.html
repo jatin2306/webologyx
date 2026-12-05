@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -23,9 +23,7 @@
         --bg: #f3f7fd;
         --night: #0f1c2e;
         --line: #d7e3f2;
-        --white: #ffffff;
         --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-        --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
         --pad: clamp(0.75rem, 2.2vh, 1.5rem);
         --gap: clamp(0.55rem, 1.6vh, 1.1rem);
       }
@@ -50,6 +48,7 @@
         padding: var(--pad);
         overflow: hidden;
         font-family: var(--font);
+        font-weight: 400;
         color: var(--ink);
         background: var(--bg);
       }
@@ -98,14 +97,13 @@
         animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
-      .brand {
+      .logo {
+        display: block;
+        width: auto;
+        height: clamp(1.75rem, 4.2vh, 2.35rem);
         margin: 0 0 var(--gap);
-        font-size: clamp(1.25rem, 3.4vh, 1.85rem);
-        font-weight: 800;
-        letter-spacing: -0.05em;
-        line-height: 1.05;
-        color: var(--night);
-        text-wrap: balance;
+        object-fit: contain;
+        object-position: left center;
       }
 
       .badge {
@@ -119,9 +117,9 @@
         border-radius: 999px;
         background: var(--tint);
         color: var(--blue-deep);
-        font-size: clamp(0.65rem, 1.5vh, 0.72rem);
-        font-weight: 700;
-        letter-spacing: 0.07em;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         white-space: nowrap;
       }
@@ -138,28 +136,22 @@
 
       h1 {
         margin: 0;
-        max-width: 18ch;
-        font-size: clamp(1.2rem, 3.6vh, 2rem);
-        font-weight: 750;
-        letter-spacing: -0.04em;
-        line-height: 1.15;
+        max-width: 22ch;
+        font-size: clamp(1.25rem, 3.4vh, 1.75rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
         color: var(--night);
         text-wrap: balance;
-      }
-
-      h1 em {
-        font-family: var(--serif);
-        font-style: italic;
-        font-weight: 400;
-        color: var(--blue);
       }
 
       .lead {
         margin: var(--gap) 0 0;
         max-width: 34rem;
         color: var(--mute);
-        font-size: clamp(0.85rem, 2.1vh, 1.02rem);
-        line-height: 1.5;
+        font-size: clamp(0.9rem, 2.1vh, 1rem);
+        font-weight: 400;
+        line-height: 1.55;
       }
 
       .track {
@@ -202,15 +194,15 @@
         display: block;
         margin-bottom: 0.1rem;
         color: var(--night);
-        font-size: clamp(0.8rem, 1.9vh, 0.9rem);
-        font-weight: 700;
-        letter-spacing: -0.02em;
+        font-size: 0.9rem;
+        font-weight: 600;
       }
 
       .panel-row span {
         color: var(--mute);
-        font-size: clamp(0.75rem, 1.7vh, 0.84rem);
-        line-height: 1.4;
+        font-size: 0.85rem;
+        font-weight: 400;
+        line-height: 1.45;
       }
 
       .icon {
@@ -222,22 +214,22 @@
         background: var(--tint);
         color: var(--blue);
         font-size: 0.78rem;
-        font-weight: 800;
+        font-weight: 700;
       }
 
       #status {
         margin: clamp(0.7rem, 1.8vh, 1.05rem) 0 0;
         color: var(--blue);
-        font-size: clamp(0.75rem, 1.7vh, 0.84rem);
-        font-weight: 650;
-        letter-spacing: -0.01em;
+        font-size: 0.85rem;
+        font-weight: 500;
       }
 
       .foot {
         margin: clamp(0.45rem, 1.2vh, 0.75rem) 0 0;
         color: var(--mute);
-        font-size: clamp(0.7rem, 1.5vh, 0.78rem);
-        line-height: 1.35;
+        font-size: 0.8rem;
+        font-weight: 400;
+        line-height: 1.4;
       }
 
       @keyframes rise {
@@ -301,9 +293,15 @@
   </head>
   <body data-webologyx-maintenance="1">
     <main class="shell">
-      <p class="brand">Webologyx Technologies</p>
+      <img
+        class="logo"
+        src="/images/logo-wordmark.png"
+        width="220"
+        height="38"
+        alt="Webologyx Technologies"
+      />
       <p class="badge"><i aria-hidden="true"></i> Update in progress</p>
-      <h1>We’re rolling out a <em>new version</em> of the site</h1>
+      <h1>We’re rolling out a new version of the site</h1>
       <p class="lead">
         This isn’t a loading delay — a deploy is running right now. Please check
         back in a few minutes, or leave this tab open.

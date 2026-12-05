@@ -1,15 +1,11 @@
-import Hero from "@/components/Hero";
-import TrustedByBar from "@/components/TrustedByBar";
-import ServicePicker from "@/components/ServicePicker";
-import FeaturedWork from "@/components/FeaturedWork";
-import HomeAfterWork from "@/components/HomeAfterWork";
+import HomePageContent from "@/components/HomePageContent";
 import { brandName } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Technology & Software Development Company",
   description:
-    "WebologyX builds custom software, web platforms, mobile apps, and AI solutions for growing businesses. Product engineering from Noida with delivery worldwide.",
+    "Webologyx builds custom software, web platforms, mobile apps, and AI solutions for growing businesses — with featured work across fintech, healthcare, and commerce.",
   path: "/",
   keywords: [
     brandName,
@@ -20,17 +16,12 @@ export const metadata = buildPageMetadata({
     "mobile app development",
     "AI solutions",
     "SaaS development",
+    "fintech software development",
+    "healthcare SaaS",
+    "product case studies",
   ],
 });
 
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <TrustedByBar />
-      <ServicePicker />
-      <FeaturedWork />
-      <HomeAfterWork />
-    </>
-  );
+  return <HomePageContent />;
 }

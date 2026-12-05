@@ -11,6 +11,8 @@ function pageSizeForWidth(width) {
   return 3;
 }
 
+const tilts = [-2.2, 1.6, -1.4, 2, -1.8, 1.2];
+
 export default function HomeQuotesCarousel() {
   const [pageSize, setPageSize] = useState(3);
   const [page, setPage] = useState(0);
@@ -41,61 +43,50 @@ export default function HomeQuotesCarousel() {
   const visible = testimonials.slice(start, start + pageSize);
 
   return (
-    <div className="after-quote-carousel">
-      <div className="after-quote-bento" data-count={visible.length} key={`${page}-${pageSize}`}>
+    <div className="after-notes-carousel">
+      <div className="after-notes-board" data-count={visible.length} key={`${page}-${pageSize}`}>
         {visible.map((quote, index) => (
           <article
             key={`${quote.name}-${page}`}
-            className={`after-quote-card${index === 0 ? " is-featured" : ""}`}
+            className="after-note"
+            style={{ "--note-tilt": `${tilts[(start + index) % tilts.length]}deg` }}
           >
-            {index === 0 ? (
-              <span className="after-quote-glyph" aria-hidden="true">
-                &ldquo;
-              </span>
-            ) : null}
-            <span className="after-quote-tag">{quote.category}</span>
-            <p>{quote.text}</p>
-            <div className="after-quote-person">
-              <span className="after-quote-mark" aria-hidden="true">
-                {quote.name.slice(0, 1)}
-              </span>
+            <span className="after-note-tape" aria-hidden="true" />
+            <p className="after-note-cat">{quote.category}</p>
+            <p className="after-note-text">{quote.text}</p>
+            <div className="after-note-person">
+              <strong>{quote.name}</strong>
               <span>
-                <strong>{quote.name}</strong>
                 {quote.designation}, {quote.company}
               </span>
             </div>
           </article>
         ))}
-
-        <aside className="after-quote-cta">
-          <p>
-            Want results like these? <em>Let&apos;s talk.</em>
-          </p>
-          <Link href="#home-contact" className="after-quote-cta-btn">
-            Start your project
-            <span aria-hidden="true">
-              <ArrowRight size={14} strokeWidth={2.4} />
-            </span>
-          </Link>
-        </aside>
       </div>
 
-      <div className="after-quote-nav" role="group" aria-label="Testimonials carousel">
+      <p className="after-notes-cta">
+        Want results like these?{" "}
+        <Link href="#home-contact">
+          Let&apos;s talk <span aria-hidden="true">→</span>
+        </Link>
+      </p>
+
+      <div className="after-notes-nav" role="group" aria-label="Testimonials carousel">
         <button
           type="button"
-          className="after-quote-nav-btn"
+          className="after-notes-nav-btn"
           aria-label="Previous testimonials"
           onClick={() => setPage((prev) => (prev - 1 + totalPages) % totalPages)}
         >
           <ArrowLeft size={16} strokeWidth={2.4} />
         </button>
 
-        <div className="after-quote-dots">
+        <div className="after-notes-dots">
           {Array.from({ length: totalPages }, (_, i) => (
             <button
               key={i}
               type="button"
-              className={`after-quote-dot${i === page ? " is-active" : ""}`}
+              className={`after-notes-dot${i === page ? " is-active" : ""}`}
               aria-label={`Go to testimonials page ${i + 1}`}
               aria-current={i === page ? "true" : undefined}
               onClick={() => setPage(i)}
@@ -105,7 +96,7 @@ export default function HomeQuotesCarousel() {
 
         <button
           type="button"
-          className="after-quote-nav-btn"
+          className="after-notes-nav-btn"
           aria-label="Next testimonials"
           onClick={() => setPage((prev) => (prev + 1) % totalPages)}
         >

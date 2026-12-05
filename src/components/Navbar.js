@@ -13,15 +13,25 @@ import { contactEmail } from "@/data/site";
 import "./site-header.css";
 
 const navLinks = [
-  { id: "ai", label: "AI Solutions", href: "/#services", isAi: true, mega: "ai" },
-  { id: "services", label: "Services", href: "/#services", mega: "services" },
-  { id: "industries", label: "Industries", href: "/#industries", mega: "industries" },
+  { id: "ai", label: "AI Solutions", href: "/services", isAi: true, mega: "ai" },
+  { id: "services", label: "Services", href: "/services", mega: "services" },
+  { id: "industries", label: "Industries", href: "/work", mega: "industries" },
   { id: "hire", label: "Hire Developers", href: "/contact-us", mega: "hire" },
   { id: "portfolio", label: "Our Work", href: "/work", isRoute: true },
   { id: "about", label: "About Us", href: "/about-us", isRoute: true, mega: "about" },
 ];
 
-const sectionIds = ["home", "services", "industries", "about", "team", "testimonials"];
+const sectionIds = [
+  "home",
+  "services",
+  "featured-work",
+  "about",
+  "how-we-work",
+  "tech-stack",
+  "testimonials",
+  "engagement",
+  "home-contact",
+];
 const CONTACT_DISMISS_KEY = "webologyx-landing-contact-dismissed";
 
 function contactAlreadyDismissed() {

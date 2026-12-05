@@ -1,76 +1,21 @@
-name: Deploy to Hostinger
+# Disabled duplicate — production deploy lives in deploy.yml (lftp).
+# Kept so old bookmarks/docs do not recreate a second concurrent Hostinger job.
+name: Deploy to Hostinger (legacy disabled)
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-
-concurrency:
-  group: hostinger-deploy
-  cancel-in-progress: true
+    inputs:
+      note:
+        description: "Use workflow Deploy to Hostinger (deploy.yml) instead"
+        required: false
+        default: "disabled"
 
 jobs:
-  deploy:
+  noop:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build static site (outputs ./out)
-        run: npm run build
-
-      - name: Install lftp
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-
-      # Wait until Hostinger accepts FTP again (they often block after
-      # several failed/dropped sessions from GitHub runners).
-      - name: Wait for FTP port
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      - name: Point to active workflow
         run: |
-          for i in 1 2 3 4 5 6; do
-            echo "FTP check $i/6..."
-            if nc -zv -w 15 "$FTP_SERVER" 21; then
-              echo "FTP port is open"
-              exit 0
-            fi
-            echo "Port not ready — waiting 60s"
-            sleep 60
-          done
-          echo "FTP port still unreachable after retries"
+          echo "This workflow is disabled to avoid dual FTP deploys."
+          echo "Use: .github/workflows/deploy.yml"
           exit 1
-
-      # lftp reconnects mid-transfer; avoids the SamKirkland 550 stale-state bug.
-      - name: Upload build with lftp
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          lftp -c "
-            set ssl:verify-certificate no;
-            set ftp:ssl-allow yes;
-            set ftp:ssl-force false;
-            set ftp:passive-mode true;
-            set ftp:list-options -a;
-            set net:max-retries 30;
-            set net:reconnect-interval-base 20;
-            set net:reconnect-interval-multiplier 1;
-            set net:timeout 180;
-            set xfer:clobber on;
-            set cmd:fail-exit true;
-            open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" ftp://${FTP_SERVER};
-            lcd out;
-            cd domains/webologyx.com/public_html;
-            mirror --reverse --delete --verbose --parallel=1 --no-perms --exclude-glob .git* --exclude-glob .ftp-deploy-sync-state*;
-            bye
-          "

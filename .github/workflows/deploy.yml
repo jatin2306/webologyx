@@ -6,29 +6,30 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Dry run: show what would change, upload nothing"
+        description: "Dry run: build and verify only, upload nothing"
         type: boolean
         default: false
 
 permissions:
   contents: read
 
-# One deploy at a time. Never cancel a running deploy half-way: queue instead.
 concurrency:
   group: hostinger-production-deploy
   cancel-in-progress: false
 
 env:
-  FTP_PORT: 21
-  FTP_SERVER_DIR: ./public_html/   # use ./ if your FTP login already lands inside public_html
   BUILD_DIR: out
-  MIN_FILES: 20                    # refuse to deploy a suspiciously small build
+  MIN_FILES: 20
+  # Hostinger account FTP root usually contains public_html directly.
+  # Override with repo variable FTP_REMOTE_DIR if yours differs
+  # (e.g. domains/webologyx.com/public_html).
+  FTP_REMOTE_DIR_DEFAULT: public_html
 
 jobs:
   deploy:
     name: Build and deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -46,12 +47,10 @@ jobs:
       - name: Build (static export)
         run: npm run build
 
-      # Safety gate: a broken or empty build must never reach the server,
-      # because the sync would treat missing files as "deleted".
       - name: Verify build output
         run: |
           set -euo pipefail
-          [ -d "$BUILD_DIR" ]            || { echo "::error::$BUILD_DIR/ not found. Is output: 'export' set in next.config?"; exit 1; }
+          [ -d "$BUILD_DIR" ]            || { echo "::error::$BUILD_DIR/ not found"; exit 1; }
           [ -f "$BUILD_DIR/index.html" ] || { echo "::error::$BUILD_DIR/index.html missing"; exit 1; }
           [ -d "$BUILD_DIR/_next" ]      || { echo "::error::$BUILD_DIR/_next missing"; exit 1; }
           count=$(find "$BUILD_DIR" -type f | wc -l)
@@ -59,113 +58,77 @@ jobs:
           echo "Build contains $count files ($size)"
           [ "$count" -ge "$MIN_FILES" ]  || { echo "::error::Only $count files (< $MIN_FILES). Aborting."; exit 1; }
 
-      # Keeps the previous deploy's assets so visitors with an old page open
-      # do not hit missing JS/CSS chunks. Falls back gracefully if the cache is gone.
-      - name: Restore previous asset generation
-        uses: actions/cache@v4
-        with:
-          path: .deploy-prev
-          key: deploy-prev-${{ github.run_id }}
-          restore-keys: |
-            deploy-prev-
+      - name: Install lftp
+        if: ${{ inputs.dry_run != true }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      # Split the build in two groups:
-      #   pages  = *.html and *.txt (page content, route payloads, robots.txt)
-      #   assets = everything else (_next/static, images, fonts, .htaccess ...)
-      # Assets go live first, pages last, so a page never points at a missing file.
-      - name: Prepare deploy folders
+      - name: Wait for FTP port
+        if: ${{ inputs.dry_run != true }}
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
         run: |
           set -euo pipefail
-          rm -rf .deploy
-          mkdir -p .deploy/new-assets .deploy/assets .deploy/pages
-          ( cd "$BUILD_DIR" && find . -type f ! -name '*.html' ! -name '*.txt' -print0 \
-              | xargs -0 -r cp --parents -t ../.deploy/new-assets )
-          ( cd "$BUILD_DIR" && find . -type f \( -name '*.html' -o -name '*.txt' \) -print0 \
-              | xargs -0 -r cp --parents -t ../.deploy/pages )
-          # previous generation first, current build on top (current wins)
-          if [ -d .deploy-prev ]; then cp -a .deploy-prev/. .deploy/assets/; fi
-          cp -a .deploy/new-assets/. .deploy/assets/
-          echo "Assets to sync: $(find .deploy/assets -type f | wc -l) files"
-          echo "Pages to sync:  $(find .deploy/pages -type f | wc -l) files"
+          for i in 1 2 3 4 5 6; do
+            echo "FTP check $i/6..."
+            if nc -zv -w 15 "$FTP_SERVER" 21; then
+              echo "FTP port is open"
+              exit 0
+            fi
+            echo "Port not ready — waiting 60s"
+            sleep 60
+          done
+          echo "::error::FTP port still unreachable after retries"
+          exit 1
 
-      - name: Phase 1/2 - sync assets
-        id: assets
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ env.FTP_PORT }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          security: loose
-          local-dir: ./.deploy/assets/
-          server-dir: ${{ env.FTP_SERVER_DIR }}
-          state-name: .ftp-state-assets.json
-          timeout: 60000
-          log-level: standard
-          dry-run: ${{ inputs.dry_run == true }}
-
-      - name: Phase 1/2 - retry assets (only if the first attempt failed)
-        if: steps.assets.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ env.FTP_PORT }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          security: loose
-          local-dir: ./.deploy/assets/
-          server-dir: ${{ env.FTP_SERVER_DIR }}
-          state-name: .ftp-state-assets.json
-          timeout: 60000
-          log-level: standard
-          dry-run: ${{ inputs.dry_run == true }}
-
-      - name: Phase 2/2 - sync pages
-        id: pages
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ env.FTP_PORT }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          security: loose
-          local-dir: ./.deploy/pages/
-          server-dir: ${{ env.FTP_SERVER_DIR }}
-          state-name: .ftp-state-pages.json
-          timeout: 60000
-          log-level: standard
-          dry-run: ${{ inputs.dry_run == true }}
-
-      - name: Phase 2/2 - retry pages (only if the first attempt failed)
-        if: steps.pages.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ env.FTP_PORT }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          security: loose
-          local-dir: ./.deploy/pages/
-          server-dir: ${{ env.FTP_SERVER_DIR }}
-          state-name: .ftp-state-pages.json
-          timeout: 60000
-          log-level: standard
-          dry-run: ${{ inputs.dry_run == true }}
-
-      # Only reached when both phases succeeded; saved to the cache by the post step.
-      - name: Remember this build's assets for the next deploy
+      # lftp creates missing dirs and reconnects; avoids SamKirkland 550 on
+      # hashed _next/static/<buildId> folders after a stale sync state.
+      - name: Upload with lftp
         if: ${{ inputs.dry_run != true }}
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ vars.FTP_REMOTE_DIR || 'public_html' }}
         run: |
-          rm -rf .deploy-prev
-          cp -a .deploy/new-assets .deploy-prev
+          set -euo pipefail
+          REMOTE_DIR="${FTP_REMOTE_DIR:-public_html}"
+          echo "Uploading ./$BUILD_DIR → /$REMOTE_DIR"
 
-      # Optional: set a repository variable SITE_URL (e.g. https://example.com)
+          # Ensure remote _next tree exists before mirror (Hostinger 550 guard).
+          HASH_DIRS=$(find "$BUILD_DIR/_next/static" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null || true)
+
+          {
+            echo 'set ssl:verify-certificate no'
+            echo 'set ftp:ssl-allow yes'
+            echo 'set ftp:ssl-force false'
+            echo 'set ftp:passive-mode true'
+            echo 'set ftp:list-options -a'
+            echo 'set ftp:create-missing-dirs yes'
+            echo 'set net:max-retries 40'
+            echo 'set net:reconnect-interval-base 15'
+            echo 'set net:reconnect-interval-multiplier 1'
+            echo 'set net:timeout 180'
+            echo 'set xfer:clobber on'
+            echo 'set mirror:parallel-transfer-count 1'
+            echo 'set cmd:fail-exit yes'
+            echo "open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" ftp://${FTP_SERVER}"
+            echo "cd /"
+            echo "mkdir -p ${REMOTE_DIR}"
+            echo "cd ${REMOTE_DIR}"
+            echo "mkdir -p _next/static"
+            if [ -n "$HASH_DIRS" ]; then
+              while IFS= read -r hash; do
+                [ -n "$hash" ] || continue
+                echo "mkdir -p _next/static/${hash}"
+              done <<< "$HASH_DIRS"
+            fi
+            echo "lcd ${BUILD_DIR}"
+            echo "mirror --reverse --delete --verbose --parallel=1 --no-perms --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
+            echo 'bye'
+          } > /tmp/lftp-deploy.txt
+
+          lftp -f /tmp/lftp-deploy.txt
+
       - name: Smoke test live site
         if: ${{ inputs.dry_run != true && vars.SITE_URL != '' }}
         env:
@@ -175,7 +138,7 @@ jobs:
           base="${SITE_URL%/}"
           curl -fsS --retry 5 --retry-delay 5 --retry-all-errors -o /dev/null \
             -w "Homepage: HTTP %{http_code}\n" "$base/"
-          asset=$(grep -o '/_next/static/[^"]*\.js' "$BUILD_DIR/index.html" | head -n 1 || true)
+          asset=$(grep -oE '/_next/static/[^"]+\.js' "$BUILD_DIR/index.html" | head -n 1 || true)
           if [ -n "$asset" ]; then
             curl -fsS --retry 3 --retry-delay 5 --retry-all-errors -o /dev/null \
               -w "Asset $asset: HTTP %{http_code}\n" "$base$asset"

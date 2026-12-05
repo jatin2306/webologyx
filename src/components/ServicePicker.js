@@ -42,7 +42,7 @@ const stats = [
 
 export default function ServicePicker() {
   return (
-    <section className="svc" aria-label="Services">
+    <section className="svc" id="services" aria-label="Services">
       <div className="svc-shell">
         <header className="svc-head">
           <p className="svc-pill">Our services</p>

@@ -6,6 +6,8 @@ import Footer from "../components/Footer";
 import CookieConsent from "../components/CookieConsent";
 import AnalyticsGate from "../components/AnalyticsGate";
 import LeadCaptureModal from "../components/LeadCaptureModal";
+import TawkToChat from "../components/TawkToChat";
+import { homeSections } from "@/data/homeSections";
 import { brandName, brandShort, contactEmail, siteUrl, socialLinks } from "@/data/site";
 import { defaultOgImage } from "@/lib/seo";
 
@@ -131,6 +133,17 @@ export default function RootLayout({ children }) {
         url: siteUrl,
         publisher: { "@id": `${siteUrl}/#organization` },
         inLanguage: "en",
+        hasPart: [
+          { "@type": "WebPage", name: "Home", url: `${siteUrl}/` },
+          { "@type": "WebPage", name: "About us", url: `${siteUrl}/about-us` },
+          { "@type": "WebPage", name: "Work", url: `${siteUrl}/work` },
+          { "@type": "WebPage", name: "Contact", url: `${siteUrl}/contact-us` },
+          ...homeSections.map((section) => ({
+            "@type": "WebPage",
+            name: section.title,
+            url: `${siteUrl}/${section.slug}`,
+          })),
+        ],
       },
     ],
   };
@@ -161,6 +174,7 @@ export default function RootLayout({ children }) {
         <CookieConsent />
         <LeadCaptureModal />
         <AnalyticsGate />
+        <TawkToChat />
       </body>
     </html>
   );

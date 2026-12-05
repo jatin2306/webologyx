@@ -27,7 +27,7 @@ html.dp-nav-mega-open body {
 /* Brand: white and blue */
 :root {
   --dp-nav-bar-h: 3.75rem;
-  --dp-nav-promo-h: 2.75rem;
+  --dp-nav-promo-h: 2rem;
   --dp-nav-total-h: calc(var(--dp-nav-bar-h) + var(--dp-nav-promo-h));
 
   --color-brand-blue: #246cd8;

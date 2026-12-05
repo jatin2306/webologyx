@@ -1,4 +1,5 @@
 import { getCaseStudySlugs } from "@/data/caseStudies";
+import { getHomeSectionSlugs } from "@/data/homeSections";
 import { portfolioFilters, portfolioServiceFilters } from "@/data/portfolioFilterConfig";
 import { siteUrl } from "@/data/site";
 
@@ -12,6 +13,11 @@ const routes = [
   { path: "/book-a-call", priority: 0.7, changeFrequency: "monthly" },
   { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/terms-of-service", priority: 0.3, changeFrequency: "yearly" },
+  ...getHomeSectionSlugs().map((slug) => ({
+    path: `/${slug}`,
+    priority: 0.75,
+    changeFrequency: "monthly",
+  })),
   // Filtered work pages that canonicalize to themselves.
   ...portfolioFilters
     .filter((filter) => filter.id !== "all")

@@ -11,12 +11,12 @@ import { contactEmail } from "@/data/site";
 import "./footer.css";
 
 const serviceLinks = [
-  { label: "Custom software", href: "/#services" },
+  { label: "Custom software", href: "/services" },
   { label: "Web platforms", href: "/work/capabilities/enterprise" },
   { label: "Mobile apps", href: "/work/capabilities/mobile" },
   { label: "AI solutions", href: "/work/capabilities/ai" },
   { label: "E-commerce & rewards", href: "/work/capabilities/commerce" },
-  { label: "QA testing", href: "/#services" },
+  { label: "Tech stack", href: "/tech-stack" },
   { label: "Hire developers", href: "/contact-us" },
 ];
 
@@ -33,11 +33,11 @@ const industryLinks = [
 
 const companyLinks = [
   { label: "About us", href: "/about-us" },
+  { label: "How we work", href: "/how-we-work" },
   { label: "Our work", href: "/work" },
+  { label: "Clients", href: "/clients" },
   { label: "Book a call", href: "/book-a-call" },
   { label: "Contact us", href: "/contact-us" },
-  { label: "Privacy policy", href: "/privacy-policy" },
-  { label: "Terms of service", href: "/terms-of-service" },
 ];
 
 const socialLinks = [

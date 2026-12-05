@@ -5,6 +5,18 @@
   min-width: 0;
 }
 
+#home,
+#services,
+#featured-work,
+#about,
+#how-we-work,
+#tech-stack,
+#testimonials,
+#engagement,
+#home-contact {
+  scroll-margin-top: calc(var(--dp-nav-total-h, 5.75rem) + 0.5rem);
+}
+
 /* ── About (#about) — compact, viewport-aware ── */
 .about-anchor {
   scroll-margin-top: calc(var(--dp-nav-total-h) + 0.5rem);

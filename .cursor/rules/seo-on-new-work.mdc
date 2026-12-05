@@ -1,0 +1,43 @@
+---
+description: Always ship SEO with any new page, section, or content work
+alwaysApply: true
+---
+
+# SEO on every new change
+
+When adding or changing pages, sections, routes, portfolio items, or marketing copy, include SEO in the same change. Do not leave it for later.
+
+## Required for new public routes / pages
+
+- Use `buildPageMetadata` from `@/lib/seo` (`title`, `description`, `path`, `keywords`).
+- Prefer unique titles/descriptions; keep under ~60 / ~155 characters when practical.
+- Set a stable canonical `path`.
+- Add or update JSON-LD when the page represents a product, case study, FAQ, or major landing section.
+
+## Required for new homepage sections
+
+- Register the section in `src/data/homeSections.js` with `slug`, `id`, `title`, `description`, `keywords`, `summary`, and `points`.
+- Use a matching `id` on the section DOM so `/[slug]` SSR + scroll targeting stays indexable.
+- Keep one clear `h2` (section) and `h3`s for cards/items; do not skip heading levels.
+
+## Required for portfolio / featured work / case studies
+
+- Meaningful image `alt` text (project + context), never empty or generic like "image".
+- Link case studies and live URLs with descriptive anchor text.
+- Prefer real project images under `/public/images/portfolio/` and reference them in metadata/OG when the page is project-specific.
+- Keep `portfolioProjects` / featured lists in sync with public copy so titles and URLs stay consistent.
+
+## Copy & markup habits
+
+- Write for humans first; include natural keywords for the service/industry.
+- Use semantic landmarks (`section`, `article`, `nav`, `header`) and accessible labels.
+- Do not invent fake reviews, ratings, or Organization claims in schema.
+- Static export site: avoid SEO that depends on client-only redirects for indexable URLs.
+
+## Checklist before finishing
+
+1. Metadata (or homeSections entry) updated
+2. Headings and IDs correct
+3. Image alts present
+4. Internal links crawlable (real `<a>` / `Link`, not click-only divs)
+5. Schema updated when the surface is a major page or list

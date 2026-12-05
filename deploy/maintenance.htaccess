@@ -15,9 +15,10 @@ DirectoryIndex maintenance.html index.html
   RewriteCond %{HTTP_HOST} ^webologyx\.com$ [NC]
   RewriteRule ^ https://www.webologyx.com%{REQUEST_URI} [R=301,L]
 
-  # Allow the waiting page and deploy probe through.
+  # Allow the waiting page and deploy probes through.
   RewriteRule ^maintenance\.html$ - [L]
   RewriteRule ^deploy-stamp\.txt$ - [L]
+  RewriteRule ^deploy-lock\.txt$ - [L]
 
   # Everything else shows the waiting screen.
   RewriteRule ^ /maintenance.html [L]

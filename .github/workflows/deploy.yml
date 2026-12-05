@@ -109,6 +109,7 @@ jobs:
           echo "Expected stamp: $(tr '\n' ' ' < "$BUILD_ABS/deploy-stamp.txt")"
 
           HASH_DIRS=$(find "$BUILD_ABS/_next/static" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null || true)
+          printf 'deploying %s\n' "$GITHUB_SHA" > "$DEPLOY_ABS/deploy-lock.txt"
 
           lftp_base() {
             echo 'set ssl:verify-certificate no'
@@ -136,6 +137,7 @@ jobs:
                 echo 'put .htaccess'
               fi
               echo 'rm -f maintenance.html'
+              echo 'rm -f deploy-lock.txt'
               echo 'bye'
             } > /tmp/lftp-maintenance-off.txt
             lftp -f /tmp/lftp-maintenance-off.txt || true
@@ -174,6 +176,7 @@ jobs:
             echo "lcd ${DEPLOY_ABS}"
             echo 'put maintenance.html'
             echo 'put maintenance.htaccess'
+            echo 'put deploy-lock.txt'
             echo 'rm -f .htaccess'
             echo 'mv maintenance.htaccess .htaccess'
             echo 'echo Waiting screen live'

@@ -7,6 +7,7 @@ import CookieConsent from "../components/CookieConsent";
 import AnalyticsGate from "../components/AnalyticsGate";
 import LeadCaptureModal from "../components/LeadCaptureModal";
 import TawkToChat from "../components/TawkToChat";
+import DeployWatch from "../components/DeployWatch";
 import { homeSections } from "@/data/homeSections";
 import { brandName, brandShort, contactEmail, siteUrl, socialLinks } from "@/data/site";
 import { defaultOgImage } from "@/lib/seo";
@@ -176,6 +177,7 @@ export default function RootLayout({ children }) {
         <LeadCaptureModal />
         <AnalyticsGate />
         <TawkToChat />
+        <DeployWatch />
       </body>
     </html>
   );

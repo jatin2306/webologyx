@@ -2,7 +2,9 @@ import HomePageContent from "@/components/HomePageContent";
 import { brandName } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = buildPageMetadata({
+const homeTitle = `${brandName} | Technology & Software Development Company`;
+
+const base = buildPageMetadata({
   title: "Technology & Software Development Company",
   description:
     "Webologyx Technologies builds custom software, web platforms, mobile apps, and AI solutions for growing businesses — with featured work across fintech, healthcare, and commerce.",
@@ -21,6 +23,22 @@ export const metadata = buildPageMetadata({
     "product case studies",
   ],
 });
+
+export const metadata = {
+  ...base,
+  // Brand first so the browser tab does not truncate to "Technology…".
+  title: {
+    absolute: homeTitle,
+  },
+  openGraph: {
+    ...base.openGraph,
+    title: homeTitle,
+  },
+  twitter: {
+    ...base.twitter,
+    title: homeTitle,
+  },
+};
 
 export default function Home() {
   return <HomePageContent />;

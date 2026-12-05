@@ -94,25 +94,27 @@ jobs:
           REMOTE_DIR="${FTP_REMOTE_DIR:-public_html}"
           FILE_COUNT=$(find "$BUILD_DIR" -type f | wc -l)
           echo "Uploading ./$BUILD_DIR → /$REMOTE_DIR ($FILE_COUNT files)"
-          echo "Hostinger often pauses on the first remote listing — heartbeat every 30s means it is still alive."
+          echo "Heartbeat = still alive (Hostinger listing can take a few minutes)."
 
           HASH_DIRS=$(find "$BUILD_DIR/_next/static" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null || true)
 
-          {
+          lftp_base() {
             echo 'set ssl:verify-certificate no'
             echo 'set ftp:ssl-allow yes'
             echo 'set ftp:ssl-force false'
             echo 'set ftp:passive-mode true'
-            echo 'set ftp:list-options -a'
             echo 'set net:max-retries 12'
             echo 'set net:reconnect-interval-base 5'
             echo 'set net:reconnect-interval-multiplier 1'
             echo 'set net:timeout 90'
-            # Keep concurrency low — Hostinger shared FTP stalls/hangs at 8+.
-            echo 'set net:connection-limit 3'
+            echo 'set net:connection-limit 4'
             echo 'set xfer:clobber on'
-            echo 'set mirror:parallel-transfer-count 3'
+            echo 'set mirror:parallel-transfer-count 4'
             echo "open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" ftp://${FTP_SERVER}"
+          }
+
+          {
+            lftp_base
             # Hostinger returns 550 "File exists" on mkdir — ignore with -f + fail-exit off.
             echo 'set cmd:fail-exit no'
             echo 'cd /'
@@ -128,9 +130,8 @@ jobs:
             fi
             echo 'set cmd:fail-exit yes'
             echo "lcd ${BUILD_DIR}"
-            # --ignore-time: skip unchanged same-size files (CI mtimes are always fresh).
-            # --parallel=3: fast enough without Hostinger connection stalls.
-            echo "mirror --reverse --delete --ignore-time --parallel=3 --no-perms --no-umask --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
+            # No full-tree --delete (that caused 15–20 min deploys).
+            echo "mirror --reverse --ignore-time --parallel=4 --no-perms --no-umask --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
             echo 'bye'
           } > /tmp/lftp-deploy.txt
 
@@ -146,6 +147,36 @@ jobs:
 
           lftp -f /tmp/lftp-deploy.txt
           echo "FTP mirror finished at $(date -u +%H:%M:%S) UTC"
+
+          # Prune only stale Next.js hashed folders (cheap vs full-tree --delete).
+          if [ -n "$HASH_DIRS" ]; then
+            echo "Pruning old _next/static build hashes..."
+            {
+              lftp_base
+              echo "cd /${REMOTE_DIR}/_next/static"
+              echo 'cls -1'
+              echo 'bye'
+            } > /tmp/lftp-list.txt
+            mapfile -t REMOTE_HASHES < <(lftp -f /tmp/lftp-list.txt | sed 's/\r$//' | awk 'NF && $0 !~ /^[.]{1,2}$/')
+            {
+              lftp_base
+              echo 'set cmd:fail-exit no'
+              echo "cd /${REMOTE_DIR}/_next/static"
+              for remote in "${REMOTE_HASHES[@]:-}"; do
+                keep=0
+                while IFS= read -r local_hash; do
+                  [ "$remote" = "$local_hash" ] && keep=1 && break
+                done <<< "$HASH_DIRS"
+                if [ "$keep" -eq 0 ] && [[ "$remote" =~ ^[A-Za-z0-9_-]+$ ]]; then
+                  echo "rm -r -f ${remote}"
+                  echo "echo removed ${remote}"
+                fi
+              done
+              echo 'bye'
+            } > /tmp/lftp-prune.txt
+            lftp -f /tmp/lftp-prune.txt || true
+            echo "Hash prune finished"
+          fi
 
       - name: Smoke test live site
         if: ${{ inputs.dry_run != true && vars.SITE_URL != '' }}

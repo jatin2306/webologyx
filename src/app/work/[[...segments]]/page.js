@@ -1,6 +1,7 @@
 import PortfolioPageContent from "@/components/PortfolioPageContent";
 import { portfolioFilters, portfolioServiceFilters } from "@/data/portfolioFilterConfig";
-import { brandName, siteUrl } from "@/data/site";
+import { brandName } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   const industries = portfolioFilters
@@ -86,16 +87,18 @@ export async function generateMetadata({ params }) {
   const { segments } = await params;
   const meta = metaForSegments(segments);
 
-  return {
+  return buildPageMetadata({
     title: meta.title,
     description: meta.description,
-    alternates: { canonical: meta.path },
-    openGraph: {
-      title: `${meta.title} | ${brandName}`,
-      description: meta.description,
-      url: `${siteUrl}${meta.path}`,
-    },
-  };
+    path: meta.path,
+    keywords: [
+      brandName,
+      meta.title,
+      "software case studies",
+      "product portfolio",
+      "custom software projects",
+    ],
+  });
 }
 
 export default async function WorkPage({ params }) {

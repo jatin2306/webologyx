@@ -1,44 +1,74 @@
 [
   {
-    "name": "Rajesh Kumar",
-    "designation": "Director",
-    "company": "Tech Solutions Ltd",
-    "text": "Webologyx Technologies provided excellent service for our website development. Their team was professional, responsive, and delivered exactly what we needed on time.",
+    "name": "James Whitaker",
+    "designation": "Director of Product",
+    "company": "Northline Systems, Austin, USA",
+    "category": "Web development",
+    "text": "Our recent US marketplace rebuild with Webologyx was smooth end to end. The web platform launched on schedule and handled peak traffic without drama.",
     "rating": 5
   },
   {
-    "name": "Priya Sharma",
-    "designation": "Marketing Manager",
-    "company": "E-Commerce Hub",
-    "text": "Outstanding digital marketing solutions! Our online visibility increased significantly after working with their expert team. Highly recommended!",
+    "name": "Sophie Laurent",
+    "designation": "Head of Mobile",
+    "company": "Meridian Retail, Lyon, France",
+    "category": "Mobile development",
+    "text": "They delivered our consumer iOS and Android app for the French market in one release cycle. Clean UX, solid performance, and a team that stayed close to product goals.",
     "rating": 5
   },
   {
-    "name": "Neha Gupta",
-    "designation": "Business Owner",
-    "company": "Fashion Boutique",
-    "text": "SEO services helped us rank on the first page of Google. The transparency and regular reports kept us informed throughout the process.",
+    "name": "Elena Rossi",
+    "designation": "CTO",
+    "company": "Atelier Nova, Milan, Italy",
+    "category": "AI solutions",
+    "text": "Webologyx built the AI recommendation layer for our European catalog. Relevance improved quickly, and the integration into our existing web stack was careful and clear.",
     "rating": 5
   },
   {
-    "name": "Amit Patel",
-    "designation": "CEO",
-    "company": "StartUp Innovations",
-    "text": "The mobile app development service was top-notch. The team understood our requirements perfectly and delivered a user-friendly application.",
+    "name": "Marcus Berg",
+    "designation": "Operations Lead",
+    "company": "Orbit Industrial, Berlin, Germany",
+    "category": "IoT solutions",
+    "text": "Our Germany plant IoT dashboard now streams live sensor data with reliable alerts. The project moved from pilot to production faster than our previous vendor attempts.",
     "rating": 5
   },
   {
-    "name": "Vikram Singh",
-    "designation": "Product Manager",
-    "company": "FinTech Solutions",
-    "text": "Professional team with deep technical knowledge. They provided valuable suggestions that improved our product significantly.",
-    "rating": 5
-  },
-  {
-    "name": "Sana Iqbal",
+    "name": "Oliver Hayes",
     "designation": "Founder",
-    "company": "BrightCare Health",
-    "text": "Their design and development approach was smooth, fast, and very thoughtful. The final product exceeded our expectations.",
+    "company": "Ledger & Co, London, UK",
+    "category": "Web development",
+    "text": "They rebuilt our UK SaaS web app with a clearer architecture and faster pages. Support after launch was practical, not ticket theatre.",
+    "rating": 5
+  },
+  {
+    "name": "Claire Dubois",
+    "designation": "VP Engineering",
+    "company": "BrightCare Health, Amsterdam, Netherlands",
+    "category": "AI solutions",
+    "text": "The AI assistant they shipped for our Dutch care platform cuts routine triage time every week. Documentation and model handoff were thorough enough for our internal team.",
+    "rating": 5
+  },
+  {
+    "name": "Daniel Brooks",
+    "designation": "CEO",
+    "company": "Harbor Pay, Seattle, USA",
+    "category": "Mobile development",
+    "text": "Our US fintech mobile app went from prototype to App Store with Webologyx owning the hard release details. Security reviews and store submission felt controlled.",
+    "rating": 5
+  },
+  {
+    "name": "Ingrid Nilsson",
+    "designation": "Innovation Manager",
+    "company": "Nordic Facilities, Stockholm, Sweden",
+    "category": "IoT solutions",
+    "text": "They connected our Swedish smart-building IoT fleet into one ops console. Device onboarding, dashboards, and remote controls all work the way facilities staff expected.",
+    "rating": 5
+  },
+  {
+    "name": "Thomas Keller",
+    "designation": "Product Director",
+    "company": "Alpine Analytics, Zurich, Switzerland",
+    "category": "Web & AI",
+    "text": "Our Switzerland analytics product now combines a modern web app with practical AI insights. The recent sprint with Webologyx was focused, measurable, and easy to run across time zones.",
     "rating": 5
   }
 ]

@@ -1,19 +1,18 @@
 import BookCallPageContent from "@/components/BookCallPageContent";
-import { brandName, siteUrl } from "@/data/site";
+import { brandName } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Book a Call — Discuss Your Project",
   description: `Book a 30-minute call with ${brandName}. Discuss scope, timelines, and how a dedicated team can build your product.`,
-  alternates: {
-    canonical: "/book-a-call",
-  },
-  openGraph: {
-    title: `Book a Call | ${brandName}`,
-    description:
-      "Book a call to discuss your product, dedicated teams, or digital transformation with our senior business consultant.",
-    url: `${siteUrl}/book-a-call`,
-  },
-};
+  path: "/book-a-call",
+  keywords: [
+    "book a call Webologyx",
+    "software consultation",
+    "product discovery call",
+    brandName,
+  ],
+});
 
 export default function BookCallPage() {
   return <BookCallPageContent />;

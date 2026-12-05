@@ -1,18 +1,12 @@
-import { brandName, contactEmail, siteUrl } from "@/data/site";
+import { brandName, contactEmail } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 import "../privacy-policy/privacy.css";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Terms of Service",
   description: `Terms for using the ${brandName} website, including acceptable use and how to contact the team.`,
-  alternates: {
-    canonical: "/terms-of-service",
-  },
-  openGraph: {
-    title: `Terms of Service | ${brandName}`,
-    description: `Terms for using the ${brandName} website.`,
-    url: `${siteUrl}/terms-of-service`,
-  },
-};
+  path: "/terms-of-service",
+});
 
 export default function TermsOfServicePage() {
   return (
@@ -41,8 +35,7 @@ export default function TermsOfServicePage() {
 
           <h2>Contact</h2>
           <p>
-            Questions about these terms can go to{" "}
-            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+            Questions about these terms can go to <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
           </p>
         </div>
       </div>

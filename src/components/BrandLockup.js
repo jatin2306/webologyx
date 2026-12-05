@@ -1,7 +1,12 @@
 import Link from "next/link";
 import "./brand-lockup.css";
 
-export default function BrandLockup({ className = "", ...props }) {
+export default function BrandLockup({ className = "", variant = "dark", ...props }) {
+  const src =
+    variant === "light"
+      ? "/images/logo-wordmark-light.png"
+      : "/images/logo-wordmark.png";
+
   return (
     <Link
       href="/"
@@ -10,8 +15,8 @@ export default function BrandLockup({ className = "", ...props }) {
       {...props}
     >
       <img
-        src="/images/logo-wordmark.png"
-        alt=""
+        src={src}
+        alt="Webologyx Technologies"
         width={901}
         height={155}
         className="brand-lockup-mark"

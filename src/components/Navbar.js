@@ -5,10 +5,11 @@ import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { FaBars, FaTimes } from "react-icons/fa";
-import { ArrowRight, Sparkles, ChevronDown } from "lucide-react";
+import { ArrowRight, Mail, Sparkles, ChevronDown } from "lucide-react";
 import NavMegaPanel from "./NavMegaPanel";
 import ContactForm from "./ContactForm";
 import BrandLockup from "./BrandLockup";
+import { contactEmail } from "@/data/site";
 import "./site-header.css";
 
 const navLinks = [
@@ -51,12 +52,17 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 8);
+      const isScrolled = window.scrollY > 8;
+      setScrolled(isScrolled);
+      document.documentElement.classList.toggle("dp-promo-hidden", isScrolled);
       updateActiveSection();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.documentElement.classList.remove("dp-promo-hidden");
+    };
   }, [updateActiveSection]);
 
   useEffect(() => {
@@ -200,6 +206,21 @@ export default function Navbar() {
   return (
     <>
       <header className={headerClass} onMouseLeave={closeMegaMenu}>
+        <div className="site-header-promo" aria-label="Contact and booking">
+          <div className="site-wrap">
+            <div className="site-header-promo-inner">
+              <a href={`mailto:${contactEmail}`} className="site-header-promo-email">
+                <Mail size={14} strokeWidth={2.2} aria-hidden="true" />
+                <span>{contactEmail}</span>
+              </a>
+              <p className="site-header-promo-cta">
+                Free scoping call for new projects.{" "}
+                <Link href="/book-a-call">Book now</Link>
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="site-header-bar">
           <div className="site-wrap">
             <div className="site-container relative">
@@ -215,9 +236,6 @@ export default function Navbar() {
 
                 <div className="site-header-mobile-row lg:contents">
                   <div className="site-header-actions">
-                    <Link href="/book-a-call" className="site-header-btn-outline" onClick={closeMegaMenu}>
-                      Book a Call
-                    </Link>
                     <Link
                       href="/contact-us"
                       className="site-header-btn-gradient"
@@ -255,7 +273,7 @@ export default function Navbar() {
         className={`lg:hidden fixed inset-0 z-40 transition-opacity duration-300 ${
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
-        style={{ top: scrolled ? "3.15rem" : "var(--dp-nav-bar-h)" }}
+        style={{ top: "var(--dp-nav-total-h)" }}
       >
         <div
           className="absolute inset-0 bg-[var(--color-text)]/20 backdrop-blur-sm"

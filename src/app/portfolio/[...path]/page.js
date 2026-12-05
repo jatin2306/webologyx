@@ -1,4 +1,5 @@
 import { portfolioFilters, portfolioServiceFilters } from "@/data/portfolioFilterConfig";
+import { buildPageMetadata } from "@/lib/seo";
 import PortfolioPathRedirect from "./redirect-client";
 
 export function generateStaticParams() {
@@ -22,11 +23,12 @@ export async function generateMetadata({ params }) {
   const { path } = await params;
   const target = `/work/${path.join("/")}`;
 
-  return {
+  return buildPageMetadata({
     title: `Portfolio Moved: ${path.join(" / ")}`,
     description: `This portfolio page now lives at ${target}. Follow the link to see these projects.`,
-    alternates: { canonical: target },
-  };
+    path: target,
+    noIndex: true,
+  });
 }
 
 export default function PortfolioPathPage() {

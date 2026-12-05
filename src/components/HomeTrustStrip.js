@@ -31,7 +31,7 @@ function MarqueeBrand({ item }) {
         {item.image ? (
           <Image
             src={item.image}
-            alt=""
+            alt={`${item.name} logo`}
             width={56}
             height={36}
             className="home-trust-marquee-logo-img"

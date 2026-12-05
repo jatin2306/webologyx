@@ -9,6 +9,7 @@
 }
 
 html.dp-promo-hidden {
+  --dp-nav-promo-h: 0px;
   --dp-nav-total-h: var(--dp-nav-bar-h);
 }
 

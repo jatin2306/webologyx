@@ -1,3 +1,4 @@
+import { getCaseStudySlugs } from "@/data/caseStudies";
 import { portfolioFilters, portfolioServiceFilters } from "@/data/portfolioFilterConfig";
 import { siteUrl } from "@/data/site";
 
@@ -22,10 +23,15 @@ const routes = [
       priority: 0.5,
       changeFrequency: "monthly",
     })),
+  ...getCaseStudySlugs().map((slug) => ({
+    path: `/work/case/${slug}`,
+    priority: 0.7,
+    changeFrequency: "monthly",
+  })),
 ];
 
 export default function sitemap() {
-  const lastModified = new Date("2026-12-02");
+  const lastModified = new Date("2026-12-05");
 
   return routes.map((route) => ({
     url: `${siteUrl}${route.path === "/" ? "/" : route.path}`,

@@ -27,8 +27,8 @@ html.dp-nav-mega-open body {
 /* Brand: white and blue */
 :root {
   --dp-nav-bar-h: 3.75rem;
-  --dp-nav-promo-h: 0px;
-  --dp-nav-total-h: var(--dp-nav-bar-h);
+  --dp-nav-promo-h: 2.75rem;
+  --dp-nav-total-h: calc(var(--dp-nav-bar-h) + var(--dp-nav-promo-h));
 
   --color-brand-blue: #246cd8;
   --color-brand-orange: #246cd8;
@@ -937,19 +937,6 @@ textarea:focus-visible {
 ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
 
 /* ── Navbar ── */
-.nav-promo-bar {
-  background: var(--color-primary);
-}
-
-.nav-promo-bar p {
-  color: rgba(255, 255, 255, 0.95);
-  font-weight: 500;
-}
-
-.nav-promo-bar a {
-  color: #ffffff;
-  font-weight: 700;
-}
 
 /* Animated marquee border (logo cyan → blue → violet) */
 .nav-marquee-wrap {

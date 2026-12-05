@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="s-bubble" x1="48" y1="24" x2="98" y2="70" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF2FF"/>
+      <stop offset="1" stop-color="#B7D0FF"/>
+    </linearGradient>
+    <linearGradient id="s-band" x1="28" y1="34" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9FC0FF"/>
+      <stop offset="1" stop-color="#5B93F5"/>
+    </linearGradient>
+    <filter id="s-shadow" x="14" y="14" width="96" height="92" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#7AA4F5" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#s-shadow)">
+    <path d="M58 28h28a16 16 0 0 1 16 16v10a16 16 0 0 1-16 16H78l-10 10v-10H58a16 16 0 0 1-16-16V44a16 16 0 0 1 16-16Z" fill="url(#s-bubble)"/>
+    <circle cx="66" cy="50" r="3.2" fill="#6EA0FF"/>
+    <circle cx="76" cy="50" r="3.2" fill="#6EA0FF"/>
+    <circle cx="86" cy="50" r="3.2" fill="#6EA0FF"/>
+    <path d="M34 52a22 22 0 0 1 44 0" stroke="url(#s-band)" stroke-width="8" stroke-linecap="round"/>
+    <rect x="26" y="48" width="14" height="22" rx="7" fill="#3B74F2"/>
+    <rect x="72" y="48" width="14" height="22" rx="7" fill="#3B74F2"/>
+    <path d="M30 68c0 8 8 14 18 14h4" stroke="#6EA0FF" stroke-width="6" stroke-linecap="round"/>
+    <rect x="28" y="74" width="12" height="8" rx="4" fill="#8EB6FF"/>
+  </g>
+</svg>

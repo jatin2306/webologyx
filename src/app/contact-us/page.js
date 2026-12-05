@@ -1,18 +1,18 @@
 import ContactForm from "@/components/ContactForm";
-import { brandName, siteUrl } from "@/data/site";
+import { brandName } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Contact Us",
   description: `Contact ${brandName} about your project. Share your goals and the team will reply with a plan for web, mobile, and custom software.`,
-  alternates: {
-    canonical: "/contact-us",
-  },
-  openGraph: {
-    title: `Contact Us | ${brandName}`,
-    description: `Start a project with ${brandName}. Send an inquiry and we will follow up with scope, timeline, and next steps.`,
-    url: `${siteUrl}/contact-us`,
-  },
-};
+  path: "/contact-us",
+  keywords: [
+    "contact Webologyx",
+    "hire software developers",
+    "start a software project",
+    brandName,
+  ],
+});
 
 export default function ContactUsPage() {
   return <ContactForm />;

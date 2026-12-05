@@ -147,33 +147,53 @@
     height: auto;
     max-height: none;
     overflow: visible;
+    padding: 36px 16px;
   }
 
   .svc-shell {
     height: auto;
+    padding: 0 8px;
+  }
+
+  .svc-head h2 {
+    font-size: clamp(26px, 5.5vw, 36px);
   }
 
   .svc-cards,
   .svc-stats {
     grid-template-columns: 1fr 1fr;
   }
+
+  .svc-card {
+    min-height: 148px;
+    padding: 16px 14px 14px;
+  }
 }
 
 @media (max-width: 640px) {
   .svc {
-    padding: 28px 12px;
+    padding: 32px 14px;
   }
 
   .svc-shell {
-    padding: 0 14px;
+    padding: 0;
   }
 
   .svc-cards,
   .svc-stats {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .svc-cards {
+    margin-top: 20px;
+  }
+
+  .svc-card {
+    min-height: 0;
   }
 
   .svc-stats {
-    margin-top: 40px;
+    margin-top: 28px;
   }
 }

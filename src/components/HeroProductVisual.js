@@ -40,7 +40,7 @@ export default function HeroProductVisual() {
             >
               <Image
                 src={slide.imageSrc}
-                alt=""
+                alt={`${slide.title || slide.client || "Webologyx"} project screenshot`}
                 fill
                 className="object-cover object-top"
                 sizes="(max-width: 1024px) 90vw, 520px"

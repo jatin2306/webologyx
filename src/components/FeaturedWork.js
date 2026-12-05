@@ -16,31 +16,99 @@ const featured = [
   {
     id: "first-rewards",
     category: "Fintech dashboard",
-    description: "Real-time reporting platform for a finance team.",
+    description:
+      "Real-time reporting platform for a finance team — dashboards, exports, and role-based views.",
     result: "42% faster reporting",
+    metric: "8 weeks",
+    metricLabel: "First release",
+    points: ["Live KPI dashboards", "Role-based access", "Export-ready reports"],
     tags: ["Web platform", "Fintech"],
-    visual: "chart",
     image: "/images/work/first-rewards.jpg",
   },
   {
     id: "altuwell",
     name: "Sideria",
-    href: "/work",
     category: "Clinic management",
-    description: "Patient booking and records app for clinics.",
+    description:
+      "Patient booking and records app for clinics — schedules, history, and day-to-day ops in one place.",
     result: "30k+ patients onboarded",
+    metric: "Mobile + web",
+    metricLabel: "Delivery",
+    points: ["Appointment booking", "Patient records", "Clinic workflows"],
     tags: ["Mobile app", "Healthcare"],
-    visual: "phones",
     image: "/images/work/altuwell.jpg",
   },
   {
     id: "shopwise",
     category: "Gift cards & rewards",
-    description: "A platform to buy gift cards, browse offers, and earn rewards.",
+    description:
+      "A platform to buy gift cards, browse offers, and earn rewards with a clean checkout path.",
     result: "+38% conversions",
+    metric: "Rewards loop",
+    metricLabel: "Growth focus",
+    points: ["Gift card catalog", "Offers & rewards", "Checkout flows"],
     tags: ["E-commerce", "Rewards"],
-    visual: "panels",
     image: "/images/work/shopwise.jpg",
+  },
+  {
+    id: "stillra",
+    category: "Trading automation",
+    description:
+      "Intelligent trading workflows and monitoring so operators can move faster with clearer controls.",
+    result: "Live ops across markets",
+    metric: "24/7",
+    metricLabel: "Ops coverage",
+    points: ["Automation rules", "Live monitoring", "Operator tooling"],
+    tags: ["Fintech", "Automation"],
+    image: "/images/portfolio/stillra.png",
+  },
+  {
+    id: "myclinicdesk",
+    category: "Healthcare SaaS",
+    description:
+      "Clinic software for Indian doctors — bookings, records, and billing built for daily use.",
+    result: "Used daily in clinics",
+    metric: "SaaS",
+    metricLabel: "Product model",
+    points: ["Doctor schedules", "Patient billing", "Clinic admin"],
+    tags: ["SaaS", "Healthcare"],
+    image: "/images/portfolio/myclinicdesk.png",
+  },
+  {
+    id: "goldsky",
+    category: "Investment platform",
+    description:
+      "Modern investor experience for portfolio tracking, insights, and cleaner decision flows.",
+    result: "Cleaner investor journeys",
+    metric: "Web app",
+    metricLabel: "Surface",
+    points: ["Portfolio views", "Investor insights", "Guided journeys"],
+    tags: ["Web platform", "Finance"],
+    image: "/images/portfolio/goldsky.png",
+  },
+  {
+    id: "wasalt",
+    category: "Real estate",
+    description:
+      "Property discovery and lead flows that help buyers and sellers move from browse to contact faster.",
+    result: "Faster property discovery",
+    metric: "Marketplace",
+    metricLabel: "Product type",
+    points: ["Property search", "Lead capture", "Seller flows"],
+    tags: ["Marketplace", "Real estate"],
+    image: "/images/portfolio/wasalt-hero.png",
+  },
+  {
+    id: "tr-capital",
+    category: "Private markets",
+    description:
+      "Deal and portfolio tooling for a capital platform team — visibility without the noise.",
+    result: "Clearer deal visibility",
+    metric: "Dashboard",
+    metricLabel: "Primary UI",
+    points: ["Deal tracking", "Portfolio views", "Team workflows"],
+    tags: ["Fintech", "Dashboard"],
+    image: "/images/portfolio/tr-capital.png",
   },
 ];
 
@@ -55,57 +123,14 @@ const projects = featured
       description: item.description,
       tags: item.tags,
       result: item.result,
-      href: item.href || project.url || "/work",
-      visual: item.visual,
+      metric: item.metric,
+      metricLabel: item.metricLabel,
+      points: item.points,
+      href: `/work/case/${item.id}`,
       image: item.image,
     };
   })
   .filter(Boolean);
-
-function WorkVisual({ type, image, name }) {
-  if (image) {
-    return (
-      <div className="work-feat-visual work-feat-visual-photo">
-        <img src={image} alt={`${name} project`} />
-      </div>
-    );
-  }
-  if (type === "chart") {
-    return (
-      <div className="work-feat-visual work-feat-visual-chart" aria-hidden="true">
-        <i style={{ height: "38%" }} />
-        <i style={{ height: "62%" }} />
-        <i style={{ height: "48%" }} />
-        <i style={{ height: "84%" }} />
-        <i style={{ height: "56%" }} />
-        <i style={{ height: "70%" }} />
-      </div>
-    );
-  }
-  if (type === "phones") {
-    return (
-      <div className="work-feat-visual work-feat-visual-phones" aria-hidden="true">
-        <div>
-          <b />
-          <b />
-          <b />
-        </div>
-        <div>
-          <b />
-          <b />
-          <b />
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div className="work-feat-visual work-feat-visual-panels" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </div>
-  );
-}
 
 export default function FeaturedWork() {
   return (
@@ -117,6 +142,10 @@ export default function FeaturedWork() {
             <h2>
               Built for growth, <em>proven in numbers</em>
             </h2>
+            <p className="work-feat-sub">
+              A selection of products we designed, built, and shipped with teams
+              across fintech, healthcare, and commerce.
+            </p>
           </div>
           <Link href="/work" className="work-feat-btn">
             View all work
@@ -129,11 +158,20 @@ export default function FeaturedWork() {
         <div className="work-feat-list">
           {projects.map((project, index) => (
             <article
-              key={project.name}
+              key={`${project.index}-${project.name}`}
               className={`work-feat-row${index % 2 === 1 ? " is-flip" : ""}`}
             >
               <div className="work-feat-media">
-                <WorkVisual type={project.visual} image={project.image} name={project.name} />
+                <div className="work-feat-visual work-feat-visual-photo">
+                  <img
+                    src={project.image}
+                    alt={`${project.name} case study preview`}
+                    width={960}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
               <div className="work-feat-body">
                 <p className="work-feat-meta">
@@ -141,23 +179,47 @@ export default function FeaturedWork() {
                 </p>
                 <h3>{project.name}</h3>
                 <p className="work-feat-desc">{project.description}</p>
+
+                <ul className="work-feat-points">
+                  {project.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+
                 <div className="work-feat-tags">
                   {project.tags.map((tag) => (
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
-                <p className="work-feat-result">{project.result}</p>
-                {project.href.startsWith("/") ? (
-                  <Link href={project.href} className="work-feat-link">
-                    Case study
-                    <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
-                  </Link>
-                ) : (
-                  <a href={project.href} className="work-feat-link" target="_blank" rel="noreferrer">
-                    Case study
-                    <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
-                  </a>
-                )}
+
+                <div className="work-feat-foot">
+                  <div className="work-feat-metrics">
+                    <div>
+                      <strong>{project.result}</strong>
+                      <span>Impact</span>
+                    </div>
+                    <div>
+                      <strong>{project.metric}</strong>
+                      <span>{project.metricLabel}</span>
+                    </div>
+                  </div>
+                  {project.href.startsWith("/") ? (
+                    <Link href={project.href} className="work-feat-link">
+                      Case study
+                      <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
+                    </Link>
+                  ) : (
+                    <a
+                      href={project.href}
+                      className="work-feat-link"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Case study
+                      <ArrowUpRight size={14} strokeWidth={2.2} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}

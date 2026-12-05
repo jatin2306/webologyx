@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="l-body" x1="40" y1="18" x2="78" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D7E6FF"/>
+    </linearGradient>
+    <linearGradient id="l-fin" x1="34" y1="58" x2="86" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7EAEFF"/>
+      <stop offset="1" stop-color="#3B74F2"/>
+    </linearGradient>
+    <filter id="l-shadow" x="16" y="10" width="90" height="100" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#7AA4F5" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g filter="url(#l-shadow)">
+    <ellipse cx="60" cy="96" rx="22" ry="8" fill="#D9E8FF"/>
+    <path d="M60 16c10 12 16 28 16 42 0 10-7 18-16 18s-16-8-16-18c0-14 6-30 16-42Z" fill="url(#l-body)"/>
+    <circle cx="60" cy="42" r="7" fill="#6EA0FF"/>
+    <circle cx="60" cy="42" r="3.5" fill="#EAF2FF"/>
+    <path d="M44 70c4 2 10 6 12 12-8-1-14-5-18-10 2-1 4-2 6-2Zm32 0c-4 2-10 6-12 12 8-1 14-5 18-10-2-1-4-2-6-2Z" fill="url(#l-fin)"/>
+    <path d="M54 78c2 8 4 14 6 18 2-4 4-10 6-18-4 1-8 1-12 0Z" fill="#5B93F5"/>
+    <path d="M57 84c1.5 5 2.5 8 3 10 .5-2 1.5-5 3-10h-6Z" fill="#FFB457"/>
+    <path d="M58.5 86c1 3 1.5 5 1.5 6.5.2-1.5.8-3.5 1.5-6.5h-3Z" fill="#FFE08A"/>
+  </g>
+</svg>

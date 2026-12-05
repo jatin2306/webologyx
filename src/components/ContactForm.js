@@ -57,6 +57,13 @@ export default function ContactForm({ embedded = false }) {
   const [status, setStatus] = useState({ type: "idle", message: "" });
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const email = new URLSearchParams(window.location.search).get("email");
+    if (!email) return;
+    setFormData((prev) => (prev.email ? prev : { ...prev, email }));
+  }, []);
+
+  useEffect(() => {
     const intro = introRef.current;
     const form = formRef.current;
     if (!intro || !form) return undefined;

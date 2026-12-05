@@ -89,7 +89,7 @@ export default function PortfolioThumb({
           <div className="home-portfolio-thumb__frame">
             <Image
               src={imageSrc}
-              alt=""
+              alt={title ? `${title} project screenshot` : "Project screenshot"}
               fill
               className={`portfolio-thumb-img object-contain object-top transition-transform duration-500 group-hover:scale-[1.02] ${
                 imageLoaded ? "portfolio-thumb-img--loaded" : "portfolio-thumb-img--loading"
@@ -102,7 +102,7 @@ export default function PortfolioThumb({
         ) : (
           <Image
             src={imageSrc}
-            alt=""
+            alt={title ? `${title} project screenshot` : "Project screenshot"}
             fill
             className={`object-cover object-center transition-transform duration-500 group-hover:scale-[1.04] ${
               imageLoaded ? "portfolio-thumb-img--loaded" : "portfolio-thumb-img--loading"

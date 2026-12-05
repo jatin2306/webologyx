@@ -1,10 +1,13 @@
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
+import CertificationsBar from "../components/CertificationsBar";
 import Footer from "../components/Footer";
 import CookieConsent from "../components/CookieConsent";
 import AnalyticsGate from "../components/AnalyticsGate";
-import { brandName, brandShort, contactEmail, siteUrl } from "@/data/site";
+import LeadCaptureModal from "../components/LeadCaptureModal";
+import { brandName, brandShort, contactEmail, siteUrl, socialLinks } from "@/data/site";
+import { defaultOgImage } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,15 +22,8 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const ogImage = {
-  url: "/images/logo-wordmark.png",
-  width: 901,
-  height: 155,
-  alt: "Webologyx Technologies",
-};
-
 export const metadata = {
-  metadataBase: new URL("https://www.webologyx.com"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "WebologyX | Technology & Software Development Company",
     template: "%s | WebologyX",
@@ -48,25 +44,31 @@ export const metadata = {
   authors: [{ name: brandName, url: siteUrl }],
   creator: brandName,
   publisher: brandName,
+  category: "technology",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.webologyx.com",
+    url: siteUrl,
     siteName: brandName,
     title: "WebologyX | Technology & Software Development Company",
     description:
       "Building digital products, scalable software and modern web experiences.",
-    images: [ogImage],
+    images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "WebologyX | Technology & Software Development Company",
     description:
       "Custom software, web development and digital solutions.",
-    images: ["/images/logo-wordmark.png"],
+    images: [`${siteUrl}${defaultOgImage.url}`],
   },
   robots: {
     index: true,
@@ -74,6 +76,9 @@ export const metadata = {
     googleBot: {
       index: true,
       follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 };
@@ -91,6 +96,8 @@ export default function RootLayout({ children }) {
         logo: {
           "@type": "ImageObject",
           url: `${siteUrl}/images/logo-wordmark.png`,
+          width: 901,
+          height: 155,
         },
         image: `${siteUrl}/images/logo-wordmark.png`,
         description:
@@ -98,6 +105,7 @@ export default function RootLayout({ children }) {
         slogan: "Product engineering for startups and enterprises.",
         email: contactEmail,
         telephone: "+91-9205210930",
+        sameAs: socialLinks,
         address: {
           "@type": "PostalAddress",
           streetAddress: "Noida One, B-8, Block B, Industrial Area, Sector 62",
@@ -112,14 +120,14 @@ export default function RootLayout({ children }) {
           contactType: "customer service",
           email: contactEmail,
           areaServed: "Worldwide",
-          availableLanguage: ["English"],
+          availableLanguage: ["English", "Hindi"],
         },
       },
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
         name: brandName,
-        alternateName: [brandShort],
+        alternateName: [brandShort, "WebologyX"],
         url: siteUrl,
         publisher: { "@id": `${siteUrl}/#organization` },
         inLanguage: "en",
@@ -145,11 +153,13 @@ export default function RootLayout({ children }) {
           {children}
         </main>
 
-        <footer className="relative z-20 isolate">
+        <div className="relative z-20 isolate">
+          <CertificationsBar />
           <Footer />
-        </footer>
+        </div>
 
         <CookieConsent />
+        <LeadCaptureModal />
         <AnalyticsGate />
       </body>
     </html>

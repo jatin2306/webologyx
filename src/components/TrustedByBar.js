@@ -21,7 +21,17 @@ const trustedByLogos = [
 
 function Logo({ logo, hidden }) {
   if (logo.src) {
-    return <img className="trusted-by-logo" src={logo.src} alt={hidden ? "" : logo.name} />;
+    return (
+      <img
+        className="trusted-by-logo"
+        src={logo.src}
+        alt={hidden ? "" : `${logo.name} logo`}
+        width={160}
+        height={48}
+        loading="lazy"
+        decoding="async"
+      />
+    );
   }
 
   return <span className="trusted-by-logo">{logo.name}</span>;

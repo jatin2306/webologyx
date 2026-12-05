@@ -89,7 +89,7 @@ jobs:
           echo "::error::FTP port still unreachable after retries"
           exit 1
 
-      # Fast deploy: force site/code upload; skip unchanged images by size.
+      # ~2 min target: skip same-size files; only force HTML + stamp every deploy.
       - name: Upload with lftp
         if: ${{ inputs.dry_run != true }}
         env:
@@ -103,10 +103,9 @@ jobs:
           ROOT="${GITHUB_WORKSPACE:-$PWD}"
           BUILD_ABS="$ROOT/$BUILD_DIR"
           DEPLOY_ABS="$ROOT/deploy"
-          CODE_COUNT=$(find "$BUILD_ABS" -type f ! -path "$BUILD_ABS/images/*" | wc -l)
-          IMAGE_COUNT=$(find "$BUILD_ABS/images" -type f 2>/dev/null | wc -l || echo 0)
-          echo "Uploading ./$BUILD_DIR → /$REMOTE_DIR"
-          echo "Force upload: $CODE_COUNT site files | Skip-unchanged: $IMAGE_COUNT images"
+          HTML_COUNT=$(find "$BUILD_ABS" -type f -name '*.html' | wc -l)
+          echo "Uploading ./$BUILD_DIR → /$REMOTE_DIR (2-min mode)"
+          echo "Force: $HTML_COUNT HTML pages + stamp | Skip unchanged: everything else by size"
           echo "Expected stamp: $(tr '\n' ' ' < "$BUILD_ABS/deploy-stamp.txt")"
 
           HASH_DIRS=$(find "$BUILD_ABS/_next/static" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null || true)
@@ -120,9 +119,9 @@ jobs:
             echo 'set net:reconnect-interval-base 3'
             echo 'set net:reconnect-interval-multiplier 1'
             echo 'set net:timeout 60'
-            echo 'set net:connection-limit 6'
+            echo 'set net:connection-limit 8'
             echo 'set xfer:clobber on'
-            echo 'set mirror:parallel-transfer-count 6'
+            echo 'set mirror:parallel-transfer-count 8'
             echo "open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" ftp://${FTP_SERVER}"
           }
 
@@ -145,7 +144,7 @@ jobs:
 
           (
             while true; do
-              sleep 20
+              sleep 15
               echo "[$(date -u +%H:%M:%S) UTC] FTP still running..."
             done
           ) &
@@ -156,7 +155,6 @@ jobs:
           }
           trap cleanup EXIT
 
-          # One FTP session: waiting screen → code → images → done prep
           {
             lftp_base
             echo 'set cmd:fail-exit no'
@@ -173,7 +171,6 @@ jobs:
               done <<< "$HASH_DIRS"
             fi
 
-            # Waiting screen (absolute lcd — relative lcd sticks and breaks later paths)
             echo "lcd ${DEPLOY_ABS}"
             echo 'put maintenance.html'
             echo 'put maintenance.htaccess'
@@ -184,18 +181,13 @@ jobs:
             echo 'set cmd:fail-exit yes'
             echo "lcd ${BUILD_ABS}"
 
-            # 1) Site/code always overwrites (HTML, _next, etc). Skip heavy images here.
-            echo 'echo Uploading site files...'
-            echo "mirror --reverse --parallel=6 --no-perms --no-umask --exclude-glob .htaccess --exclude-glob images --exclude-glob images/** --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
+            # 1) Fast path: only transfer missing/changed-size files (_next hashes, images, etc.)
+            echo 'echo Syncing by size (skip unchanged)...'
+            echo "mirror --reverse --ignore-time --parallel=8 --no-perms --no-umask --exclude-glob .htaccess --exclude-glob maintenance.html --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
 
-            # 2) Images: only if size changed (biggest time saver).
-            if [ -d "$BUILD_ABS/images" ]; then
-              echo 'echo Syncing images (skip unchanged)...'
-              echo 'cd images'
-              echo "lcd ${BUILD_ABS}/images"
-              echo "mirror --reverse --ignore-time --parallel=6 --no-perms --no-umask"
-              echo "cd /${REMOTE_DIR}"
-            fi
+            # 2) Always overwrite HTML + stamp (same-size pages still change content)
+            echo 'echo Forcing HTML + deploy stamp...'
+            echo "mirror --reverse --parallel=8 --no-perms --no-umask --include-glob '*/' --include-glob '*.html' --include-glob 'deploy-stamp.txt' --exclude-glob '*'"
 
             echo 'echo Mirror complete'
             echo 'bye'

@@ -100,13 +100,16 @@ jobs:
         run: |
           set -euo pipefail
           REMOTE_DIR="${FTP_REMOTE_DIR:-domains/webologyx.com/public_html}"
-          CODE_COUNT=$(find "$BUILD_DIR" -type f ! -path "$BUILD_DIR/images/*" | wc -l)
-          IMAGE_COUNT=$(find "$BUILD_DIR/images" -type f 2>/dev/null | wc -l || echo 0)
+          ROOT="${GITHUB_WORKSPACE:-$PWD}"
+          BUILD_ABS="$ROOT/$BUILD_DIR"
+          DEPLOY_ABS="$ROOT/deploy"
+          CODE_COUNT=$(find "$BUILD_ABS" -type f ! -path "$BUILD_ABS/images/*" | wc -l)
+          IMAGE_COUNT=$(find "$BUILD_ABS/images" -type f 2>/dev/null | wc -l || echo 0)
           echo "Uploading ./$BUILD_DIR → /$REMOTE_DIR"
           echo "Force upload: $CODE_COUNT site files | Skip-unchanged: $IMAGE_COUNT images"
-          echo "Expected stamp: $(tr '\n' ' ' < "$BUILD_DIR/deploy-stamp.txt")"
+          echo "Expected stamp: $(tr '\n' ' ' < "$BUILD_ABS/deploy-stamp.txt")"
 
-          HASH_DIRS=$(find "$BUILD_DIR/_next/static" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null || true)
+          HASH_DIRS=$(find "$BUILD_ABS/_next/static" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null || true)
 
           lftp_base() {
             echo 'set ssl:verify-certificate no'
@@ -129,8 +132,8 @@ jobs:
               lftp_base
               echo 'set cmd:fail-exit no'
               echo "cd /${REMOTE_DIR}"
-              if [ -f "$BUILD_DIR/.htaccess" ]; then
-                echo "lcd ${BUILD_DIR}"
+              if [ -f "$BUILD_ABS/.htaccess" ]; then
+                echo "lcd ${BUILD_ABS}"
                 echo 'put .htaccess'
               fi
               echo 'rm -f maintenance.html'
@@ -170,8 +173,8 @@ jobs:
               done <<< "$HASH_DIRS"
             fi
 
-            # Waiting screen
-            echo 'lcd deploy'
+            # Waiting screen (absolute lcd — relative lcd sticks and breaks later paths)
+            echo "lcd ${DEPLOY_ABS}"
             echo 'put maintenance.html'
             echo 'put maintenance.htaccess'
             echo 'rm -f .htaccess'
@@ -179,17 +182,17 @@ jobs:
             echo 'echo Waiting screen live'
 
             echo 'set cmd:fail-exit yes'
-            echo "lcd ${BUILD_DIR}"
+            echo "lcd ${BUILD_ABS}"
 
             # 1) Site/code always overwrites (HTML, _next, etc). Skip heavy images here.
             echo 'echo Uploading site files...'
-            echo "mirror --reverse --parallel=6 --no-perms --no-umask --exclude-glob .htaccess --exclude-glob images/** --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
+            echo "mirror --reverse --parallel=6 --no-perms --no-umask --exclude-glob .htaccess --exclude-glob images --exclude-glob images/** --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
 
             # 2) Images: only if size changed (biggest time saver).
-            if [ -d "$BUILD_DIR/images" ]; then
+            if [ -d "$BUILD_ABS/images" ]; then
               echo 'echo Syncing images (skip unchanged)...'
               echo 'cd images'
-              echo 'lcd images'
+              echo "lcd ${BUILD_ABS}/images"
               echo "mirror --reverse --ignore-time --parallel=6 --no-perms --no-umask"
               echo "cd /${REMOTE_DIR}"
             fi

@@ -333,6 +333,8 @@
       (function () {
         var statusEl = document.getElementById("status");
         var tries = 0;
+        var liveStreak = 0;
+        var goingLive = false;
         var marker = "data-webologyx-maintenance";
 
         function bust(url) {
@@ -344,28 +346,47 @@
         }
 
         function goLive() {
+          if (goingLive) return;
+          goingLive = true;
           statusEl.textContent = "Update complete — opening the site…";
-          window.location.replace(bust("/"));
+          window.location.replace("/");
         }
 
         function check() {
+          if (goingLive) return;
           tries += 1;
           statusEl.textContent =
             "Still updating… automatic check " + tries;
 
-          fetch(bust("/"), {
+          // Stay put while the deploy lock exists — do not bounce to "/" early.
+          fetch(bust("/deploy-lock.txt"), {
             cache: "no-store",
-            headers: { "Cache-Control": "no-cache" },
+            headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
           })
-            .then(function (res) {
-              return res.text();
+            .then(function (lockRes) {
+              if (lockRes.ok) {
+                liveStreak = 0;
+                return null;
+              }
+              return fetch(bust("/"), {
+                cache: "no-store",
+                headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
+              }).then(function (res) {
+                return res.text();
+              });
             })
             .then(function (html) {
+              if (html == null) return;
               if (siteIsLive(html)) {
-                goLive();
+                liveStreak += 1;
+                if (liveStreak >= 2) goLive();
+              } else {
+                liveStreak = 0;
               }
             })
-            .catch(function () {});
+            .catch(function () {
+              liveStreak = 0;
+            });
         }
 
         check();

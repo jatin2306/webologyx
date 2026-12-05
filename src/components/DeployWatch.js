@@ -3,95 +3,69 @@
 import { useEffect } from "react";
 
 const LOCK_URL = "/deploy-lock.txt";
-const PROBE_URL = "/__wx_deploy_check";
 const MAINTENANCE_URL = "/maintenance.html";
-const POLL_MS = 2000;
-const MARKER = "data-webologyx-maintenance";
+const POLL_MS = 4000;
+const CONFIRM_HITS = 2;
 
 function bust(url) {
   return `${url}${url.includes("?") ? "&" : "?"}_=${Date.now()}`;
 }
 
-async function isMaintenanceLive() {
-  // 1) Explicit lock uploaded at the start of deploy.
+async function lockIsActive() {
   try {
-    const lock = await fetch(bust(LOCK_URL), {
+    const res = await fetch(bust(LOCK_URL), {
       cache: "no-store",
       headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
     });
-    if (lock.ok) {
-      const body = await lock.text();
-      if (/deploying/i.test(body)) return true;
-    }
+    if (!res.ok) return false;
+    const body = await res.text();
+    return /deploying/i.test(body);
   } catch {
-    /* keep trying other signals */
+    return false;
   }
-
-  // 2) Maintenance .htaccess rewrites unknown paths to the waiting page.
-  //    A normal 404 here means the live site is still up.
-  try {
-    const probe = await fetch(bust(PROBE_URL), {
-      cache: "no-store",
-      headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
-    });
-    if (!probe.ok) return false;
-    if (probe.headers.get("X-Webologyx-Maintenance") === "1") return true;
-    const html = await probe.text();
-    if (html.includes(MARKER) || html.includes("Update in progress")) return true;
-  } catch {
-    /* offline / mid-swap blip */
-  }
-
-  return false;
 }
 
 /**
  * If a deploy starts while the visitor already has the site open,
- * jump them to the waiting screen automatically (no manual refresh).
+ * jump them to the waiting screen once the deploy lock is confirmed.
  */
 export default function DeployWatch() {
   useEffect(() => {
+    // Already on the waiting screen — do nothing.
+    if (window.location.pathname.endsWith("/maintenance.html")) return;
+
     let cancelled = false;
     let timer;
     let inFlight = false;
+    let hits = 0;
+    let redirected = false;
 
     async function check() {
-      if (cancelled || inFlight) return;
+      if (cancelled || inFlight || redirected) return;
       inFlight = true;
       try {
-        if (await isMaintenanceLive()) {
-          if (!cancelled) {
-            window.location.replace(bust(MAINTENANCE_URL));
+        if (await lockIsActive()) {
+          hits += 1;
+          if (hits >= CONFIRM_HITS) {
+            redirected = true;
+            window.location.replace(MAINTENANCE_URL);
+            return;
           }
-          return;
+        } else {
+          hits = 0;
         }
       } finally {
         inFlight = false;
       }
-      if (!cancelled) {
+      if (!cancelled && !redirected) {
         timer = window.setTimeout(check, POLL_MS);
       }
     }
 
-    function scheduleSoon() {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(check, 0);
-    }
-
-    function onVisibility() {
-      if (document.visibilityState === "visible") scheduleSoon();
-    }
-
-    // Immediate first check, then every 2s. Also re-check on tab focus.
-    scheduleSoon();
-    window.addEventListener("focus", scheduleSoon);
-    document.addEventListener("visibilitychange", onVisibility);
-
+    timer = window.setTimeout(check, POLL_MS);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
-      window.removeEventListener("focus", scheduleSoon);
-      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 

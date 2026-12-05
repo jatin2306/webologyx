@@ -4,16 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta http-equiv="refresh" content="20" />
-    <title>Updating — Webologyx Technologies</title>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <title>Site update in progress — Webologyx Technologies</title>
     <style>
       :root {
         --ink: #16325c;
         --mute: #5c6b7c;
         --blue: #246cd8;
-        --tint: #e8f1fc;
         --bg: #f3f7fd;
         --night: #0f1c2e;
+        --line: #d7e3f2;
       }
       * {
         box-sizing: border-box;
@@ -30,75 +31,145 @@
         font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
         color: var(--ink);
         background:
-          radial-gradient(ellipse 70% 50% at 20% 0%, rgba(36, 108, 216, 0.16), transparent 55%),
-          radial-gradient(ellipse 50% 40% at 100% 100%, rgba(36, 108, 216, 0.1), transparent 50%),
+          radial-gradient(ellipse 70% 50% at 20% 0%, rgba(36, 108, 216, 0.14), transparent 55%),
+          radial-gradient(ellipse 50% 40% at 100% 100%, rgba(36, 108, 216, 0.08), transparent 50%),
           var(--bg);
       }
       main {
-        width: min(28rem, 100%);
+        width: min(32rem, 100%);
         text-align: center;
       }
       .brand {
-        margin: 0 0 1.75rem;
+        margin: 0 0 1.5rem;
         font-size: clamp(1.45rem, 4vw, 1.85rem);
         font-weight: 800;
         letter-spacing: -0.045em;
         line-height: 1.1;
         color: var(--night);
       }
-      .spinner {
-        width: 2.75rem;
-        height: 2.75rem;
-        margin: 0 auto 1.5rem;
-        border: 3px solid rgba(36, 108, 216, 0.18);
-        border-top-color: var(--blue);
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin: 0 0 1.25rem;
+        padding: 0.45rem 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--blue);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .badge i {
+        width: 0.45rem;
+        height: 0.45rem;
         border-radius: 50%;
-        animation: spin 0.9s linear infinite;
+        background: var(--blue);
       }
       h1 {
         margin: 0;
-        font-size: clamp(1.35rem, 3.5vw, 1.7rem);
+        font-size: clamp(1.45rem, 3.8vw, 1.9rem);
         font-weight: 750;
         letter-spacing: -0.035em;
         line-height: 1.2;
+        color: var(--night);
       }
       p {
-        margin: 0.85rem 0 0;
+        margin: 0.9rem 0 0;
         color: var(--mute);
-        font-size: 1.02rem;
-        line-height: 1.55;
+        font-size: 1.05rem;
+        line-height: 1.6;
       }
-      .hint {
-        margin-top: 1.5rem;
-        padding-top: 1.25rem;
-        border-top: 1px solid #d7e3f2;
+      .actions {
+        margin-top: 1.75rem;
+        padding-top: 1.35rem;
+        border-top: 1px solid var(--line);
+      }
+      .actions strong {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--ink);
+        font-size: 0.98rem;
+        font-weight: 700;
+      }
+      .actions span {
         color: var(--mute);
-        font-size: 0.875rem;
+        font-size: 0.9rem;
+        line-height: 1.5;
       }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .spinner {
-          animation: none;
-          border-top-color: var(--blue);
-          opacity: 0.7;
-        }
+      #status {
+        margin-top: 1rem;
+        color: var(--blue);
+        font-size: 0.85rem;
+        font-weight: 600;
       }
     </style>
   </head>
   <body>
     <main>
       <p class="brand">Webologyx Technologies</p>
-      <div class="spinner" aria-hidden="true"></div>
-      <h1>We’re updating the site</h1>
+      <p class="badge"><i aria-hidden="true"></i> Update in progress</p>
+      <h1>We’re rolling out a new version of the site</h1>
       <p>
-        A fresh deploy is in progress. This usually takes a few minutes — hang
-        tight and we’ll be right back.
+        This isn’t a loading delay — the site is being updated right now.
+        Please check back in a few minutes, or leave this tab open.
       </p>
-      <p class="hint">This page refreshes automatically.</p>
+      <div class="actions">
+        <strong>What happens next</strong>
+        <span>
+          When the update finishes, this page refreshes on its own and the live
+          site comes back.
+        </span>
+      </div>
+      <p id="status" aria-live="polite">Checking for the new version…</p>
     </main>
+    <script>
+      (function () {
+        var statusEl = document.getElementById("status");
+        var tries = 0;
+        var marker = "Update in progress";
+
+        function bust(url) {
+          return url + (url.indexOf("?") >= 0 ? "&" : "?") + "_=" + Date.now();
+        }
+
+        function siteIsLive(html) {
+          return html && html.indexOf(marker) === -1;
+        }
+
+        function goLive() {
+          statusEl.textContent = "Update complete — opening the site…";
+          window.location.replace(bust("/"));
+        }
+
+        function check() {
+          tries += 1;
+          statusEl.textContent =
+            "Still updating… checking again (" + tries + ")";
+
+          fetch(bust("/"), {
+            cache: "no-store",
+            headers: { "Cache-Control": "no-cache" },
+          })
+            .then(function (res) {
+              return res.text();
+            })
+            .then(function (html) {
+              if (siteIsLive(html)) {
+                goLive();
+                return;
+              }
+            })
+            .catch(function () {
+              /* keep polling while deploy is mid-flight */
+            });
+        }
+
+        check();
+        setInterval(check, 5000);
+      })();
+    </script>
   </body>
 </html>

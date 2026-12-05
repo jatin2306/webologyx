@@ -89,7 +89,7 @@ jobs:
           echo "::error::FTP port still unreachable after retries"
           exit 1
 
-      # Force overwrite (CI mtimes). No full-tree --delete (too slow on Hostinger).
+      # Fast deploy: force site/code upload; skip unchanged images by size.
       - name: Upload with lftp
         if: ${{ inputs.dry_run != true }}
         env:
@@ -100,11 +100,11 @@ jobs:
         run: |
           set -euo pipefail
           REMOTE_DIR="${FTP_REMOTE_DIR:-domains/webologyx.com/public_html}"
-          FILE_COUNT=$(find "$BUILD_DIR" -type f | wc -l)
-          echo "Uploading ./$BUILD_DIR → /$REMOTE_DIR ($FILE_COUNT files)"
-          echo "If this is wrong, set GitHub Actions variable FTP_REMOTE_DIR to the domain public_html path."
+          CODE_COUNT=$(find "$BUILD_DIR" -type f ! -path "$BUILD_DIR/images/*" | wc -l)
+          IMAGE_COUNT=$(find "$BUILD_DIR/images" -type f 2>/dev/null | wc -l || echo 0)
+          echo "Uploading ./$BUILD_DIR → /$REMOTE_DIR"
+          echo "Force upload: $CODE_COUNT site files | Skip-unchanged: $IMAGE_COUNT images"
           echo "Expected stamp: $(tr '\n' ' ' < "$BUILD_DIR/deploy-stamp.txt")"
-          echo "Heartbeat = still alive (Hostinger listing can take a few minutes)."
 
           HASH_DIRS=$(find "$BUILD_DIR/_next/static" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null || true)
 
@@ -113,36 +113,16 @@ jobs:
             echo 'set ftp:ssl-allow yes'
             echo 'set ftp:ssl-force false'
             echo 'set ftp:passive-mode true'
-            echo 'set net:max-retries 12'
-            echo 'set net:reconnect-interval-base 5'
+            echo 'set net:max-retries 8'
+            echo 'set net:reconnect-interval-base 3'
             echo 'set net:reconnect-interval-multiplier 1'
-            echo 'set net:timeout 90'
-            echo 'set net:connection-limit 4'
+            echo 'set net:timeout 60'
+            echo 'set net:connection-limit 6'
             echo 'set xfer:clobber on'
-            echo 'set mirror:parallel-transfer-count 4'
+            echo 'set mirror:parallel-transfer-count 6'
             echo "open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" ftp://${FTP_SERVER}"
           }
 
-          enable_maintenance() {
-            echo "Enabling waiting screen..."
-            {
-              lftp_base
-              echo 'set cmd:fail-exit no'
-              echo 'cd /'
-              echo "mkdir -f -p ${REMOTE_DIR}"
-              echo "cd ${REMOTE_DIR}"
-              echo 'lcd deploy'
-              echo 'put maintenance.html'
-              echo 'put maintenance.htaccess'
-              echo 'rm -f .htaccess'
-              echo 'mv maintenance.htaccess .htaccess'
-              echo 'bye'
-            } > /tmp/lftp-maintenance-on.txt
-            lftp -f /tmp/lftp-maintenance-on.txt
-            echo "Waiting screen is live"
-          }
-
-          # Always restore production .htaccess (even if mirror fails mid-upload).
           restore_site() {
             echo "Restoring production site rules..."
             {
@@ -160,37 +140,10 @@ jobs:
             echo "Waiting screen removed"
           }
 
-          enable_maintenance
-
-          {
-            lftp_base
-            # Hostinger returns 550 "File exists" on mkdir — ignore with -f + fail-exit off.
-            echo 'set cmd:fail-exit no'
-            echo 'cd /'
-            echo "pwd"
-            echo "mkdir -f -p ${REMOTE_DIR}"
-            echo "cd ${REMOTE_DIR}"
-            echo "pwd"
-            echo 'mkdir -f -p _next'
-            echo 'mkdir -f -p _next/static'
-            if [ -n "$HASH_DIRS" ]; then
-              while IFS= read -r hash; do
-                [ -n "$hash" ] || continue
-                echo "mkdir -f -p _next/static/${hash}"
-              done <<< "$HASH_DIRS"
-            fi
-            echo 'set cmd:fail-exit yes'
-            echo "lcd ${BUILD_DIR}"
-            # Exclude .htaccess so mirror doesn't end maintenance early.
-            # Do NOT use --ignore-time: it skipped uploads and left old files live.
-            echo "mirror --reverse --parallel=4 --no-perms --no-umask --exclude-glob .htaccess --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
-            echo 'bye'
-          } > /tmp/lftp-deploy.txt
-
           (
             while true; do
-              sleep 30
-              echo "[$(date -u +%H:%M:%S) UTC] FTP mirror still running..."
+              sleep 20
+              echo "[$(date -u +%H:%M:%S) UTC] FTP still running..."
             done
           ) &
           HEARTBEAT_PID=$!
@@ -199,6 +152,51 @@ jobs:
             restore_site
           }
           trap cleanup EXIT
+
+          # One FTP session: waiting screen → code → images → done prep
+          {
+            lftp_base
+            echo 'set cmd:fail-exit no'
+            echo 'cd /'
+            echo "mkdir -f -p ${REMOTE_DIR}"
+            echo "cd ${REMOTE_DIR}"
+            echo 'mkdir -f -p _next'
+            echo 'mkdir -f -p _next/static'
+            echo 'mkdir -f -p images'
+            if [ -n "$HASH_DIRS" ]; then
+              while IFS= read -r hash; do
+                [ -n "$hash" ] || continue
+                echo "mkdir -f -p _next/static/${hash}"
+              done <<< "$HASH_DIRS"
+            fi
+
+            # Waiting screen
+            echo 'lcd deploy'
+            echo 'put maintenance.html'
+            echo 'put maintenance.htaccess'
+            echo 'rm -f .htaccess'
+            echo 'mv maintenance.htaccess .htaccess'
+            echo 'echo Waiting screen live'
+
+            echo 'set cmd:fail-exit yes'
+            echo "lcd ${BUILD_DIR}"
+
+            # 1) Site/code always overwrites (HTML, _next, etc). Skip heavy images here.
+            echo 'echo Uploading site files...'
+            echo "mirror --reverse --parallel=6 --no-perms --no-umask --exclude-glob .htaccess --exclude-glob images/** --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
+
+            # 2) Images: only if size changed (biggest time saver).
+            if [ -d "$BUILD_DIR/images" ]; then
+              echo 'echo Syncing images (skip unchanged)...'
+              echo 'cd images'
+              echo 'lcd images'
+              echo "mirror --reverse --ignore-time --parallel=6 --no-perms --no-umask"
+              echo "cd /${REMOTE_DIR}"
+            fi
+
+            echo 'echo Mirror complete'
+            echo 'bye'
+          } > /tmp/lftp-deploy.txt
 
           lftp -f /tmp/lftp-deploy.txt
           echo "FTP mirror finished at $(date -u +%H:%M:%S) UTC"
@@ -217,8 +215,8 @@ jobs:
             || { echo "::error::Remote deploy-stamp.txt does not match this commit. Wrong FTP folder or upload skipped."; exit 1; }
           echo "FTP stamp verified for ${GITHUB_SHA}"
 
-          # Prune only stale Next.js hashed folders (cheap vs full-tree --delete).
-          if [ -n "$HASH_DIRS" ]; then
+          # Optional prune of old Next hashes (skip unless enabled — saves a full listing).
+          if [ "${{ vars.PRUNE_NEXT_HASHES }}" = "true" ] && [ -n "$HASH_DIRS" ]; then
             echo "Pruning old _next/static build hashes..."
             {
               lftp_base
@@ -238,7 +236,6 @@ jobs:
                 done <<< "$HASH_DIRS"
                 if [ "$keep" -eq 0 ] && [[ "$remote" =~ ^[A-Za-z0-9_-]+$ ]]; then
                   echo "rm -r -f ${remote}"
-                  echo "echo removed ${remote}"
                 fi
               done
               echo 'bye'

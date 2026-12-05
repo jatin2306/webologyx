@@ -103,25 +103,28 @@ jobs:
             echo 'set ftp:ssl-force false'
             echo 'set ftp:passive-mode true'
             echo 'set ftp:list-options -a'
-            echo 'set ftp:create-missing-dirs yes'
             echo 'set net:max-retries 40'
             echo 'set net:reconnect-interval-base 15'
             echo 'set net:reconnect-interval-multiplier 1'
             echo 'set net:timeout 180'
             echo 'set xfer:clobber on'
             echo 'set mirror:parallel-transfer-count 1'
-            echo 'set cmd:fail-exit yes'
             echo "open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" ftp://${FTP_SERVER}"
-            echo "cd /"
-            echo "mkdir -p ${REMOTE_DIR}"
+            # Hostinger returns 550 "File exists" on mkdir — ignore with -f + fail-exit off.
+            echo 'set cmd:fail-exit no'
+            echo 'cd /'
+            echo "mkdir -f -p ${REMOTE_DIR}"
             echo "cd ${REMOTE_DIR}"
-            echo "mkdir -p _next/static"
+            echo 'mkdir -f -p _next'
+            echo 'mkdir -f -p _next/static'
             if [ -n "$HASH_DIRS" ]; then
               while IFS= read -r hash; do
                 [ -n "$hash" ] || continue
-                echo "mkdir -p _next/static/${hash}"
+                echo "mkdir -f -p _next/static/${hash}"
               done <<< "$HASH_DIRS"
             fi
+            # Fail the job if the actual sync breaks.
+            echo 'set cmd:fail-exit yes'
             echo "lcd ${BUILD_DIR}"
             echo "mirror --reverse --delete --verbose --parallel=1 --no-perms --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
             echo 'bye'

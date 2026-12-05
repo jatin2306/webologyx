@@ -1,51 +1,105 @@
 /** Copy & structured content for /about-us */
 
 export const aboutStats = [
-  { value: "10+", label: "Years in business" },
-  { value: "80+", label: "Projects delivered" },
-  { value: "150+", label: "In-house specialists" },
-  { value: "3", label: "Global offices" },
+  { value: "10+", label: "Years shipping products" },
+  { value: "80+", label: "Products & platforms" },
+  { value: "150+", label: "Specialists in-house" },
+  { value: "3", label: "Cities · IN · US · UK" },
 ];
 
 export const aboutStory = {
-  heading: "Building software that solves real business problems",
+  heading: "We build software people actually ship — and keep.",
+  lead:
+    "Webologyx is a product engineering company. We turn messy business problems into reliable web, mobile, and AI systems — then stay for the hard part: scale, integrations, and the next release.",
   paragraphs: [
-    "Webologyx Technologies is a product engineering company headquartered in Noida, India, with offices in the USA and the United Kingdom. We help organizations build, modernize, and scale web and mobile applications, custom software, AI-powered products, and digital experiences.",
-    "From fintech and rewards platforms to e-commerce, health, and property tech, our squads combine product thinking with hands-on engineering — discovery through launch and long-term evolution.",
+    "Headquartered in Noida with teams connected to New York and London, we work as an extension of your product org — not a ticket queue. Discovery, design, engineering, and launch sit in one squad so decisions stay fast and ownership stays clear.",
+    "From enterprise rewards and fintech to clinic SaaS, recruiting platforms, and real-estate marketplaces, the through-line is the same: sharp product thinking, disciplined engineering, and delivery you can measure.",
   ],
 };
+
+export const aboutChapters = [
+  {
+    id: "believe",
+    kicker: "01 — Belief",
+    title: "Software should feel inevitable",
+    text: "The best products don’t shout about the stack. They make the next action obvious, the data trustworthy, and the launch boring in the best way. We obsess over that feeling.",
+  },
+  {
+    id: "build",
+    kicker: "02 — Craft",
+    title: "Craft over theatre",
+    text: "Architecture reviews, honest estimates, staged rollouts, and code you can hand to another engineer without apology. We skip the slide deck heroics and ship working software.",
+  },
+  {
+    id: "stay",
+    kicker: "03 — Partnership",
+    title: "We stay after the ribbon",
+    text: "Launch is a midpoint. Integrations grow, regulations shift, users surprise you. We design for evolution — and we remain useful when priorities change.",
+  },
+];
 
 export const aboutMission = {
   mission:
     "Help organizations turn complex business challenges into reliable, scalable technology that creates measurable value.",
   vision:
-    "Build products and platforms that help teams adapt, innovate, and grow in an increasingly digital world.",
+    "Build products and platforms that help teams adapt, innovate, and grow — without trading away clarity or quality.",
 };
 
 export const aboutValues = [
   {
     title: "Quality by design",
-    text: "We embed quality in architecture, development, testing, and delivery — not only at the end of a sprint.",
+    text: "Quality lives in architecture, reviews, and release discipline — not in a last-week scramble.",
   },
   {
-    title: "Customer-first thinking",
-    text: "We start with the business problem and user need before we choose tools or stacks.",
+    title: "Customer-first",
+    text: "We start with the business problem and the user job before we pick tools.",
   },
   {
-    title: "Engineering excellence",
-    text: "We invest in strong practices, code review, and continuous learning across web, mobile, cloud, and AI.",
+    title: "Engineering depth",
+    text: "Strong practices across web, mobile, cloud, and AI — with continuous learning built in.",
   },
   {
-    title: "Transparency",
-    text: "Clear communication on scope, timelines, risks, and progress — especially on regulated and enterprise work.",
+    title: "Radical clarity",
+    text: "Scope, risks, timelines, and trade-offs said out loud — especially on regulated work.",
   },
   {
-    title: "Long-term partnerships",
-    text: "We aim to stay useful as products scale, integrations grow, and priorities shift.",
+    title: "Long partnerships",
+    text: "We aim to stay useful as products scale and integrations multiply.",
   },
   {
     title: "Practical innovation",
-    text: "We adopt new tech when it delivers real outcomes — not because it is trending.",
+    text: "New tech when it earns outcomes — never because it trends on a feed.",
+  },
+];
+
+export const aboutDomains = [
+  { name: "Fintech & rewards", note: "Banking-grade portals, loyalty, commerce" },
+  { name: "Health & clinic SaaS", note: "Booking, records, compliance, automation" },
+  { name: "AI products", note: "Companions, matching, document intelligence" },
+  { name: "Real estate", note: "Marketplaces, 3D discovery, investor tools" },
+  { name: "B2B platforms", note: "Dashboards, workflows, multi-tenant systems" },
+];
+
+export const aboutTimeline = [
+  {
+    year: "Start",
+    title: "Noida roots",
+    text: "Built as a hands-on engineering studio focused on shipping real products for growing businesses.",
+  },
+  {
+    year: "Scale",
+    title: "Squad model",
+    text: "Grew dedicated product squads — design, engineering, and delivery under one roof.",
+  },
+  {
+    year: "Reach",
+    title: "US & UK presence",
+    text: "Opened support footprints in New York and London for overlapping time zones and closer client rhythm.",
+  },
+  {
+    year: "Now",
+    title: "Product partners",
+    text: "Shipping fintech, healthcare, AI, and marketplace products with clients who stay for the next chapter.",
   },
 ];
 

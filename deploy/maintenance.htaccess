@@ -27,4 +27,5 @@ DirectoryIndex maintenance.html index.html
 <IfModule mod_headers.c>
   Header set Cache-Control "no-store, no-cache, must-revalidate"
   Header set Pragma "no-cache"
+  Header set X-Webologyx-Maintenance "1"
 </IfModule>

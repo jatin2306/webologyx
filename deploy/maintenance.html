@@ -26,6 +26,8 @@
         --white: #ffffff;
         --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
         --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+        --pad: clamp(0.75rem, 2.2vh, 1.5rem);
+        --gap: clamp(0.55rem, 1.6vh, 1.1rem);
       }
 
       * {
@@ -35,15 +37,17 @@
       html,
       body {
         margin: 0;
-        min-height: 100%;
+        height: 100%;
       }
 
       body {
         position: relative;
-        display: grid;
-        place-items: center;
-        min-height: 100svh;
-        padding: clamp(1.5rem, 4vw, 2.5rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100svh;
+        max-height: 100svh;
+        padding: var(--pad);
         overflow: hidden;
         font-family: var(--font);
         color: var(--ink);
@@ -75,23 +79,28 @@
       .shell {
         position: relative;
         z-index: 1;
-        width: min(40rem, 100%);
-        padding: clamp(1.75rem, 4vw, 2.5rem);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: min(36rem, 100%);
+        max-height: calc(100svh - (var(--pad) * 2));
+        padding: clamp(1.1rem, 3.2vh, 2rem) clamp(1.15rem, 3vw, 2rem);
+        overflow: hidden;
         border: 1px solid rgba(215, 227, 242, 0.95);
-        border-radius: 28px;
+        border-radius: clamp(1rem, 2.5vh, 1.75rem);
         background:
-          linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 251, 255, 0.88) 100%);
+          linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(247, 251, 255, 0.9) 100%);
         box-shadow:
           0 1px 0 rgba(255, 255, 255, 0.9) inset,
-          0 24px 60px rgba(15, 28, 46, 0.08);
+          0 18px 48px rgba(15, 28, 46, 0.08);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
       .brand {
-        margin: 0 0 1.35rem;
-        font-size: clamp(1.55rem, 4vw, 2rem);
+        margin: 0 0 var(--gap);
+        font-size: clamp(1.25rem, 3.4vh, 1.85rem);
         font-weight: 800;
         letter-spacing: -0.05em;
         line-height: 1.05;
@@ -102,22 +111,25 @@
       .badge {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        margin: 0 0 1.15rem;
-        padding: 0.5rem 0.95rem;
+        align-self: flex-start;
+        gap: 0.45rem;
+        margin: 0 0 var(--gap);
+        padding: 0.35rem 0.8rem;
         border: 1px solid rgba(36, 108, 216, 0.2);
         border-radius: 999px;
         background: var(--tint);
         color: var(--blue-deep);
-        font-size: 0.75rem;
+        font-size: clamp(0.65rem, 1.5vh, 0.72rem);
         font-weight: 700;
         letter-spacing: 0.07em;
         text-transform: uppercase;
+        white-space: nowrap;
       }
 
       .badge i {
-        width: 0.5rem;
-        height: 0.5rem;
+        flex: 0 0 auto;
+        width: 0.45rem;
+        height: 0.45rem;
         border-radius: 50%;
         background: var(--blue);
         box-shadow: 0 0 0 0 rgba(36, 108, 216, 0.45);
@@ -126,8 +138,8 @@
 
       h1 {
         margin: 0;
-        max-width: 16ch;
-        font-size: clamp(1.55rem, 4vw, 2.15rem);
+        max-width: 18ch;
+        font-size: clamp(1.2rem, 3.6vh, 2rem);
         font-weight: 750;
         letter-spacing: -0.04em;
         line-height: 1.15;
@@ -143,16 +155,17 @@
       }
 
       .lead {
-        margin: 1rem 0 0;
+        margin: var(--gap) 0 0;
         max-width: 34rem;
         color: var(--mute);
-        font-size: clamp(0.98rem, 2vw, 1.08rem);
-        line-height: 1.65;
+        font-size: clamp(0.85rem, 2.1vh, 1.02rem);
+        line-height: 1.5;
       }
 
       .track {
-        margin-top: 1.65rem;
-        height: 6px;
+        flex: 0 0 auto;
+        margin-top: clamp(0.85rem, 2.2vh, 1.35rem);
+        height: 5px;
         overflow: hidden;
         border-radius: 999px;
         background: rgba(36, 108, 216, 0.12);
@@ -169,68 +182,68 @@
 
       .panel {
         display: grid;
-        gap: 0.85rem;
-        margin-top: 1.65rem;
-        padding: 1.15rem 1.2rem;
+        gap: clamp(0.45rem, 1.2vh, 0.7rem);
+        margin-top: clamp(0.85rem, 2.2vh, 1.35rem);
+        padding: clamp(0.7rem, 1.8vh, 1rem) clamp(0.8rem, 2vw, 1.1rem);
         border: 1px solid var(--line);
-        border-radius: 18px;
+        border-radius: 14px;
         background: rgba(255, 255, 255, 0.72);
       }
 
       .panel-row {
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: 0.75rem;
+        gap: 0.65rem;
         align-items: start;
         text-align: left;
       }
 
       .panel-row strong {
         display: block;
-        margin-bottom: 0.15rem;
+        margin-bottom: 0.1rem;
         color: var(--night);
-        font-size: 0.92rem;
+        font-size: clamp(0.8rem, 1.9vh, 0.9rem);
         font-weight: 700;
         letter-spacing: -0.02em;
       }
 
       .panel-row span {
         color: var(--mute);
-        font-size: 0.86rem;
-        line-height: 1.45;
+        font-size: clamp(0.75rem, 1.7vh, 0.84rem);
+        line-height: 1.4;
       }
 
       .icon {
         display: grid;
         place-items: center;
-        width: 2rem;
-        height: 2rem;
-        border-radius: 10px;
+        width: 1.7rem;
+        height: 1.7rem;
+        border-radius: 8px;
         background: var(--tint);
         color: var(--blue);
-        font-size: 0.85rem;
+        font-size: 0.78rem;
         font-weight: 800;
       }
 
       #status {
-        margin: 1.25rem 0 0;
+        margin: clamp(0.7rem, 1.8vh, 1.05rem) 0 0;
         color: var(--blue);
-        font-size: 0.85rem;
+        font-size: clamp(0.75rem, 1.7vh, 0.84rem);
         font-weight: 650;
         letter-spacing: -0.01em;
       }
 
       .foot {
-        margin: 1.1rem 0 0;
+        margin: clamp(0.45rem, 1.2vh, 0.75rem) 0 0;
         color: var(--mute);
-        font-size: 0.8rem;
-        line-height: 1.45;
+        font-size: clamp(0.7rem, 1.5vh, 0.78rem);
+        line-height: 1.35;
       }
 
       @keyframes rise {
         from {
           opacity: 0;
-          transform: translateY(18px);
+          transform: translateY(12px);
         }
         to {
           opacity: 1;
@@ -243,7 +256,7 @@
           box-shadow: 0 0 0 0 rgba(36, 108, 216, 0.45);
         }
         70% {
-          box-shadow: 0 0 0 10px rgba(36, 108, 216, 0);
+          box-shadow: 0 0 0 8px rgba(36, 108, 216, 0);
         }
         100% {
           box-shadow: 0 0 0 0 rgba(36, 108, 216, 0);
@@ -256,6 +269,19 @@
         }
         100% {
           transform: translateX(280%);
+        }
+      }
+
+      @media (max-height: 640px) {
+        .panel-row span {
+          display: none;
+        }
+
+        .lead {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
         }
       }
 
@@ -273,7 +299,7 @@
       }
     </style>
   </head>
-  <body>
+  <body data-webologyx-maintenance="1">
     <main class="shell">
       <p class="brand">Webologyx Technologies</p>
       <p class="badge"><i aria-hidden="true"></i> Update in progress</p>
@@ -309,7 +335,7 @@
       (function () {
         var statusEl = document.getElementById("status");
         var tries = 0;
-        var marker = "Update in progress";
+        var marker = "data-webologyx-maintenance";
 
         function bust(url) {
           return url + (url.indexOf("?") >= 0 ? "&" : "?") + "_=" + Date.now();

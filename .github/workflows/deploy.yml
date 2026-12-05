@@ -134,7 +134,8 @@ jobs:
               echo 'lcd deploy'
               echo 'put maintenance.html'
               echo 'put maintenance.htaccess'
-              echo 'mv -f maintenance.htaccess .htaccess'
+              echo 'rm -f .htaccess'
+              echo 'mv maintenance.htaccess .htaccess'
               echo 'bye'
             } > /tmp/lftp-maintenance-on.txt
             lftp -f /tmp/lftp-maintenance-on.txt

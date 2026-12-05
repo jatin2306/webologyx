@@ -181,13 +181,17 @@ jobs:
             echo 'set cmd:fail-exit yes'
             echo "lcd ${BUILD_ABS}"
 
-            # 1) Fast path: only transfer missing/changed-size files (_next hashes, images, etc.)
+            # 1) Fast path: missing/changed-size files (_next hashes, images, assets)
             echo 'echo Syncing by size (skip unchanged)...'
             echo "mirror --reverse --ignore-time --parallel=8 --no-perms --no-umask --exclude-glob .htaccess --exclude-glob maintenance.html --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
 
-            # 2) Always overwrite HTML + stamp (same-size pages still change content)
-            echo 'echo Forcing HTML + deploy stamp...'
-            echo "mirror --reverse --parallel=8 --no-perms --no-umask --include-glob '*/' --include-glob '*.html' --include-glob 'deploy-stamp.txt' --exclude-glob '*'"
+            # 2) Always overwrite HTML (content can change without size change)
+            echo 'echo Forcing HTML pages...'
+            echo "mirror --reverse --parallel=8 --no-perms --no-umask -i '\\.html\$'"
+
+            # 3) Always put stamp last (explicit — glob include was skipping it)
+            echo 'echo Forcing deploy-stamp.txt...'
+            echo 'put deploy-stamp.txt'
 
             echo 'echo Mirror complete'
             echo 'bye'
@@ -196,7 +200,8 @@ jobs:
           lftp -f /tmp/lftp-deploy.txt
           echo "FTP mirror finished at $(date -u +%H:%M:%S) UTC"
 
-          echo "Verifying deploy-stamp.txt on FTP..."
+          EXPECTED_SHA=$(grep -E '^sha=' "$BUILD_ABS/deploy-stamp.txt" | head -n1)
+          echo "Verifying deploy-stamp.txt on FTP (expect $EXPECTED_SHA)..."
           {
             lftp_base
             echo "cd /${REMOTE_DIR}"
@@ -206,9 +211,9 @@ jobs:
           lftp -f /tmp/lftp-verify.txt
           echo "Remote stamp:"
           cat /tmp/remote-deploy-stamp.txt
-          grep -q "sha=${GITHUB_SHA}" /tmp/remote-deploy-stamp.txt \
-            || { echo "::error::Remote deploy-stamp.txt does not match this commit. Wrong FTP folder or upload skipped."; exit 1; }
-          echo "FTP stamp verified for ${GITHUB_SHA}"
+          grep -qF "$EXPECTED_SHA" /tmp/remote-deploy-stamp.txt \
+            || { echo "::error::Remote deploy-stamp.txt does not match this build ($EXPECTED_SHA). Upload skipped or wrong folder."; exit 1; }
+          echo "FTP stamp verified: $EXPECTED_SHA"
 
           # Optional prune of old Next hashes (skip unless enabled — saves a full listing).
           if [ "${{ vars.PRUNE_NEXT_HASHES }}" = "true" ] && [ -n "$HASH_DIRS" ]; then

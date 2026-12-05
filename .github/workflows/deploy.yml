@@ -20,10 +20,10 @@ concurrency:
 env:
   BUILD_DIR: out
   MIN_FILES: 20
-  # Hostinger account FTP root usually contains public_html directly.
-  # Override with repo variable FTP_REMOTE_DIR if yours differs
-  # (e.g. domains/webologyx.com/public_html).
-  FTP_REMOTE_DIR_DEFAULT: public_html
+  # Site lives under the domain folder, NOT account-root public_html
+  # ("All hosting files > public_html" is the wrong target on Hostinger).
+  # Override with repo variable FTP_REMOTE_DIR if your path differs.
+  FTP_REMOTE_DIR_DEFAULT: domains/webologyx.com/public_html
 
 jobs:
   deploy:
@@ -96,12 +96,13 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_REMOTE_DIR: ${{ vars.FTP_REMOTE_DIR || 'public_html' }}
+          FTP_REMOTE_DIR: ${{ vars.FTP_REMOTE_DIR || 'domains/webologyx.com/public_html' }}
         run: |
           set -euo pipefail
-          REMOTE_DIR="${FTP_REMOTE_DIR:-public_html}"
+          REMOTE_DIR="${FTP_REMOTE_DIR:-domains/webologyx.com/public_html}"
           FILE_COUNT=$(find "$BUILD_DIR" -type f | wc -l)
           echo "Uploading ./$BUILD_DIR → /$REMOTE_DIR ($FILE_COUNT files)"
+          echo "If this is wrong, set GitHub Actions variable FTP_REMOTE_DIR to the domain public_html path."
           echo "Expected stamp: $(tr '\n' ' ' < "$BUILD_DIR/deploy-stamp.txt")"
           echo "Heartbeat = still alive (Hostinger listing can take a few minutes)."
 

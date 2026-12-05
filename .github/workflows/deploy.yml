@@ -123,6 +123,44 @@ jobs:
             echo "open -u \"${FTP_USERNAME}\",\"${FTP_PASSWORD}\" ftp://${FTP_SERVER}"
           }
 
+          enable_maintenance() {
+            echo "Enabling waiting screen..."
+            {
+              lftp_base
+              echo 'set cmd:fail-exit no'
+              echo 'cd /'
+              echo "mkdir -f -p ${REMOTE_DIR}"
+              echo "cd ${REMOTE_DIR}"
+              echo 'lcd deploy'
+              echo 'put maintenance.html'
+              echo 'put maintenance.htaccess'
+              echo 'mv -f maintenance.htaccess .htaccess'
+              echo 'bye'
+            } > /tmp/lftp-maintenance-on.txt
+            lftp -f /tmp/lftp-maintenance-on.txt
+            echo "Waiting screen is live"
+          }
+
+          # Always restore production .htaccess (even if mirror fails mid-upload).
+          restore_site() {
+            echo "Restoring production site rules..."
+            {
+              lftp_base
+              echo 'set cmd:fail-exit no'
+              echo "cd /${REMOTE_DIR}"
+              if [ -f "$BUILD_DIR/.htaccess" ]; then
+                echo "lcd ${BUILD_DIR}"
+                echo 'put .htaccess'
+              fi
+              echo 'rm -f maintenance.html'
+              echo 'bye'
+            } > /tmp/lftp-maintenance-off.txt
+            lftp -f /tmp/lftp-maintenance-off.txt || true
+            echo "Waiting screen removed"
+          }
+
+          enable_maintenance
+
           {
             lftp_base
             # Hostinger returns 550 "File exists" on mkdir — ignore with -f + fail-exit off.
@@ -142,9 +180,9 @@ jobs:
             fi
             echo 'set cmd:fail-exit yes'
             echo "lcd ${BUILD_DIR}"
-            # Do NOT use --ignore-time: it skipped uploads and left Dec-3 files live.
-            # CI mtimes are always newer, so files actually overwrite on the server.
-            echo "mirror --reverse --parallel=4 --no-perms --no-umask --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
+            # Exclude .htaccess so mirror doesn't end maintenance early.
+            # Do NOT use --ignore-time: it skipped uploads and left old files live.
+            echo "mirror --reverse --parallel=4 --no-perms --no-umask --exclude-glob .htaccess --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
             echo 'bye'
           } > /tmp/lftp-deploy.txt
 
@@ -155,7 +193,10 @@ jobs:
             done
           ) &
           HEARTBEAT_PID=$!
-          cleanup() { kill "$HEARTBEAT_PID" 2>/dev/null || true; }
+          cleanup() {
+            kill "$HEARTBEAT_PID" 2>/dev/null || true
+            restore_site
+          }
           trap cleanup EXIT
 
           lftp -f /tmp/lftp-deploy.txt

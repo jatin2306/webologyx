@@ -1,0 +1,29 @@
+# Temporary maintenance mode during CI deploy.
+# Restored to public/.htaccess when upload finishes (success or failure).
+
+Options -Indexes -MultiViews
+DirectoryIndex maintenance.html index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Keep HTTPS / www while in maintenance.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://www.webologyx.com%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^webologyx\.com$ [NC]
+  RewriteRule ^ https://www.webologyx.com%{REQUEST_URI} [R=301,L]
+
+  # Allow the waiting page and deploy probe through.
+  RewriteRule ^maintenance\.html$ - [L]
+  RewriteRule ^deploy-stamp\.txt$ - [L]
+
+  # Everything else shows the waiting screen.
+  RewriteRule ^ /maintenance.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-store, no-cache, must-revalidate"
+  Header set Pragma "no-cache"
+</IfModule>

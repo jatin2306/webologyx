@@ -164,7 +164,7 @@ export default function CaseStudyPage({ study }) {
           <p>Tell us what you need built. We reply within 24 hours with a plan.</p>
           <div className="case-hero-actions">
             <Link href="/contact-us" className="case-btn case-btn-primary">
-              Start your project
+              Discuss this kind of project
               <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </Link>
             <Link href="/book-a-call" className="case-btn case-btn-ghost">

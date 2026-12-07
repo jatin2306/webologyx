@@ -186,7 +186,7 @@ jobs:
 
             # 1) Fast path: missing/changed-size files (_next hashes, images, assets)
             echo 'echo Syncing by size (skip unchanged)...'
-            echo "mirror --reverse --ignore-time --parallel=8 --no-perms --no-umask --exclude-glob .htaccess --exclude-glob maintenance.html --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
+            echo "mirror --reverse --ignore-time --parallel=8 --no-perms --no-umask --exclude-glob .htaccess --exclude-glob maintenance.html --exclude-glob deploy-lock.txt --exclude-glob .git* --exclude-glob .ftp-state* --exclude-glob .ftp-deploy-sync-state*"
 
             # 2) Always overwrite HTML (content can change without size change)
             echo 'echo Forcing HTML pages...'

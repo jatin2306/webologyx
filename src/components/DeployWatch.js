@@ -12,15 +12,21 @@ function bust(url) {
   return `${url}${url.includes("?") ? "&" : "?"}_=${Date.now()}`;
 }
 
+function isProductionHost() {
+  const host = window.location.hostname;
+  return host === "www.webologyx.com" || host === "webologyx.com";
+}
+
 async function lockIsActive() {
   try {
     const res = await fetch(bust(LOCK_URL), {
       cache: "no-store",
       headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
     });
+    // Missing lock (404) or server error → not deploying.
     if (!res.ok) return false;
     const body = await res.text();
-    return /deploying/i.test(body);
+    return /^\s*deploying\b/i.test(body);
   } catch {
     return false;
   }
@@ -33,6 +39,8 @@ async function lockIsActive() {
 export default function DeployWatch() {
   useEffect(() => {
     if (window.location.pathname.endsWith("/maintenance.html")) return;
+    // Avoid noisy failed routes / 500s during local Next export-dev.
+    if (!isProductionHost()) return;
 
     let cancelled = false;
     let timer;
@@ -42,7 +50,6 @@ export default function DeployWatch() {
 
     async function check() {
       if (cancelled || inFlight || redirected) return;
-      // Skip while the tab is hidden — saves main-thread work during audits too.
       if (document.visibilityState === "hidden") {
         timer = window.setTimeout(check, POLL_MS);
         return;

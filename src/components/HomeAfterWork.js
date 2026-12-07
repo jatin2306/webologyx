@@ -270,7 +270,7 @@ export default function HomeAfterWork() {
               Whatever your stack, <em>we&apos;ll fit in.</em>
             </p>
             <Link href="/contact-us" className="after-stack-cta-btn">
-              Start your project
+              Talk to our engineers
               <span aria-hidden="true">
                 <ArrowRight size={14} strokeWidth={2.4} />
               </span>

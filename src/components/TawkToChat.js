@@ -2,29 +2,31 @@
 
 import { useEffect } from "react";
 
-const TAWK_SRC = "https://embed.tawk.to/6b145d990bc5053cf5d44719/1k93or8ar";
-
 /**
- * Load Tawk only after the page is quiet — it is a major TBT / cookie source in Lighthouse.
+ * Set NEXT_PUBLIC_TAWK_PROPERTY_ID and NEXT_PUBLIC_TAWK_WIDGET_ID in env
+ * (e.g. from https://dashboard.tawk.to). Leave unset to disable chat and
+ * avoid console noise from an invalid widget URL.
  */
+const PROPERTY_ID = process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID || "";
+const WIDGET_ID = process.env.NEXT_PUBLIC_TAWK_WIDGET_ID || "";
+
 export default function TawkToChat() {
   useEffect(() => {
+    if (!PROPERTY_ID || !WIDGET_ID) return undefined;
+
     let cancelled = false;
-    let scriptEl = null;
 
     const load = () => {
       if (cancelled || document.getElementById("tawk-to-script")) return;
       window.Tawk_API = window.Tawk_API || {};
       window.Tawk_LoadStart = new Date();
-      scriptEl = document.createElement("script");
+      const scriptEl = document.createElement("script");
       scriptEl.id = "tawk-to-script";
       scriptEl.async = true;
-      scriptEl.src = TAWK_SRC;
+      scriptEl.src = `https://embed.tawk.to/${PROPERTY_ID}/${WIDGET_ID}`;
       scriptEl.charset = "UTF-8";
       scriptEl.setAttribute("crossorigin", "*");
-      scriptEl.onerror = () => {
-        /* invalid widget id / blocked — avoid noisy uncaught failures */
-      };
+      scriptEl.onerror = () => {};
       document.body.appendChild(scriptEl);
     };
 

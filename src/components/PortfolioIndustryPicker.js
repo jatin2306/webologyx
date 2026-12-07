@@ -13,41 +13,38 @@ export default function PortfolioIndustryPicker({
   onMobileClose,
 }) {
   const list = (
-    <ul className="portfolio-industry-list" role="listbox" aria-label="Industries">
-      <li role="presentation">
-        <button
-          type="button"
-          role="option"
-          aria-selected={activeId === "all"}
-          className={`portfolio-industry-row ${activeId === "all" ? "portfolio-industry-row--active" : ""}`}
-          onClick={() => onSelect("all")}
-        >
-          <span className="portfolio-industry-row-label">All industries</span>
-          {activeId === "all" ? (
-            <Check size={18} strokeWidth={2.5} className="portfolio-industry-row-check" aria-hidden />
-          ) : null}
-        </button>
-      </li>
+    <div className="portfolio-industry-list" role="listbox" aria-label="Industries">
+      <button
+        type="button"
+        role="option"
+        aria-selected={activeId === "all"}
+        className={`portfolio-industry-row ${activeId === "all" ? "portfolio-industry-row--active" : ""}`}
+        onClick={() => onSelect("all")}
+      >
+        <span className="portfolio-industry-row-label">All industries</span>
+        {activeId === "all" ? (
+          <Check size={18} strokeWidth={2.5} className="portfolio-industry-row-check" aria-hidden />
+        ) : null}
+      </button>
       {industries.map((item) => {
         const isActive = activeId === item.id;
         return (
-          <li key={item.id} role="presentation">
-            <button
-              type="button"
-              role="option"
-              aria-selected={isActive}
-              className={`portfolio-industry-row ${isActive ? "portfolio-industry-row--active" : ""}`}
-              onClick={() => onSelect(item.id)}
-            >
-              <span className="portfolio-industry-row-label">{item.label}</span>
-              {isActive ? (
-                <Check size={18} strokeWidth={2.5} className="portfolio-industry-row-check" aria-hidden />
-              ) : null}
-            </button>
-          </li>
+          <button
+            key={item.id}
+            type="button"
+            role="option"
+            aria-selected={isActive}
+            className={`portfolio-industry-row ${isActive ? "portfolio-industry-row--active" : ""}`}
+            onClick={() => onSelect(item.id)}
+          >
+            <span className="portfolio-industry-row-label">{item.label}</span>
+            {isActive ? (
+              <Check size={18} strokeWidth={2.5} className="portfolio-industry-row-check" aria-hidden />
+            ) : null}
+          </button>
         );
       })}
-    </ul>
+    </div>
   );
 
   return (

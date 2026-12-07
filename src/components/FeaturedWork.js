@@ -142,6 +142,8 @@ const projects = featuredIds
     const project = portfolioProjects.find((entry) => entry.id === id);
     const meta = featuredMeta[id];
     if (!project || !meta) return null;
+    const image = meta.image || project.imageSrc;
+    const image540 = image.replace(/-featured\.jpg$/i, "-featured-540.jpg");
     return {
       index: String(index + 1).padStart(2, "0"),
       name: project.title,
@@ -151,7 +153,8 @@ const projects = featuredIds
       points: meta.points.slice(0, 3),
       href: `/work/case/${id}`,
       liveUrl: project.url?.startsWith("http") ? project.url : null,
-      image: meta.image || project.imageSrc,
+      image,
+      imageSrcSet: `${image540} 540w, ${image} 780w`,
     };
   })
   .filter(Boolean);
@@ -230,10 +233,11 @@ export default function FeaturedWork() {
               <div className="work-feat-media">
                 <img
                   src={project.image}
+                  srcSet={project.imageSrcSet}
                   alt={`${project.name} — ${project.category} product preview by Webologyx Technologies`}
                   width={780}
                   height={374}
-                  sizes="(max-width: 900px) 92vw, 520px"
+                  sizes="(max-width: 900px) min(92vw, 540px), 520px"
                   loading="lazy"
                   decoding="async"
                   itemProp="image"

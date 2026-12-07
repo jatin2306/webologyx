@@ -50,14 +50,24 @@ ErrorDocument 404 /404.html
   # Baseline CSP — allows self assets, Google Fonts, Tawk, and analytics beacons.
   Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://embed.tawk.to https://cdn.jsdelivr.net https://va.vercel-scripts.com; connect-src 'self' https://embed.tawk.to https://*.tawk.to wss://*.tawk.to https://va.vercel-scripts.com; frame-src https://embed.tawk.to https://*.tawk.to;"
 
+  # Prefer long cache for hashed Next assets (override short host defaults).
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/_next/static/" NEXT_IMMUTABLE
+  </IfModule>
+  Header unset Cache-Control env=NEXT_IMMUTABLE
+  Header set Cache-Control "public, max-age=31536000, immutable" env=NEXT_IMMUTABLE
+
   # Hashed build assets can be cached for a year.
   <FilesMatch "\.(js|css|woff2?|ttf|otf)$">
+    Header unset Cache-Control
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\.(png|jpe?g|webp|avif|gif|svg|ico)$">
+    Header unset Cache-Control
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   <FilesMatch "\.html$">
+    Header unset Cache-Control
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 </IfModule>

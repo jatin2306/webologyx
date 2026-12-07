@@ -231,8 +231,9 @@ export default function FeaturedWork() {
                 <img
                   src={project.image}
                   alt={`${project.name} — ${project.category} product preview by Webologyx Technologies`}
-                  width={1168}
-                  height={560}
+                  width={780}
+                  height={374}
+                  sizes="(max-width: 900px) 92vw, 520px"
                   loading="lazy"
                   decoding="async"
                   itemProp="image"

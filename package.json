@@ -33,5 +33,12 @@
     "@tailwindcss/postcss": "^4",
     "baseline-browser-mapping": "^2.11.39",
     "tailwindcss": "^4"
-  }
+  },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4",
+    "not dead"
+  ]
 }

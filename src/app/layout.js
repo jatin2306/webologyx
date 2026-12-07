@@ -98,8 +98,8 @@ export default function RootLayout({ children }) {
         logo: {
           "@type": "ImageObject",
           url: `${siteUrl}/images/logo-wordmark.png`,
-          width: 901,
-          height: 155,
+          width: 560,
+          height: 96,
         },
         image: `${siteUrl}/images/logo-wordmark.png`,
         description:

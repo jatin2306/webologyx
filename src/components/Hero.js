@@ -286,7 +286,7 @@ export default function Hero() {
         </p>
         <div className="wx-actions">
           <Link href="/contact-us" className="wx-btn wx-btn-solid">
-            Start your project
+            Start a project with us
           </Link>
           <Link href="/work" className="wx-btn wx-btn-ghost">
             Explore our work

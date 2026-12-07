@@ -3,8 +3,8 @@ import { brandName, siteUrl } from "@/data/site";
 
 export const defaultOgImage = {
   url: "/images/logo-wordmark.png",
-  width: 901,
-  height: 155,
+  width: 560,
+  height: 96,
   alt: `${brandName} logo`,
 };
 

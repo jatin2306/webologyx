@@ -162,7 +162,7 @@ export default function FeaturedWork() {
     "@type": "ItemList",
     name: "Featured product work by Webologyx Technologies",
     description:
-      "Selected Webologyx Technologies products across fintech, healthcare, commerce, recruiting, and real estate.",
+      "Selected Webologyx Technologies products across fintech, healthcare, commerce, recruiting, and real estate — listed by project name and category.",
     numberOfItems: projects.length,
     itemListElement: projects.map((project, index) => ({
       "@type": "ListItem",
@@ -170,6 +170,20 @@ export default function FeaturedWork() {
       name: project.name,
       url: `${siteUrl}${project.href}`,
       description: project.description,
+      item: {
+        "@type": "CreativeWork",
+        name: project.name,
+        description: project.description,
+        url: `${siteUrl}${project.href}`,
+        creator: {
+          "@type": "Organization",
+          name: "Webologyx Technologies",
+        },
+        about: project.category || undefined,
+        keywords: [project.name, project.category, ...(project.tags || [])]
+          .filter(Boolean)
+          .join(", "),
+      },
     })),
   };
 
@@ -191,8 +205,10 @@ export default function FeaturedWork() {
               Built for growth, <em>proven in numbers</em>
             </h2>
             <p className="work-feat-sub">
-              Selected products from our portfolio — fintech, healthcare, AI,
-              commerce, and real estate — designed, built, and shipped end to end.
+              Selected products from our portfolio — including First Rewards,
+              MyClinicDesk, ShopWise, Propti, Siderina, CareAdjustor, TR Capital,
+              Goldsky, and Wasalt — across fintech, healthcare, AI, commerce, and
+              real estate.
             </p>
           </div>
           <Link href="/work" className="work-feat-btn">

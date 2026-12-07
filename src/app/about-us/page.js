@@ -1,19 +1,30 @@
 import AboutPageContent from "@/components/AboutPageContent";
-import { brandName } from "@/data/site";
+import {
+  intentKeywords,
+  locationKeywords,
+  mergePageKeywords,
+} from "@/data/seoCatalog";
+import { brandAlternateNames, brandName } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "About Us — Product Engineering Company",
-  description: `About ${brandName}: the product engineering company that ships what it promises. Noida HQ with New York and London presence — story, craft, leadership, and how we build web, mobile, and AI products.`,
+  description: `About ${brandName}: IT and product engineering for web, mobile, SaaS, and AI. Noida HQ with New York and London presence — often searched as Webologix or Webologics.`,
   path: "/about-us",
-  keywords: [
-    "about Webologyx Technologies",
-    "Webologyx Technologies company",
-    "software company Noida",
-    "product engineering company",
-    "custom software development team",
-    brandName,
-  ],
+  keywords: mergePageKeywords(
+    [
+      "about Webologyx Technologies",
+      "Webologyx Technologies company",
+      "software company Noida",
+      "product engineering company",
+      "custom software development team",
+      "best IT services company",
+      brandName,
+      ...brandAlternateNames,
+    ],
+    intentKeywords.slice(0, 8),
+    locationKeywords.slice(0, 6)
+  ),
 });
 
 export default function AboutUsPage() {

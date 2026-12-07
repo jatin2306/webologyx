@@ -66,7 +66,7 @@ export default function HomeQuotesCarousel() {
 
       <p className="after-notes-cta">
         Want results like these?{" "}
-        <Link href="#home-contact">
+        <Link href="/contact-us">
           Let&apos;s talk <span aria-hidden="true">→</span>
         </Link>
       </p>

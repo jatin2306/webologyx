@@ -32,6 +32,15 @@ const chips = [
   ["s", "Product Strategy"],
 ];
 
+function prefersHeavyPhysics() {
+  if (typeof window === "undefined") return false;
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const wide = window.matchMedia("(min-width: 1024px)").matches;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData = Boolean(navigator.connection?.saveData);
+  return fine && wide && !reduce && !saveData;
+}
+
 export default function Hero() {
   const heroRef = useRef(null);
   const playRef = useRef(null);
@@ -44,8 +53,14 @@ export default function Hero() {
     const cur = curRef.current;
     if (!hero || !play || !cur) return undefined;
 
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Mobile / reduced-motion: static chips only — avoids Matter.js TBT spike in Lighthouse.
+    if (!prefersHeavyPhysics()) {
+      play.classList.add("is-static");
+      return undefined;
+    }
+
+    const fine = true;
+    const reduce = false;
     let raf = 0;
     let engine = null;
     let items = [];
@@ -53,6 +68,7 @@ export default function Hero() {
     let visible = true;
     let resizeTimer = 0;
     let Matter = null;
+    let started = false;
 
     const onMove = (event) => {
       const rect = hero.getBoundingClientRect();
@@ -166,11 +182,6 @@ export default function Hero() {
         })
       );
 
-      if (reduce) {
-        for (let step = 0; step < 500; step += 1) Matter.Engine.update(engine, 1000 / 60);
-        draw();
-        return;
-      }
       draw();
       loop();
     };
@@ -187,26 +198,56 @@ export default function Hero() {
     window.addEventListener("resize", onResize);
 
     const boot = async () => {
-      const mod = await import("matter-js");
-      if (!alive) return;
-      Matter = mod.default || mod;
-      const ready = document.fonts?.ready || Promise.resolve();
-      ready.then(() => {
+      if (!alive || started) return;
+      started = true;
+      try {
+        const mod = await import("matter-js");
+        if (!alive) return;
+        Matter = mod.default || mod;
+        play.classList.remove("is-static");
+        const ready = document.fonts?.ready || Promise.resolve();
+        await ready;
         if (alive) init();
-      });
+      } catch {
+        play.classList.add("is-static");
+      }
     };
 
-    boot().catch(() => {
-      play.classList.add("is-static");
-    });
+    // Keep first paint cheap: static chips, then physics after idle / first gesture.
+    play.classList.add("is-static");
+    let idleId = 0;
+    let delayId = 0;
+    const scheduleBoot = () => {
+      window.clearTimeout(delayId);
+      if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
+      boot();
+    };
+
+    const onFirstGesture = () => {
+      window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("keydown", onFirstGesture);
+      scheduleBoot();
+    };
+
+    window.addEventListener("pointerdown", onFirstGesture, { once: true, passive: true });
+    window.addEventListener("keydown", onFirstGesture, { once: true });
+
+    delayId = window.setTimeout(scheduleBoot, 3500);
+    if (window.requestIdleCallback) {
+      idleId = window.requestIdleCallback(scheduleBoot, { timeout: 5000 });
+    }
 
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
       window.clearTimeout(resizeTimer);
+      window.clearTimeout(delayId);
+      if (idleId && window.cancelIdleCallback) window.cancelIdleCallback(idleId);
       observer.disconnect();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("keydown", onFirstGesture);
       hero.removeEventListener("pointermove", onMove);
       hero.removeEventListener("pointerleave", onLeave);
       if (engine && Matter) Matter.Engine.clear(engine);
@@ -259,7 +300,7 @@ export default function Hero() {
         </svg>
       </a>
 
-      <div className="wx-play" id="play" ref={playRef}>
+      <div className="wx-play is-static" id="play" ref={playRef}>
         {chips.map((chip, index) => (
           <div
             key={`${chip[1]}-${index}`}

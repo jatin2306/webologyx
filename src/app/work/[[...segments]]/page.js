@@ -1,5 +1,13 @@
 import PortfolioPageContent from "@/components/PortfolioPageContent";
 import { portfolioFilters, portfolioServiceFilters } from "@/data/portfolioFilterConfig";
+import {
+  getFilterPageKeywords,
+  getPortfolioCapabilityLabels,
+  getPortfolioCategoryKeywords,
+  getPortfolioMetaKeywords,
+  getPortfolioProjectKeywords,
+} from "@/data/portfolioSeo";
+import { mergePageKeywords } from "@/data/seoCatalog";
 import { brandName } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -23,8 +31,14 @@ export function generateStaticParams() {
 
 const baseMeta = {
   title: "Our Best Projects",
-  description: `${brandName} project portfolio: web, mobile, and enterprise platforms for fintech, commerce, health, real estate, and AI.`,
+  description: `${brandName} project portfolio: web, mobile, and enterprise platforms across healthcare, fintech, e-commerce, real estate, automotive, education, and more — with named products and categories from live client work.`,
   path: "/work",
+  keywords: mergePageKeywords(
+    getPortfolioMetaKeywords(),
+    getPortfolioProjectKeywords().slice(0, 40),
+    getPortfolioCategoryKeywords().slice(0, 40),
+    ["software case studies", "product portfolio", "custom software projects"]
+  ),
 };
 
 /** Unique title, description, and canonical for each /work URL. */
@@ -37,8 +51,12 @@ function metaForSegments(segments) {
   if (first === "industries" && !second) {
     return {
       title: "Projects by Industry",
-      description: `Browse ${brandName} projects by industry, including banking, healthcare, e-commerce, real estate, education, and more.`,
+      description: `Browse ${brandName} projects by industry, including banking, healthcare, e-commerce, real estate, education, automotive, and more.`,
       path: "/work",
+      keywords: mergePageKeywords(
+        getPortfolioCategoryKeywords(),
+        ["projects by industry", "industry software portfolio"]
+      ),
     };
   }
 
@@ -47,6 +65,11 @@ function metaForSegments(segments) {
       title: "Projects by Capability",
       description: `Browse ${brandName} projects by capability: enterprise platforms, e-commerce, AI and automation, and mobile products.`,
       path: "/work",
+      keywords: mergePageKeywords(
+        getPortfolioCapabilityLabels(),
+        getPortfolioCapabilityLabels().map((label) => `${label} projects`),
+        ["projects by capability", "software capability portfolio"]
+      ),
     };
   }
 
@@ -55,6 +78,11 @@ function metaForSegments(segments) {
       title: "Projects by Service",
       description: `See the services behind ${brandName} client projects, from enterprise platforms to mobile apps and AI automation.`,
       path: "/work",
+      keywords: mergePageKeywords(
+        getPortfolioCapabilityLabels(),
+        getPortfolioCapabilityLabels().map((label) => `${label} projects`),
+        ["projects by service", "software service portfolio"]
+      ),
     };
   }
 
@@ -63,8 +91,13 @@ function metaForSegments(segments) {
     if (filter) {
       return {
         title: `${filter.label} Projects`,
-        description: `${filter.label} case studies from ${brandName}: real client products we designed, built, and shipped.`,
+        description: `${filter.label} case studies from ${brandName}: real client products we designed, built, and shipped — including named projects in this category.`,
         path: `/work/capabilities/${filter.id}`,
+        keywords: getFilterPageKeywords({
+          filterId: filter.id,
+          label: filter.label,
+          kind: "capability",
+        }),
       };
     }
   }
@@ -74,8 +107,13 @@ function metaForSegments(segments) {
     if (filter) {
       return {
         title: `${filter.label} Projects`,
-        description: `${filter.label} projects by ${brandName}: web, mobile, and custom software built for ${filter.label.toLowerCase()} teams.`,
+        description: `${filter.label} projects by ${brandName}: web, mobile, and custom software built for ${filter.label.toLowerCase()} teams, listed by project name and category.`,
         path: `/work/${filter.id}`,
+        keywords: getFilterPageKeywords({
+          filterId: filter.id,
+          label: filter.label,
+          kind: "industry",
+        }),
       };
     }
   }
@@ -91,13 +129,10 @@ export async function generateMetadata({ params }) {
     title: meta.title,
     description: meta.description,
     path: meta.path,
-    keywords: [
-      brandName,
-      meta.title,
-      "software case studies",
-      "product portfolio",
-      "custom software projects",
-    ],
+    keywords: mergePageKeywords(
+      [brandName, meta.title, "software case studies", "product portfolio"],
+      meta.keywords
+    ),
   });
 }
 

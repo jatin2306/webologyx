@@ -19,7 +19,8 @@ import {
   aboutOfficeCities,
   aboutFaqs,
 } from "@/data/aboutPage";
-import { brandName } from "@/data/site";
+import { buildFaqPageJsonLd } from "@/data/seoCatalog";
+import { brandAlternateNames, brandName, brandShort, siteUrl } from "@/data/site";
 import "./about-page.css";
 
 const wxSerif = Instrument_Serif({
@@ -44,14 +45,22 @@ const orderedOffices = [...allOffices].sort(
 
 const aboutJsonLd = {
   "@context": "https://schema.org",
-  "@type": "AboutPage",
-  name: `About ${brandName}`,
-  description: aboutStory.lead,
-  mainEntity: {
-    "@type": "Organization",
-    name: brandName,
-    url: "https://www.webologyx.com/",
-  },
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${siteUrl}/about-us#page`,
+      name: `About ${brandName}`,
+      description: aboutStory.lead,
+      url: `${siteUrl}/about-us`,
+      mainEntity: {
+        "@type": "Organization",
+        name: brandName,
+        alternateName: [brandShort, ...brandAlternateNames],
+        url: `${siteUrl}/`,
+      },
+    },
+    buildFaqPageJsonLd(aboutFaqs, `${siteUrl}/about-us`),
+  ],
 };
 
 export default function AboutPageContent() {

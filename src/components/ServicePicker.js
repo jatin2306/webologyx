@@ -45,9 +45,12 @@ export default function ServicePicker() {
     <section className="svc" id="services" aria-label="Services">
       <div className="svc-shell">
         <header className="svc-head">
-          <p className="svc-pill">Our services</p>
-          <h2>Built end to end, shipped fast</h2>
-          <p className="svc-sub">One team for design, code, AI and cloud.</p>
+          <p className="svc-pill">IT &amp; software services</p>
+          <h2>Web, mobile, AI, and cloud — built end to end</h2>
+          <p className="svc-sub">
+            Custom software, website development, mobile apps, SaaS, UI/UX, and
+            DevOps from one product engineering team.
+          </p>
         </header>
 
         <div className="svc-cards">

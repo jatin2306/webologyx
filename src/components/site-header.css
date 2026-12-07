@@ -451,8 +451,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
   margin-left: auto;
   border-radius: 999px;
   border: 1px solid rgba(36, 108, 216, 0.22);

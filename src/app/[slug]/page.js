@@ -5,6 +5,7 @@ import {
   getHomeSection,
   getHomeSectionSlugs,
 } from "@/data/homeSections";
+import { buildFaqPageJsonLd, siteFaqs } from "@/data/seoCatalog";
 import { brandName, siteUrl } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -33,7 +34,7 @@ export default async function HomeSectionPage({ params }) {
   const section = getHomeSection(slug);
   if (!section) notFound();
 
-  const schema = {
+  const pageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: `${section.title} | ${brandName}`,
@@ -64,11 +65,22 @@ export default async function HomeSectionPage({ params }) {
     },
   };
 
+  const schemaGraph =
+    section.slug === "faq" || section.slug === "services"
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            pageSchema,
+            buildFaqPageJsonLd(siteFaqs, `${siteUrl}/${section.slug}`),
+          ],
+        }
+      : pageSchema;
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
       />
       <ScrollToSection sectionId={section.id} />
       <HomePageContent />

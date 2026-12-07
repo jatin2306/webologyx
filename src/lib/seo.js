@@ -1,3 +1,4 @@
+import { getCoreSeoKeywords, mergePageKeywords } from "@/data/seoCatalog";
 import { brandName, siteUrl } from "@/data/site";
 
 export const defaultOgImage = {
@@ -39,7 +40,7 @@ export function buildPageMetadata({
   return {
     title,
     description,
-    keywords,
+    keywords: mergePageKeywords(keywords, getCoreSeoKeywords()),
     alternates: {
       canonical: canonicalPath,
     },

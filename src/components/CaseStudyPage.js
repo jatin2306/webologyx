@@ -35,7 +35,7 @@ export default function CaseStudyPage({ study }) {
             <h1>{study.headline}</h1>
             <p className="case-lead">{study.lead}</p>
             <div className="case-hero-actions">
-              <Link href="/#home-contact" className="case-btn case-btn-primary">
+              <Link href="/contact-us" className="case-btn case-btn-primary">
                 Start a similar project
               </Link>
               <a href="#results" className="case-btn case-btn-ghost">
@@ -163,7 +163,7 @@ export default function CaseStudyPage({ study }) {
           <h2 id="case-cta-title">Have a project in mind?</h2>
           <p>Tell us what you need built. We reply within 24 hours with a plan.</p>
           <div className="case-hero-actions">
-            <Link href="/#home-contact" className="case-btn case-btn-primary">
+            <Link href="/contact-us" className="case-btn case-btn-primary">
               Start your project
               <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </Link>

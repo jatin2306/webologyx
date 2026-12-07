@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import CaseStudyPage from "@/components/CaseStudyPage";
 import { getCaseStudy, getCaseStudySlugs } from "@/data/caseStudies";
+import { portfolioProjects } from "@/data/portfolioProjects";
+import { mergePageKeywords } from "@/data/seoCatalog";
 import { brandName } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -20,6 +22,8 @@ export async function generateMetadata({ params }) {
     });
   }
 
+  const portfolio = portfolioProjects.find((p) => p.id === study.slug || p.title === study.title);
+
   return buildPageMetadata({
     title: `${study.title} Case Study`,
     description: study.lead,
@@ -30,13 +34,18 @@ export async function generateMetadata({ params }) {
           alt: `${study.title} product screenshot`,
         }
       : undefined,
-    keywords: [
+    keywords: mergePageKeywords([
       study.title,
+      `${study.title} case study`,
+      `${study.title} ${brandName}`,
       brandName,
       "case study",
       ...(study.tags || []),
       study.industry,
-    ].filter(Boolean),
+      portfolio?.category,
+      ...(portfolio?.tags || []),
+      ...(portfolio?.filterTags || []),
+    ]),
     type: "article",
   });
 }

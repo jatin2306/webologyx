@@ -7,19 +7,21 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Force HTTPS.
-  RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-  RewriteRule ^ https://www.webologyx.com%{REQUEST_URI} [R=301,L]
+  # One-hop canonical: HTTPS + www + strip trailing slash (except site root).
+  # Avoids PSI "multiple page redirects" from http→https then host→www then slash.
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC,OR]
+  RewriteCond %{HTTP_HOST} !^www\.webologyx\.com$ [NC]
+  RewriteRule ^(.*?)/?$ https://www.webologyx.com/$1 [R=301,L]
 
-  # Force the www host (matches the canonical URL).
-  RewriteCond %{HTTP_HOST} ^webologyx\.com$ [NC]
-  RewriteRule ^ https://www.webologyx.com%{REQUEST_URI} [R=301,L]
+  # Already on canonical host: strip trailing slash only.
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
 
   # Legacy URLs -> current pages.
-  RewriteRule ^about/?$ https://www.webologyx.com/about-us [R=301,L]
-  RewriteRule ^portfolio/?$ https://www.webologyx.com/work [R=301,L]
-  RewriteRule ^portfolio/(.+?)/?$ https://www.webologyx.com/work/$1 [R=301,L]
+  RewriteRule ^about/?$ /about-us [R=301,L]
+  RewriteRule ^portfolio/?$ /work [R=301,L]
+  RewriteRule ^portfolio/(.+?)/?$ /work/$1 [R=301,L]
 
   # /index.html -> /
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
@@ -28,10 +30,6 @@ ErrorDocument 404 /404.html
   # /page.html -> /page
   RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L]
-
-  # Strip trailing slash (not for real directories at the site root).
-  RewriteCond %{REQUEST_URI} !^/$
-  RewriteRule ^(.+)/$ /$1 [R=301,L]
 
   # Clean URLs: /about-us -> /about-us.html (checked before directories,
   # so /work serves work.html instead of failing with 403 on the /work folder).
@@ -46,6 +44,11 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  # Baseline CSP — allows self assets, Google Fonts, Tawk, and analytics beacons.
+  Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://embed.tawk.to https://cdn.jsdelivr.net https://va.vercel-scripts.com; connect-src 'self' https://embed.tawk.to https://*.tawk.to wss://*.tawk.to https://va.vercel-scripts.com; frame-src https://embed.tawk.to https://*.tawk.to;"
 
   # Hashed build assets can be cached for a year.
   <FilesMatch "\.(js|css|woff2?|ttf|otf)$">
@@ -62,4 +65,5 @@ ErrorDocument 404 /404.html
 <IfModule mod_mime.c>
   AddType application/javascript .js
   AddType image/webp .webp
+  AddType image/avif .avif
 </IfModule>

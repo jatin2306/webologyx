@@ -11,12 +11,13 @@ import { contactEmail } from "@/data/site";
 import "./footer.css";
 
 const serviceLinks = [
-  { label: "Custom software", href: "/services" },
-  { label: "Web platforms", href: "/work/capabilities/enterprise" },
-  { label: "Mobile apps", href: "/work/capabilities/mobile" },
+  { label: "Custom software development", href: "/services" },
+  { label: "Website & web platforms", href: "/work/capabilities/enterprise" },
+  { label: "Mobile app development", href: "/work/capabilities/mobile" },
   { label: "AI solutions", href: "/work/capabilities/ai" },
   { label: "E-commerce & rewards", href: "/work/capabilities/commerce" },
-  { label: "Tech stack", href: "/tech-stack" },
+  { label: "SaaS product development", href: "/services" },
+  { label: "Cloud & DevOps", href: "/services" },
   { label: "Hire developers", href: "/contact-us" },
 ];
 
@@ -36,6 +37,7 @@ const companyLinks = [
   { label: "How we work", href: "/how-we-work" },
   { label: "Our work", href: "/work" },
   { label: "Clients", href: "/clients" },
+  { label: "FAQ", href: "/faq" },
   { label: "Book a call", href: "/book-a-call" },
   { label: "Contact us", href: "/contact-us" },
 ];
@@ -72,7 +74,9 @@ export default function Footer() {
         <div className="site-footer-main">
           <div className="site-footer-brand">
             <BrandLockup className="site-footer-logo" variant="light" />
-            <p className="site-footer-tagline">Custom software, AI and automation.</p>
+            <p className="site-footer-tagline">
+              IT services, custom software, web, mobile, AI and automation from Noida.
+            </p>
             <div className="site-footer-contact">
               <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
               <a href="tel:+919205210930">+91 92052 10930</a>
@@ -127,7 +131,7 @@ export default function Footer() {
                 aria-label={label}
                 className="site-footer-social-link"
               >
-                <Icon size={15} />
+                <Icon size={15} aria-hidden="true" focusable="false" />
               </a>
             ))}
           </div>

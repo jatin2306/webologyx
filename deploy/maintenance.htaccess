@@ -7,13 +7,11 @@ DirectoryIndex maintenance.html index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Keep HTTPS / www while in maintenance.
-  RewriteCond %{HTTPS} !=on
-  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-  RewriteRule ^ https://www.webologyx.com%{REQUEST_URI} [R=301,L]
-
-  RewriteCond %{HTTP_HOST} ^webologyx\.com$ [NC]
-  RewriteRule ^ https://www.webologyx.com%{REQUEST_URI} [R=301,L]
+  # One-hop HTTPS + www while in maintenance.
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC,OR]
+  RewriteCond %{HTTP_HOST} !^www\.webologyx\.com$ [NC]
+  RewriteRule ^(.*?)/?$ https://www.webologyx.com/$1 [R=301,L]
 
   # Allow the waiting page, logo, and deploy probes through.
   RewriteRule ^maintenance\.html$ - [L]

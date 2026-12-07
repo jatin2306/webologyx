@@ -13,7 +13,6 @@ import {
   Zap,
 } from "lucide-react";
 import { officePhotos } from "@/data/teamMembers";
-import HomeAfterWorkForm from "./HomeAfterWorkForm";
 import HomeQuotesCarousel from "./HomeQuotesCarousel";
 import "./home-after-work.css";
 
@@ -270,7 +269,7 @@ export default function HomeAfterWork() {
             <p>
               Whatever your stack, <em>we&apos;ll fit in.</em>
             </p>
-            <Link href="#home-contact" className="after-stack-cta-btn">
+            <Link href="/contact-us" className="after-stack-cta-btn">
               Start your project
               <span aria-hidden="true">
                 <ArrowRight size={14} strokeWidth={2.4} />
@@ -343,15 +342,6 @@ export default function HomeAfterWork() {
         </div>
       </section>
 
-      <section
-        className={`after after-contact ${wxSerif.variable}`}
-        id="home-contact"
-        aria-labelledby="contact-title"
-      >
-        <div className="after-wrap">
-          <HomeAfterWorkForm />
-        </div>
-      </section>
     </>
   );
 }

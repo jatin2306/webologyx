@@ -26,8 +26,6 @@ function Logo({ logo, hidden }) {
         className="trusted-by-logo"
         src={logo.src}
         alt={hidden ? "" : `${logo.name} logo`}
-        width={160}
-        height={48}
         loading="lazy"
         decoding="async"
       />

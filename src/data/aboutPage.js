@@ -223,6 +223,10 @@ export const aboutOfficeCities = {
 
 export const aboutFaqs = [
   {
+    q: "Is Webologix or Webologics the same company as Webologyx Technologies?",
+    a: "Yes. Webologix, Webologics, Webology, and similar spellings are common mistypes of Webologyx Technologies — the product engineering company at webologyx.com.",
+  },
+  {
     q: "Where is Webologyx Technologies headquartered?",
     a: "Our head office is at Noida One, B-8, Block B, Industrial Area, Sector 62, Noida, Uttar Pradesh 201309. We also support clients from our offices in New York (USA) and London (United Kingdom).",
   },

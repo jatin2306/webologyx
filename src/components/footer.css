@@ -81,8 +81,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 0.5rem;
   color: #ffffff;
@@ -123,7 +125,7 @@
 .site-footer-tagline {
   margin: 0;
   max-width: 18rem;
-  color: rgba(214, 226, 244, 0.78);
+  color: rgba(230, 238, 248, 0.92);
   font-size: 0.875rem;
   line-height: 1.45;
   text-align: center;
@@ -131,11 +133,11 @@
 
 .site-footer-col-heading {
   margin: 0 0 0.85rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(158, 197, 255, 0.92);
+  color: #d7e6fb;
 }
 
 .site-footer-col-list {
@@ -155,7 +157,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 1.85rem;
-  color: rgba(230, 238, 248, 0.78);
+  color: #e8eef8;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.35;
@@ -200,7 +202,7 @@
 
 .site-footer-bar-copy {
   margin: 0;
-  color: rgba(214, 226, 244, 0.72);
+  color: rgba(230, 238, 248, 0.9);
   font-size: 0.8125rem;
   line-height: 1.4;
 }
@@ -214,7 +216,7 @@
 
 .site-footer-bar-legal a,
 .site-footer-cookie {
-  color: rgba(214, 226, 244, 0.72);
+  color: #e8eef8;
   font-size: 0.8125rem;
   font-weight: 500;
   text-decoration: none;

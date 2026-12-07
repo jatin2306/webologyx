@@ -1,0 +1,97 @@
+.home-faq {
+  position: relative;
+  padding: clamp(3.5rem, 8vw, 5.5rem) 1.25rem;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 0%, rgba(36, 108, 216, 0.08), transparent 55%),
+    linear-gradient(180deg, #f7fbff 0%, #eef4fb 100%);
+}
+
+.home-faq-shell {
+  width: min(52rem, 100%);
+  margin: 0 auto;
+}
+
+.home-faq-head {
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+
+.home-faq-eyebrow {
+  margin: 0 0 0.65rem;
+  color: #1a56b8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-faq-head h2 {
+  margin: 0;
+  max-width: 22ch;
+  color: #0f1c2e;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.home-faq-lead {
+  margin: 0.85rem 0 0;
+  max-width: 40rem;
+  color: #445566;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.home-faq-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.home-faq-item {
+  border: 1px solid #d7e3f2;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  overflow: hidden;
+}
+
+.home-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1rem 1.15rem;
+  color: #0f1c2e;
+  font-size: 0.98rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.home-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-faq-item summary::after {
+  content: "+";
+  float: right;
+  margin-left: 0.75rem;
+  color: #246cd8;
+  font-weight: 700;
+}
+
+.home-faq-item[open] summary::after {
+  content: "–";
+}
+
+.home-faq-item p {
+  margin: 0;
+  padding: 0 1.15rem 1.05rem;
+  color: #445566;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  .home-faq-item summary {
+    font-size: 0.92rem;
+  }
+}

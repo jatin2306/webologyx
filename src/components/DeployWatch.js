@@ -4,8 +4,9 @@ import { useEffect } from "react";
 
 const LOCK_URL = "/deploy-lock.txt";
 const MAINTENANCE_URL = "/maintenance.html";
-const POLL_MS = 4000;
+const POLL_MS = 15000;
 const CONFIRM_HITS = 2;
+const START_DELAY_MS = 20000;
 
 function bust(url) {
   return `${url}${url.includes("?") ? "&" : "?"}_=${Date.now()}`;
@@ -31,7 +32,6 @@ async function lockIsActive() {
  */
 export default function DeployWatch() {
   useEffect(() => {
-    // Already on the waiting screen — do nothing.
     if (window.location.pathname.endsWith("/maintenance.html")) return;
 
     let cancelled = false;
@@ -42,6 +42,11 @@ export default function DeployWatch() {
 
     async function check() {
       if (cancelled || inFlight || redirected) return;
+      // Skip while the tab is hidden — saves main-thread work during audits too.
+      if (document.visibilityState === "hidden") {
+        timer = window.setTimeout(check, POLL_MS);
+        return;
+      }
       inFlight = true;
       try {
         if (await lockIsActive()) {
@@ -62,7 +67,7 @@ export default function DeployWatch() {
       }
     }
 
-    timer = window.setTimeout(check, POLL_MS);
+    timer = window.setTimeout(check, START_DELAY_MS);
     return () => {
       cancelled = true;
       window.clearTimeout(timer);

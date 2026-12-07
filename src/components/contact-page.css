@@ -1,4 +1,5 @@
-html.dp-contact-route footer {
+html.dp-contact-route footer,
+html.dp-contact-route .site-chrome-bottom {
   display: none;
 }
 

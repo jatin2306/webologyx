@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Instrument_Serif } from "next/font/google";
 import { ArrowRight, X } from "lucide-react";
+import { lockScroll, unlockScroll } from "@/lib/scrollLock";
 import "./lead-capture-modal.css";
 
 const wxSerif = Instrument_Serif({
@@ -14,7 +15,7 @@ const wxSerif = Instrument_Serif({
 });
 
 const STORAGE_KEY = "wx-lead-modal-dismissed";
-const SCROLL_TRIGGER = 0.28;
+const SCROLL_TRIGGER = 0.55;
 
 const categories = ["SaaS Apps", "AI Solutions", "E-commerce", "IoT", "QA Testing"];
 
@@ -41,12 +42,18 @@ export default function LeadCaptureModal() {
       return;
     }
 
+    // Delay lead UI so LCP/CLS are measured on the real page, not the modal.
+    let enabled = false;
+    const arm = window.setTimeout(() => {
+      enabled = true;
+    }, 4500);
+
     const onScroll = () => {
-      if (shownRef.current) return;
+      if (!enabled || shownRef.current) return;
       const doc = document.documentElement;
       const maxScroll = doc.scrollHeight - window.innerHeight;
       const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-      if (progress >= SCROLL_TRIGGER || window.scrollY > 520) {
+      if (progress >= SCROLL_TRIGGER || window.scrollY > 900) {
         shownRef.current = true;
         setOpen(true);
         window.removeEventListener("scroll", onScroll);
@@ -54,14 +61,15 @@ export default function LeadCaptureModal() {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.clearTimeout(arm);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
     if (!open) return undefined;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    lockScroll();
 
     const onKey = (event) => {
       if (event.key === "Escape") closeModal();
@@ -69,7 +77,7 @@ export default function LeadCaptureModal() {
     window.addEventListener("keydown", onKey);
 
     return () => {
-      document.body.style.overflow = previous;
+      unlockScroll();
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);

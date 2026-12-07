@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { useState, useEffect, useCallback } from "react";
-import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { ArrowRight, Mail, Sparkles, ChevronDown } from "lucide-react";
 import NavMegaPanel from "./NavMegaPanel";
-import ContactForm from "./ContactForm";
 import BrandLockup from "./BrandLockup";
 import { contactEmail } from "@/data/site";
 import "./site-header.css";
@@ -30,17 +28,7 @@ const sectionIds = [
   "tech-stack",
   "testimonials",
   "engagement",
-  "home-contact",
 ];
-const CONTACT_DISMISS_KEY = "webologyx-landing-contact-dismissed";
-
-function contactAlreadyDismissed() {
-  try {
-    return window.localStorage.getItem(CONTACT_DISMISS_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -48,7 +36,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [megaMenu, setMegaMenu] = useState(null);
-  const [contactOpen, setContactOpen] = useState(false);
 
   const updateActiveSection = useCallback(() => {
     const offset = 100;
@@ -76,39 +63,17 @@ export default function Navbar() {
   }, [updateActiveSection]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen || megaMenu || contactOpen ? "hidden" : "";
-    document.documentElement.style.overflow = contactOpen ? "hidden" : "";
+    const lockPage = Boolean(mobileOpen || megaMenu);
+    // Do not clear overflow while a contact/lead modal holds dp-scroll-lock.
+    if (lockPage) {
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+    } else if (!document.documentElement.classList.contains("dp-scroll-lock")) {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    }
     document.documentElement.classList.toggle("dp-nav-mega-open", Boolean(megaMenu));
-  }, [mobileOpen, megaMenu, contactOpen]);
-
-  const closeContact = useCallback(() => {
-    try {
-      window.localStorage.setItem(CONTACT_DISMISS_KEY, "1");
-    } catch {
-      /* storage unavailable — closing still sticks for this visit */
-    }
-    setContactOpen(false);
-  }, []);
-
-  useEffect(() => {
-    const onContactPage = pathname === "/contact-us";
-    if (onContactPage || contactAlreadyDismissed()) {
-      setContactOpen(false);
-      return;
-    }
-    setMobileOpen(false);
-    setMegaMenu(null);
-    setContactOpen(true);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!contactOpen) return undefined;
-    const onKey = (event) => {
-      if (event.key === "Escape") closeContact();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [contactOpen, closeContact]);
+  }, [mobileOpen, megaMenu]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -121,7 +86,6 @@ export default function Navbar() {
     "site-header",
     scrolled ? "site-header--scrolled" : "",
     megaMenu ? "site-header--mega-open" : "",
-    contactOpen ? "site-header--contact-lock" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -371,30 +335,6 @@ export default function Navbar() {
           </div>
         </aside>
       </div>
-      {contactOpen
-        ? createPortal(
-            <div className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
-              <button
-                type="button"
-                className="contact-modal-backdrop"
-                aria-label="Close contact form"
-                onClick={closeContact}
-              />
-              <div className="contact-modal-dialog">
-                <button
-                  type="button"
-                  className="contact-modal-close"
-                  aria-label="Close"
-                  onClick={closeContact}
-                >
-                  <FaTimes size={14} />
-                </button>
-                <ContactForm embedded />
-              </div>
-            </div>,
-            document.body
-          )
-        : null}
     </>
   );
 }

@@ -23,12 +23,17 @@ Webologyx Decap CMS — GitHub OAuth setup (one-time)
    - Create/edit blogs → Save → Publish (editorial workflow)
    - Merge/publish to main → GitHub Action builds static HTML → Hostinger FTP
 
-5) Local editing (reads content/blog on disk)
+5) Login
+   - Open /admin (local or https://www.webologyx.com/admin/)
+   - Use Login with GitHub — not email/password
+   - GitHub OAuth App callback must match the worker /callback URL
+   - Admin shows posts already on the GitHub branch (main)
+
+6) Optional local disk editing (no GitHub login)
    - Terminal A: npm run cms
    - Terminal B: npm run dev
-   - Open http://localhost:3000/admin/  (localhost auto-uses local_backend)
-   - GitHub login on /admin shows only what is already pushed to main
-   - To see posts on production admin, commit + push Markdown and images first
+   - Open http://localhost:3000/admin?local=1
+   - That mode shows email/password (git-gateway) — only for local_backend
 
 Google indexing: published Markdown becomes static /blog/[slug] HTML at build time.
 Drafts (draft: true or unpublished editorial PRs) stay out of the public site and sitemap.

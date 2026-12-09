@@ -2,9 +2,9 @@
 
 export const aboutStats = [
   {
-    value: "10+",
+    value: "12+",
     label: "Years shipping",
-    detail: "From first release to platforms that stay in production",
+    detail: "Founded in 2015 — products that stay in production",
   },
   {
     value: "80+",
@@ -30,7 +30,7 @@ export const aboutStory = {
   lead:
     "Webologyx Technologies turns messy business problems into reliable web, mobile, and AI systems — then owns the part most vendors avoid: scale, integrations, and the next release.",
   paragraphs: [
-    "Headquartered in Noida with teams connected to New York and London, we work as an extension of your product org. Discovery, design, engineering, and launch sit in one squad so decisions stay fast and ownership stays clear.",
+    "Founded in 2015 by Neeraj Singh, Webologyx Technologies grew from a Noida engineering studio into a product partner with presence in New York and London. Twelve years on, discovery, design, engineering, and launch still sit in one squad so decisions stay fast and ownership stays clear.",
     "From enterprise rewards and fintech to clinic SaaS, recruiting platforms, and real-estate marketplaces, the through-line is the same: sharp product thinking, disciplined engineering, and delivery you can measure.",
     "Clients come when the stakes are real — regulated workflows, high traffic, multi-tenant platforms, or a first product that has to earn trust on day one. We answer with architecture that holds, interfaces that feel inevitable, and a team that still picks up the phone after launch.",
   ],
@@ -187,9 +187,9 @@ export const aboutCulture = {
 
 export const aboutTimeline = [
   {
-    year: "Start",
-    title: "Noida roots",
-    text: "A hands-on engineering studio focused on shipping real products — close to the metal, close to the client.",
+    year: "2015",
+    title: "Founded by Neeraj Singh",
+    text: "Neeraj Singh started Webologyx Technologies in Noida as a hands-on engineering studio focused on shipping real products — close to the metal, close to the client.",
   },
   {
     year: "Scale",
@@ -203,8 +203,8 @@ export const aboutTimeline = [
   },
   {
     year: "Now",
-    title: "Product partners",
-    text: "Shipping fintech, healthcare, AI, and marketplace products with clients who stay for the next hard problem.",
+    title: "12+ years shipping",
+    text: "Fintech, healthcare, AI, and marketplace products with clients who stay for the next hard problem — still led by the founder who started it.",
   },
 ];
 
@@ -225,6 +225,14 @@ export const aboutFaqs = [
   {
     q: "Is Webologix or Webologics the same company as Webologyx Technologies?",
     a: "Yes. Webologix, Webologics, Webology, and similar spellings are common mistypes of Webologyx Technologies — the product engineering company at webologyx.com.",
+  },
+  {
+    q: "Who founded Webologyx Technologies?",
+    a: "Neeraj Singh founded Webologyx Technologies in 2015 and serves as Founder & CEO. The company has been shipping product engineering work for 12+ years from its Noida headquarters.",
+  },
+  {
+    q: "Does Webologyx Technologies publish a blog?",
+    a: "Yes. The Webologyx Technologies blogs cover software development, AI and automation, mobile products, and SEO — practical articles from the same team that builds client products. Visit webologyx.com/blog.",
   },
   {
     q: "Where is Webologyx Technologies headquartered?",

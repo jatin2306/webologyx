@@ -1,14 +1,31 @@
 import { getCaseStudySlugs } from "@/data/caseStudies";
 import { getHomeSectionSlugs } from "@/data/homeSections";
 import { portfolioFilters, portfolioServiceFilters } from "@/data/portfolioFilterConfig";
+import { getBlogPosts, getBlogSlugs } from "@/lib/blog";
 import { siteUrl } from "@/data/site";
 
 export const dynamic = "force-static";
+
+const defaultLastModified = new Date("2026-12-09");
+const blogPosts = getBlogPosts();
+
+const blogDateBySlug = Object.fromEntries(
+  blogPosts.map((post) => [
+    post.slug,
+    new Date(post.dateModified || post.date || defaultLastModified),
+  ])
+);
 
 const routes = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/about-us", priority: 0.8, changeFrequency: "monthly" },
   { path: "/work", priority: 0.8, changeFrequency: "weekly" },
+  {
+    path: "/blog",
+    priority: 0.8,
+    changeFrequency: "weekly",
+    lastModified: defaultLastModified,
+  },
   { path: "/contact-us", priority: 0.7, changeFrequency: "monthly" },
   { path: "/book-a-call", priority: 0.7, changeFrequency: "monthly" },
   { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
@@ -18,10 +35,19 @@ const routes = [
     priority: 0.75,
     changeFrequency: "monthly",
   })),
-  // Filtered work pages that canonicalize to themselves.
+  ...getBlogSlugs().map((slug) => ({
+    path: `/blog/${slug}`,
+    priority: 0.7,
+    changeFrequency: "monthly",
+    lastModified: blogDateBySlug[slug] || defaultLastModified,
+  })),
   ...portfolioFilters
     .filter((filter) => filter.id !== "all")
-    .map((filter) => ({ path: `/work/${filter.id}`, priority: 0.5, changeFrequency: "monthly" })),
+    .map((filter) => ({
+      path: `/work/${filter.id}`,
+      priority: 0.5,
+      changeFrequency: "monthly",
+    })),
   ...portfolioServiceFilters
     .filter((filter) => filter.id !== "all")
     .map((filter) => ({
@@ -37,11 +63,9 @@ const routes = [
 ];
 
 export default function sitemap() {
-  const lastModified = new Date("2026-12-05");
-
   return routes.map((route) => ({
     url: `${siteUrl}${route.path === "/" ? "/" : route.path}`,
-    lastModified,
+    lastModified: route.lastModified || defaultLastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

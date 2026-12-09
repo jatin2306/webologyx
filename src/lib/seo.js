@@ -20,6 +20,11 @@ export function buildPageMetadata({
   keywords,
   noIndex = false,
   type = "website",
+  publishedTime,
+  modifiedTime,
+  authors,
+  section,
+  tags,
 }) {
   const canonicalPath = path.startsWith("/") ? path : `/${path}`;
   const url = `${siteUrl}${canonicalPath === "/" ? "/" : canonicalPath}`;
@@ -37,6 +42,26 @@ export function buildPageMetadata({
       ? ogImage.url
       : `${siteUrl}${ogImage.url.startsWith("/") ? "" : "/"}${ogImage.url}`;
 
+  const openGraph = {
+    type,
+    locale: "en_IN",
+    url,
+    siteName: brandName,
+    title: `${title} | ${brandName}`,
+    description,
+    images: [ogImage],
+  };
+
+  if (type === "article") {
+    if (publishedTime) openGraph.publishedTime = publishedTime;
+    if (modifiedTime || publishedTime) {
+      openGraph.modifiedTime = modifiedTime || publishedTime;
+    }
+    if (authors?.length) openGraph.authors = authors;
+    if (section) openGraph.section = section;
+    if (tags?.length) openGraph.tags = tags;
+  }
+
   return {
     title,
     description,
@@ -44,15 +69,7 @@ export function buildPageMetadata({
     alternates: {
       canonical: canonicalPath,
     },
-    openGraph: {
-      type,
-      locale: "en_IN",
-      url,
-      siteName: brandName,
-      title: `${title} | ${brandName}`,
-      description,
-      images: [ogImage],
-    },
+    openGraph,
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${brandName}`,
@@ -72,5 +89,14 @@ export function buildPageMetadata({
             "max-video-preview": -1,
           },
         },
+    ...(type === "article" && publishedTime
+      ? {
+          other: {
+            "article:published_time": publishedTime,
+            "article:modified_time": modifiedTime || publishedTime,
+            ...(section ? { "article:section": section } : {}),
+          },
+        }
+      : {}),
   };
 }

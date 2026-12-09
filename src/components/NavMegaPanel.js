@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 import NavContactMegaForm from "./NavContactMegaForm";
+import { founder } from "@/data/leadership";
 import { contactEmail } from "@/data/site";
 import {
   Sparkles,
@@ -22,7 +23,6 @@ import {
   ShoppingBag,
   GraduationCap,
   HeartPulse,
-  Briefcase,
   Server,
   Palette,
   BookOpen,
@@ -150,10 +150,11 @@ const menus = {
     title: "About us",
     line: "One team, from Noida to your product.",
     explore: "Explore all →",
+    founderFeature: true,
     items: [
-      { label: "Our story", desc: "How Webologyx Technologies builds", href: "/about-us", icon: BookOpen },
-      { label: "Leadership", desc: "The people guiding delivery", href: "/about-us", icon: Users },
-      { label: "Life at Webologyx Technologies", desc: "The Noida office and team", href: "/#team", icon: Building2 },
+      { label: "Our story", desc: "How Webologyx Technologies builds", href: "/about-us#our-story", icon: BookOpen },
+      { label: "Leadership", desc: `${founder.name}, Founder & CEO`, href: founder.href, icon: Users },
+      { label: "Blogs", desc: "Software, AI, and growth insights", href: "/blog", icon: BookOpen },
       { label: "Book a call", desc: "Talk through your roadmap", href: "/book-a-call", icon: Phone },
       { label: "Contact", desc: "Start a project with the team", href: "/contact-us", icon: Mail },
       { label: "Our work", desc: "Products we have already shipped", href: "/work", icon: Globe },
@@ -161,8 +162,71 @@ const menus = {
   },
 };
 
+function AboutFounderCard({ onClose }) {
+  return (
+    <aside className="nav-about-ceo" aria-label={`${founder.name}, ${founder.role}`}>
+      <p className="nav-about-ceo-label">Founder &amp; CEO</p>
+      <a href={founder.href} className="nav-about-ceo-link" onClick={onClose}>
+        <div className="nav-about-ceo-photo">
+          <Image
+            src={founder.photo}
+            alt={founder.photoAlt}
+            fill
+            sizes="200px"
+            className="nav-about-ceo-img"
+            priority
+          />
+        </div>
+        <div className="nav-about-ceo-meta">
+          <strong className="nav-about-ceo-name">{founder.name}</strong>
+          <span className="nav-about-ceo-role">{founder.role}</span>
+          <p className="nav-about-ceo-copy">
+            Started {founder.company} in {founder.startedYear} ·{" "}
+            {founder.yearsLeading} years leading product engineering.
+          </p>
+          <span className="nav-about-ceo-cta">
+            Meet leadership
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </span>
+        </div>
+      </a>
+    </aside>
+  );
+}
+
 function BentoMenu({ menu, onClose }) {
   const Icon = menu.icon;
+  const isAbout = Boolean(menu.founderFeature);
+
+  if (isAbout) {
+    return (
+      <div className="nav-bento nav-bento--about">
+        <a href={menu.href} className="nav-about-intro" onClick={onClose}>
+          <span className="nav-bento-spark" aria-hidden="true">
+            <Icon size={18} strokeWidth={2.2} />
+          </span>
+          <strong>{menu.title}</strong>
+          <p>{menu.line}</p>
+          <span className="nav-bento-explore">{menu.explore}</span>
+        </a>
+        <div className="nav-bento-grid nav-bento-grid--about">
+          {menu.items.map((item) => (
+            <a key={item.label} href={item.href} className="nav-bento-item" onClick={onClose}>
+              <span className="nav-bento-icon" aria-hidden="true">
+                <item.icon size={18} strokeWidth={2} />
+              </span>
+              <span>
+                <span className="nav-bento-label">{item.label}</span>
+                <span className="nav-bento-desc">{item.desc}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+        <AboutFounderCard onClose={onClose} />
+      </div>
+    );
+  }
+
   return (
     <div className="nav-bento">
       <a href={menu.href} className="nav-bento-feature" onClick={onClose}>
@@ -237,25 +301,26 @@ export default function NavMegaPanel({ type, onClose }) {
               <NavContactMegaForm fieldsOnly onNavigate={onClose} />
             </div>
 
-            <aside className="nav-mega-contact-cto-card" aria-label="Technology leadership">
-              <p className="nav-mega-contact-cto-label">Technology leadership</p>
+            <aside className="nav-mega-contact-cto-card" aria-label={`${founder.name}, ${founder.role}`}>
+              <p className="nav-mega-contact-cto-label">{founder.role}</p>
               <div className="nav-mega-contact-cto-frame">
                 <Image
-                  src="/images/team/office/team.jpg"
-                  alt="Chief Technology Officer at Webologyx Technologies"
+                  src={founder.photo}
+                  alt={founder.photoAlt}
                   fill
                   sizes="(max-width: 1024px) 28vw, 220px"
                   className="nav-mega-contact-cto-photo"
                   priority
                 />
                 <div className="nav-mega-contact-cto-shade" aria-hidden="true" />
-                <span className="nav-mega-contact-cto-badge">Chief Technology Officer</span>
+                <span className="nav-mega-contact-cto-badge">{founder.name}</span>
               </div>
               <p className="nav-mega-contact-cto-copy">
-                Partner with our CTO on architecture and delivery.
+                Founded Webologyx Technologies in {founder.startedYear} · {founder.yearsLeading} years
+                leading product engineering.
               </p>
-              <a href="/contact-us" className="nav-mega-contact-cto-cta" onClick={onClose}>
-                Book a strategy call
+              <a href={founder.href} className="nav-mega-contact-cto-cta" onClick={onClose}>
+                Meet the founder
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </aside>

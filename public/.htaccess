@@ -15,8 +15,13 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*?)/?$ https://www.webologyx.com/$1 [R=301,L]
 
   # Already on canonical host: strip trailing slash only.
+  # Keep /admin/ (Decap CMS) as a directory URL.
   RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{REQUEST_URI} !^/admin/?$ [NC]
   RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Decap CMS admin directory
+  RewriteRule ^admin$ /admin/ [R=301,L]
 
   # Legacy URLs -> current pages.
   RewriteRule ^about/?$ /about-us [R=301,L]
@@ -48,7 +53,7 @@ ErrorDocument 404 /404.html
   Header set Cross-Origin-Opener-Policy "same-origin-allow-popups"
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
   # Baseline CSP — allows self assets, Google Fonts, Tawk, and analytics beacons.
-  Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://embed.tawk.to https://cdn.jsdelivr.net https://va.vercel-scripts.com; connect-src 'self' https://embed.tawk.to https://*.tawk.to wss://*.tawk.to https://va.vercel-scripts.com; frame-src https://embed.tawk.to https://*.tawk.to;"
+  Header set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://embed.tawk.to https://cdn.jsdelivr.net https://unpkg.com https://va.vercel-scripts.com; connect-src 'self' https://embed.tawk.to https://*.tawk.to wss://*.tawk.to https://api.github.com https://github.com https://*.workers.dev https://va.vercel-scripts.com; frame-src https://embed.tawk.to https://*.tawk.to;"
 
   # Prefer long cache for hashed Next assets (override short host defaults).
   <IfModule mod_setenvif.c>

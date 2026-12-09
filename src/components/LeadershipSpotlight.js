@@ -1,25 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Cpu, Shield, Zap } from "lucide-react";
+import { ArrowUpRight, Building2, CalendarDays, Compass } from "lucide-react";
+import { founder } from "@/data/leadership";
 import "./leadership-spotlight.css";
 
-const highlights = [
-  { icon: Cpu, text: "Scalable architecture & modern stacks" },
-  { icon: Shield, text: "Secure, enterprise-grade delivery" },
-  { icon: Zap, text: "Fast execution from idea to production" },
-];
+const highlightIcons = [Building2, CalendarDays, Compass];
 
 export default function LeadershipSpotlight() {
   return (
-    <article className="leadership-spotlight" aria-labelledby="leadership-spotlight-title">
+    <article
+      id="leadership"
+      className="leadership-spotlight"
+      aria-labelledby="leadership-spotlight-title"
+    >
       <div className="leadership-spotlight-glow" aria-hidden="true" />
 
       <div className="leadership-spotlight-visual">
         <div className="leadership-spotlight-frame">
           <Image
-            src="/images/team/office/team.jpg"
-            alt="Chief Technology Officer at Webologyx Technologies"
+            src={founder.photo}
+            alt={founder.photoAlt}
             fill
             sizes="(max-width: 1024px) 100vw, 480px"
             className="leadership-spotlight-photo"
@@ -27,35 +28,36 @@ export default function LeadershipSpotlight() {
           />
           <div className="leadership-spotlight-photo-shade" aria-hidden="true" />
         </div>
-        <span className="leadership-spotlight-badge">Chief Technology Officer</span>
-        <span className="leadership-spotlight-tag">Webologyx Technologies</span>
+        <span className="leadership-spotlight-badge">{founder.role}</span>
+        <span className="leadership-spotlight-tag">{founder.company}</span>
       </div>
 
       <div className="leadership-spotlight-copy">
-        <span className="leadership-spotlight-eyebrow">Technology leadership</span>
+        <span className="leadership-spotlight-eyebrow">Founder &amp; CEO</span>
         <h3 id="leadership-spotlight-title" className="leadership-spotlight-title">
-          Engineering products that{" "}
-          <span className="leadership-spotlight-title-accent">scale with confidence</span>
+          {founder.name}{" "}
+          <span className="leadership-spotlight-title-accent">
+            — leading since {founder.startedYear}
+          </span>
         </h3>
-        <p className="leadership-spotlight-quote">
-          Our CTO leads product architecture, engineering standards, and delivery — ensuring every
-          web, mobile, and enterprise solution we ship is secure, performant, and built to grow
-          with your business.
-        </p>
+        <p className="leadership-spotlight-quote">{founder.quote}</p>
 
         <ul className="leadership-spotlight-list">
-          {highlights.map(({ icon: Icon, text }) => (
-            <li key={text}>
-              <span className="leadership-spotlight-list-icon" aria-hidden="true">
-                <Icon size={16} strokeWidth={2.25} />
-              </span>
-              {text}
-            </li>
-          ))}
+          {founder.highlights.map((text, index) => {
+            const Icon = highlightIcons[index] || Compass;
+            return (
+              <li key={text}>
+                <span className="leadership-spotlight-list-icon" aria-hidden="true">
+                  <Icon size={16} strokeWidth={2.25} />
+                </span>
+                {text}
+              </li>
+            );
+          })}
         </ul>
 
         <a href="/contact-us" className="leadership-spotlight-cta">
-          Talk to our technology team
+          Talk with our leadership team
           <ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </div>

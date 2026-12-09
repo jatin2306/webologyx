@@ -103,8 +103,14 @@ export default function RootLayout({ children }) {
         },
         image: `${siteUrl}/images/logo-wordmark.png`,
         description:
-          "Webologyx Technologies is a product engineering and IT services company for custom software, web development, mobile apps, UI/UX, SaaS, AI, and cloud. Also searched as Webologix, Webologics, Webology, and Webologex.",
+          "Webologyx Technologies is a product engineering and IT services company for custom software, web development, mobile apps, UI/UX, SaaS, AI, and cloud. Founded in 2015 by Neeraj Singh. Also searched as Webologix, Webologics, Webology, and Webologex.",
         slogan: "Product engineering for startups and enterprises.",
+        foundingDate: "2015",
+        founder: {
+          "@type": "Person",
+          name: "Neeraj Singh",
+          jobTitle: "Founder & CEO",
+        },
         email: contactEmail,
         telephone: "+91-9205210930",
         sameAs: socialLinks,
@@ -159,6 +165,7 @@ export default function RootLayout({ children }) {
           { "@type": "WebPage", name: "Home", url: `${siteUrl}/` },
           { "@type": "WebPage", name: "About us", url: `${siteUrl}/about-us` },
           { "@type": "WebPage", name: "Work", url: `${siteUrl}/work` },
+          { "@type": "WebPage", name: "Blogs", url: `${siteUrl}/blog` },
           { "@type": "WebPage", name: "Contact", url: `${siteUrl}/contact-us` },
           { "@type": "WebPage", name: "Book a call", url: `${siteUrl}/book-a-call` },
           ...homeSections.map((section) => ({

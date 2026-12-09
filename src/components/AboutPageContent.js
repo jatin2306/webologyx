@@ -4,6 +4,7 @@ import { Instrument_Serif } from "next/font/google";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import LeadershipSpotlight from "./LeadershipSpotlight";
 import { officePhotos } from "@/data/teamMembers";
+import { founder } from "@/data/leadership";
 import { allOffices, formatOfficeBlock } from "@/data/offices";
 import {
   aboutStats,
@@ -57,7 +58,19 @@ const aboutJsonLd = {
         name: brandName,
         alternateName: [brandShort, ...brandAlternateNames],
         url: `${siteUrl}/`,
+        foundingDate: String(founder.startedYear),
+        founder: { "@id": `${siteUrl}/about-us#founder` },
       },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/about-us#founder`,
+      name: founder.name,
+      jobTitle: founder.role,
+      image: `${siteUrl}${founder.photo}`,
+      worksFor: { "@id": `${siteUrl}/#organization` },
+      description: founder.shortBio,
+      url: `${siteUrl}${founder.href}`,
     },
     buildFaqPageJsonLd(aboutFaqs, `${siteUrl}/about-us`),
   ],
@@ -356,11 +369,12 @@ export default function AboutPageContent() {
           <header className="ap-head">
             <p className="ap-eyebrow">People</p>
             <h2 id="ap-people-title">
-              Leadership that still <em>touches the product</em>
+              Founded by Neeraj Singh — still <em>close to the work</em>
             </h2>
             <p className="ap-lead">
-              Strategy without delivery is theatre. Our technology leadership
-              stays close to architecture and the releases that reach users.
+              Since 2015, our Founder &amp; CEO has steered Webologyx
+              Technologies through 12+ years of product engineering — strategy
+              that still reaches architecture and the releases clients ship.
             </p>
           </header>
           <LeadershipSpotlight />

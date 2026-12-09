@@ -16,6 +16,7 @@ const navLinks = [
   { id: "industries", label: "Industries", href: "/work", mega: "industries" },
   { id: "hire", label: "Hire Developers", href: "/contact-us", mega: "hire" },
   { id: "portfolio", label: "Our Work", href: "/work", isRoute: true },
+  { id: "blog", label: "Blogs", href: "/blog", isRoute: true },
   { id: "about", label: "About Us", href: "/about-us", isRoute: true, mega: "about" },
 ];
 
@@ -93,6 +94,7 @@ export default function Navbar() {
   const linkActive = (link) => {
     if (link.isRoute) {
       if (link.href === "/work") return pathname === "/work" || pathname.startsWith("/work/");
+      if (link.href === "/blog") return pathname === "/blog" || pathname.startsWith("/blog/");
       return pathname === link.href;
     }
     const section = link.href.replace("/#", "").replace("#", "");

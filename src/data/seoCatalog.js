@@ -419,6 +419,9 @@ export function getDiscoveryTopics() {
     "Cloud computing",
     "DevOps",
     "Product engineering",
+    "Software development blog",
+    "AI automation",
+    "SEO for software companies",
   ]);
 }
 

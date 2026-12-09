@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Webologyx Technologies — Blog Admin</title>
+    <link rel="icon" href="/favicon.ico" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #fff;
+      }
+    </style>
+    <script>
+      window.CMS_MANUAL_INIT = true;
+    </script>
+  </head>
+  <body>
+    <div id="nc-root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+    <script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
+    <script>
+      (async function bootDecap() {
+        try {
+          const response = await fetch("./config.yml", { cache: "no-store" });
+          if (!response.ok) throw new Error("Could not load /admin/config.yml");
+          const config = jsyaml.load(await response.text());
+
+          const params = new URLSearchParams(window.location.search);
+          const host = window.location.hostname;
+          const useLocal =
+            params.get("local") === "1" ||
+            host === "localhost" ||
+            host === "127.0.0.1";
+          // Local files via `npm run cms` (decap-server). GitHub OAuth only
+          // sees commits on the remote — unpublished local Markdown stays empty there.
+          if (useLocal) {
+            config.local_backend = true;
+            config.backend = {
+              name: "git-gateway",
+              branch: (config.backend && config.backend.branch) || "main",
+            };
+          }
+
+          // Must live on the config object (not CMS.init root), or Decap
+          // also fetches config.yml and duplicates collections.
+          config.load_config_file = false;
+
+          CMS.init({ config: config });
+        } catch (error) {
+          document.body.innerHTML =
+            "<main style='font-family:system-ui;padding:2rem;max-width:40rem;color:#16325c'>" +
+            "<h1>Blog admin failed to load</h1><p>" +
+            String(error && error.message ? error.message : error) +
+            "</p></main>";
+        }
+      })();
+    </script>
+  </body>
+</html>

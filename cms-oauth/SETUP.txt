@@ -1,0 +1,34 @@
+Webologyx Decap CMS — GitHub OAuth setup (one-time)
+
+1) GitHub OAuth App
+   - GitHub → Settings → Developer settings → OAuth Apps → New
+   - Application name: Webologyx Blog CMS
+   - Homepage URL: https://www.webologyx.com
+   - Authorization callback URL:
+     https://webologyx-decap-oauth.jatingupta2306.workers.dev/callback
+
+2) Cloudflare Worker (done)
+   - Live at: https://webologyx-decap-oauth.jatingupta2306.workers.dev
+   - Still run secrets once:
+     npx wrangler secret put GITHUB_CLIENT_ID
+     npx wrangler secret put GITHUB_CLIENT_SECRET
+
+3) Point Decap at the worker
+   - public/admin/config.yml base_url is already set
+   - Commit and push (Deploy to Hostinger workflow publishes /admin)
+
+4) Use the admin
+   - Production: https://www.webologyx.com/admin/
+   - Login with GitHub (repo write access on jatin2306/webologyx)
+   - Create/edit blogs → Save → Publish (editorial workflow)
+   - Merge/publish to main → GitHub Action builds static HTML → Hostinger FTP
+
+5) Local editing (reads content/blog on disk)
+   - Terminal A: npm run cms
+   - Terminal B: npm run dev
+   - Open http://localhost:3000/admin/  (localhost auto-uses local_backend)
+   - GitHub login on /admin shows only what is already pushed to main
+   - To see posts on production admin, commit + push Markdown and images first
+
+Google indexing: published Markdown becomes static /blog/[slug] HTML at build time.
+Drafts (draft: true or unpublished editorial PRs) stay out of the public site and sitemap.

@@ -2,6 +2,7 @@
 
 .leadership-spotlight {
   position: relative;
+  scroll-margin-top: 6rem;
   display: grid;
   grid-template-columns: 1fr;
   gap: clamp(1.5rem, 3vw, 2.5rem);

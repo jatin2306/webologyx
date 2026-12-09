@@ -36,6 +36,7 @@ const companyLinks = [
   { label: "About us", href: "/about-us" },
   { label: "How we work", href: "/how-we-work" },
   { label: "Our work", href: "/work" },
+  { label: "Blogs", href: "/blog" },
   { label: "Clients", href: "/clients" },
   { label: "FAQ", href: "/faq" },
   { label: "Book a call", href: "/book-a-call" },

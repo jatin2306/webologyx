@@ -1,0 +1,160 @@
+# Decap CMS — Webologyx Technologies blogs
+# Publishing commits Markdown to GitHub. Push/merge to main runs Deploy to Hostinger.
+
+backend:
+  name: github
+  repo: jatin2306/webologyx
+  branch: main
+  base_url: https://webologyx-decap-oauth.jatingupta2306.workers.dev
+  auth_endpoint: auth
+  # Local writing without OAuth: run `npm run cms` alongside `npm run dev`, then open /admin/
+
+# Uncomment for local-only editing (requires `npm run cms`):
+# local_backend: true
+
+publish_mode: editorial_workflow
+
+media_folder: public/images/blog
+public_folder: /images/blog
+
+site_url: https://www.webologyx.com
+display_url: https://www.webologyx.com/blog
+logo_url: /images/logo-wordmark.png
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: blogs
+    label: Blogs
+    label_singular: Blog
+    folder: content/blog
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    summary: "{{title}} — {{date}}"
+    sortable_fields: ["date", "title", "category", "featured"]
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: true
+      - label: Featured
+        field: featured
+        pattern: true
+      - label: AI
+        field: category
+        pattern: ai
+      - label: Web
+        field: category
+        pattern: web
+      - label: Mobile
+        field: category
+        pattern: mobile
+      - label: SEO
+        field: category
+        pattern: seo
+    fields:
+      - { label: Title, name: title, widget: string }
+      - {
+          label: Slug,
+          name: slug,
+          widget: string,
+          hint: "URL path under /blog/ — use lowercase-hyphen-words",
+        }
+      - {
+          label: Publish date,
+          name: date,
+          widget: datetime,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+          format: YYYY-MM-DD,
+        }
+      - {
+          label: Updated date,
+          name: updated,
+          widget: datetime,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+          format: YYYY-MM-DD,
+          required: false,
+        }
+      - { label: Excerpt, name: excerpt, widget: text }
+      - {
+          label: Body,
+          name: body,
+          widget: markdown,
+          hint: "Full article. This HTML is statically rendered for Google.",
+        }
+      - {
+          label: Featured image,
+          name: featured_image,
+          widget: image,
+          required: false,
+          allow_multiple: false,
+        }
+      - {
+          label: Category,
+          name: category,
+          widget: select,
+          options:
+            [
+              { label: "AI and automation", value: ai },
+              { label: "Web", value: web },
+              { label: "Mobile", value: mobile },
+              { label: "SEO", value: seo },
+            ],
+        }
+      - { label: Tags, name: tags, widget: list, allow_add: true, required: false }
+      - {
+          label: Author,
+          name: author,
+          widget: string,
+          default: Webologyx Technologies,
+        }
+      - {
+          label: Featured on listing,
+          name: featured,
+          widget: boolean,
+          default: false,
+        }
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          default: true,
+          hint: "Drafts are excluded from the public site and sitemap until unpublished draft is false and the editorial workflow publishes to main.",
+        }
+      - {
+          label: Cover theme,
+          name: cover,
+          widget: select,
+          required: false,
+          options: [blue, navy, violet, teal, green, amber],
+          default: blue,
+        }
+      - {
+          label: Cover icon,
+          name: cover_icon,
+          widget: select,
+          required: false,
+          options: [chat, bars, phone, search, grid, spark],
+          default: chat,
+        }
+      - { label: SEO title, name: seo_title, widget: string, required: false }
+      - {
+          label: SEO description,
+          name: seo_description,
+          widget: text,
+          required: false,
+        }
+      - {
+          label: SEO keywords,
+          name: seo_keywords,
+          widget: list,
+          allow_add: true,
+          required: false,
+        }

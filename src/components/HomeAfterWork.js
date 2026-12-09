@@ -25,7 +25,7 @@ const wxSerif = Instrument_Serif({
 
 const aboutStats = [
   { value: "80+", label: "Projects delivered" },
-  { value: "15+", label: "Years of experience" },
+  { value: "12+", label: "Years since founding" },
   { value: "150+", label: "Specialists" },
 ];
 

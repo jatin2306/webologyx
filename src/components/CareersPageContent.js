@@ -1,21 +1,17 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Instrument_Serif } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
 import {
-  careerRoles,
   careersBenefits,
   careersFaqs,
   careersHero,
   careersHiringEmail,
   careersWhy,
 } from "@/data/careersPage";
-import { buildFaqPageJsonLd } from "@/data/seoCatalog";
-import {
-  brandName,
-  buildOrganizationSchema,
-  organizationRef,
-  siteUrl,
-} from "@/data/site";
+import { brandName } from "@/data/site";
 import "./careers-page.css";
 
 const wxSerif = Instrument_Serif({
@@ -26,97 +22,23 @@ const wxSerif = Instrument_Serif({
   display: "swap",
 });
 
-const careersUrl = `${siteUrl}/careers`;
-const datePosted = "2026-12-10";
+const departmentFilters = [
+  { id: "all", label: "All roles" },
+  { id: "engineering", label: "Engineering" },
+  { id: "growth", label: "Growth" },
+  { id: "sales", label: "Sales" },
+];
 
-function buildJobPostingJsonLd(role) {
-  const description = [
-    role.summary,
-    "",
-    "Responsibilities:",
-    ...role.responsibilities.map((item) => `• ${item}`),
-    "",
-    "Requirements:",
-    ...role.requirements.map((item) => `• ${item}`),
-  ].join("\n");
+export default function CareersPageContent({ jobs = [] }) {
+  const [department, setDepartment] = useState("all");
 
-  return {
-    "@type": "JobPosting",
-    "@id": `${careersUrl}#${role.id}`,
-    title: role.title,
-    description,
-    datePosted,
-    validThrough: "2027-06-10",
-    employmentType: role.type,
-    hiringOrganization: buildOrganizationSchema(),
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Noida",
-        addressRegion: "Uttar Pradesh",
-        addressCountry: "IN",
-      },
-    },
-    applicantLocationRequirements: {
-      "@type": "Country",
-      name: "IN",
-    },
-    jobLocationType: "TELECOMMUTE",
-    url: `${careersUrl}#${role.id}`,
-    directApply: false,
-    identifier: {
-      "@type": "PropertyValue",
-      name: brandName,
-      value: role.id,
-    },
-  };
-}
+  const filtered = useMemo(() => {
+    if (department === "all") return jobs;
+    return jobs.filter((job) => job.department === department);
+  }, [jobs, department]);
 
-const careersJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage",
-      "@id": `${careersUrl}#page`,
-      url: careersUrl,
-      name: `Careers | ${brandName}`,
-      description: careersHero.lead,
-      isPartOf: { "@id": `${siteUrl}/#website` },
-      about: organizationRef(),
-      mainEntity: { "@id": `${careersUrl}#roles` },
-    },
-    {
-      "@type": "ItemList",
-      "@id": `${careersUrl}#roles`,
-      name: `Open roles at ${brandName}`,
-      numberOfItems: careerRoles.length,
-      itemListElement: careerRoles.map((role, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        url: `${careersUrl}#${role.id}`,
-        name: role.title,
-        item: { "@id": `${careersUrl}#${role.id}` },
-      })),
-    },
-    ...careerRoles.map(buildJobPostingJsonLd),
-    buildFaqPageJsonLd(careersFaqs, careersUrl),
-  ],
-};
-
-function applyHref(roleTitle) {
-  const subject = encodeURIComponent(`${roleTitle} application — ${brandName}`);
-  return `mailto:${careersHiringEmail}?subject=${subject}`;
-}
-
-export default function CareersPageContent() {
   return (
     <div className={`careers-page ${wxSerif.variable}`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(careersJsonLd) }}
-      />
-
       <header className="careers-hero">
         <div className="careers-wrap">
           <p className="careers-eyebrow">{careersHero.eyebrow}</p>
@@ -136,10 +58,7 @@ export default function CareersPageContent() {
         </div>
       </header>
 
-      <section
-        className="careers-section"
-        aria-labelledby="careers-why-title"
-      >
+      <section className="careers-section" aria-labelledby="careers-why-title">
         <div className="careers-wrap">
           <h2 id="careers-why-title">Why Webologyx Technologies</h2>
           <p className="careers-section-lead">
@@ -164,7 +83,7 @@ export default function CareersPageContent() {
         <div className="careers-wrap">
           <h2 id="careers-benefits-title">What you can expect</h2>
           <p className="careers-section-lead">
-            Practical support for engineers who want to grow while shipping.
+            Practical support for people who want to grow while shipping.
           </p>
           <ul className="careers-benefits">
             {careersBenefits.map((item) => (
@@ -182,70 +101,71 @@ export default function CareersPageContent() {
         <div className="careers-wrap">
           <h2 id="careers-roles-title">Open roles</h2>
           <p className="careers-section-lead">
-            Full-time openings with Webologyx Technologies. Do not see a perfect
-            match? Send an open application anyway.
+            Full-time openings with Webologyx Technologies. Pick a role for the
+            full description and how to apply.
           </p>
 
-          <div className="careers-roles">
-            {careerRoles.map((role) => (
-              <article
-                key={role.id}
-                id={role.id}
-                className="careers-role"
-              >
-                <div className="careers-role-top">
-                  <div>
-                    <h3>{role.title}</h3>
-                    <p className="careers-role-meta">
-                      {role.team} · {role.typeLabel} · {role.experience} ·{" "}
-                      {role.location}
-                    </p>
-                  </div>
-                  <a
-                    href={applyHref(role.title)}
-                    className="careers-btn careers-btn-primary"
-                  >
-                    Apply
-                    <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
-                  </a>
-                </div>
-                <p className="careers-role-summary">{role.summary}</p>
-                <div className="careers-role-cols">
-                  <div>
-                    <h4>You will</h4>
-                    <ul>
-                      {role.responsibilities.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4>You bring</h4>
-                    <ul>
-                      {role.requirements.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-                <div className="careers-role-apply">
-                  <a
-                    href={applyHref(role.title)}
-                    className="careers-btn careers-btn-primary"
-                  >
-                    Email your application
-                    <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
-                  </a>
-                  <Link
-                    href="/contact-us"
-                    className="careers-btn careers-btn-secondary"
-                  >
-                    Contact the team
-                  </Link>
-                </div>
-              </article>
-            ))}
+          <div
+            className="careers-filters"
+            role="tablist"
+            aria-label="Filter by department"
+          >
+            {departmentFilters.map((item) => {
+              const active = department === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={active ? "is-active" : undefined}
+                  onClick={() => setDepartment(item.id)}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
+
+          {filtered.length === 0 ? (
+            <p className="careers-empty">No open roles in this department right now.</p>
+          ) : (
+            <ul className="careers-job-list">
+              {filtered.map((job) => (
+                <li key={job.slug}>
+                  <Link
+                    href={`/careers/${job.slug}`}
+                    className="careers-job-link"
+                  >
+                    <div>
+                      <h3 className="careers-job-title">{job.title}</h3>
+                      <p className="careers-job-meta">
+                        {job.team} · {job.typeLabel}
+                        {job.experience ? ` · ${job.experience}` : ""} ·{" "}
+                        {job.location}
+                      </p>
+                      {job.excerpt ? (
+                        <p className="careers-job-excerpt">{job.excerpt}</p>
+                      ) : null}
+                    </div>
+                    <div className="careers-job-aside">
+                      <span className="careers-job-badge">
+                        {job.departmentLabel}
+                      </span>
+                      <span className="careers-job-cta">
+                        View role
+                        <ArrowUpRight
+                          size={15}
+                          strokeWidth={2.2}
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
 
@@ -270,8 +190,8 @@ export default function CareersPageContent() {
         <aside className="careers-cta" aria-labelledby="careers-cta-title">
           <h2 id="careers-cta-title">Do not see your role?</h2>
           <p>
-            Tell us what you build and what you want next. Webologyx Technologies
-            reviews open applications for strong engineers year-round.
+            Tell us what you build and what you want next. {brandName} reviews
+            open applications year-round.
           </p>
           <div className="careers-cta-actions">
             <a
@@ -280,7 +200,7 @@ export default function CareersPageContent() {
               )}`}
               className="careers-btn careers-btn-primary"
             >
-              Send your resume to {careersHiringEmail}
+              Email {careersHiringEmail}
               <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
             </a>
             <Link href="/about-us" className="careers-btn careers-btn-secondary">

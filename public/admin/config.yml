@@ -1,4 +1,4 @@
-# Decap CMS — Webologyx Technologies blogs
+# Decap CMS — Webologyx Technologies blogs + careers jobs
 # Publishing commits Markdown to GitHub. Push/merge to main runs Deploy to Hostinger.
 
 backend:
@@ -18,7 +18,7 @@ media_folder: public/images/blog
 public_folder: /images/blog
 
 site_url: https://www.webologyx.com
-display_url: https://www.webologyx.com/blog
+display_url: https://www.webologyx.com/careers
 logo_url: /images/logo-wordmark.png
 
 slug:
@@ -143,6 +143,160 @@ collections:
           required: false,
           options: [chat, bars, phone, search, grid, spark],
           default: chat,
+        }
+      - { label: SEO title, name: seo_title, widget: string, required: false }
+      - {
+          label: SEO description,
+          name: seo_description,
+          widget: text,
+          required: false,
+        }
+      - {
+          label: SEO keywords,
+          name: seo_keywords,
+          widget: list,
+          allow_add: true,
+          required: false,
+        }
+
+  - name: jobs
+    label: Jobs
+    label_singular: Job
+    folder: content/jobs
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    summary: "{{title}} — {{department}} · {{experience}}"
+    sortable_fields: ["date", "title", "department", "featured"]
+    view_filters:
+      - label: Drafts
+        field: draft
+        pattern: true
+      - label: Featured
+        field: featured
+        pattern: true
+      - label: Engineering
+        field: department
+        pattern: engineering
+      - label: Growth
+        field: department
+        pattern: growth
+      - label: Sales
+        field: department
+        pattern: sales
+    fields:
+      - { label: Title, name: title, widget: string }
+      - {
+          label: Slug,
+          name: slug,
+          widget: string,
+          hint: "URL under /careers/ — lowercase-hyphen-words",
+        }
+      - {
+          label: Posted date,
+          name: date,
+          widget: datetime,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+          format: YYYY-MM-DD,
+        }
+      - {
+          label: Updated date,
+          name: updated,
+          widget: datetime,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+          format: YYYY-MM-DD,
+          required: false,
+        }
+      - {
+          label: Valid through,
+          name: valid_through,
+          widget: datetime,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+          format: YYYY-MM-DD,
+          required: false,
+          hint: "Optional end date for JobPosting schema",
+        }
+      - {
+          label: Short summary,
+          name: excerpt,
+          widget: text,
+          hint: "Shown on the careers list and in SEO description fallback",
+        }
+      - {
+          label: Full job description,
+          name: body,
+          widget: markdown,
+          hint: "Use headings like About the role / You will / You bring / How to apply",
+        }
+      - {
+          label: Department,
+          name: department,
+          widget: select,
+          options:
+            [
+              { label: Engineering, value: engineering },
+              { label: Growth, value: growth },
+              { label: Sales, value: sales },
+              { label: Design, value: design },
+              { label: Operations, value: operations },
+            ],
+        }
+      - {
+          label: Team label,
+          name: team,
+          widget: string,
+          required: false,
+          hint: "e.g. Product engineering, Growth, Sales",
+        }
+      - {
+          label: Location,
+          name: location,
+          widget: string,
+          default: "Noida (hybrid) · Remote-friendly India",
+        }
+      - {
+          label: Employment type,
+          name: employment_type,
+          widget: select,
+          options:
+            [
+              { label: Full-time, value: FULL_TIME },
+              { label: Part-time, value: PART_TIME },
+              { label: Contract, value: CONTRACTOR },
+              { label: Internship, value: INTERN },
+            ],
+          default: FULL_TIME,
+        }
+      - {
+          label: Experience,
+          name: experience,
+          widget: string,
+          hint: "e.g. 2–5 years",
+        }
+      - {
+          label: Apply email,
+          name: apply_email,
+          widget: string,
+          default: hr@webologyx.com,
+          required: false,
+        }
+      - {
+          label: Featured on listing,
+          name: featured,
+          widget: boolean,
+          default: false,
+        }
+      - {
+          label: Draft,
+          name: draft,
+          widget: boolean,
+          default: true,
+          hint: "Drafts stay off the public site and sitemap until draft is false and published to main.",
         }
       - { label: SEO title, name: seo_title, widget: string, required: false }
       - {

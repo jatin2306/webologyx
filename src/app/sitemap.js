@@ -2,12 +2,14 @@ import { getCaseStudySlugs } from "@/data/caseStudies";
 import { getHomeSectionSlugs } from "@/data/homeSections";
 import { portfolioFilters, portfolioServiceFilters } from "@/data/portfolioFilterConfig";
 import { getBlogPosts, getBlogSlugs } from "@/lib/blog";
+import { getJobSlugs, getJobs } from "@/lib/jobs";
 import { siteUrl } from "@/data/site";
 
 export const dynamic = "force-static";
 
 const defaultLastModified = new Date("2026-12-09");
 const blogPosts = getBlogPosts();
+const careerJobs = getJobs();
 
 const blogDateBySlug = Object.fromEntries(
   blogPosts.map((post) => [
@@ -16,10 +18,23 @@ const blogDateBySlug = Object.fromEntries(
   ])
 );
 
+const jobDateBySlug = Object.fromEntries(
+  careerJobs.map((job) => [
+    job.slug,
+    new Date(job.dateModified || job.date || defaultLastModified),
+  ])
+);
+
 const routes = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/about-us", priority: 0.8, changeFrequency: "monthly" },
   { path: "/careers", priority: 0.75, changeFrequency: "weekly" },
+  ...getJobSlugs().map((slug) => ({
+    path: `/careers/${slug}`,
+    priority: 0.7,
+    changeFrequency: "weekly",
+    lastModified: jobDateBySlug[slug] || defaultLastModified,
+  })),
   { path: "/work", priority: 0.8, changeFrequency: "weekly" },
   {
     path: "/blog",

@@ -3,7 +3,11 @@ import CaseStudyPage from "@/components/CaseStudyPage";
 import { getCaseStudy, getCaseStudySlugs } from "@/data/caseStudies";
 import { portfolioProjects } from "@/data/portfolioProjects";
 import { mergePageKeywords } from "@/data/seoCatalog";
-import { brandName } from "@/data/site";
+import {
+  brandName,
+  buildOrganizationSchema,
+  siteUrl,
+} from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -55,25 +59,22 @@ export default async function CaseStudyRoute({ params }) {
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
+  const pageUrl = `${siteUrl}/work/case/${study.slug}`;
+  const org = buildOrganizationSchema();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: `${study.title} Case Study`,
     description: study.lead,
-    image: study.image || undefined,
-    author: {
-      "@type": "Organization",
-      name: brandName,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: brandName,
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.webologyx.com/images/logo-wordmark.png",
-      },
-    },
-    mainEntityOfPage: `https://www.webologyx.com/work/case/${study.slug}`,
+    image: study.image
+      ? study.image.startsWith("http")
+        ? study.image
+        : `${siteUrl}${study.image}`
+      : undefined,
+    author: org,
+    publisher: org,
+    mainEntityOfPage: pageUrl,
+    url: pageUrl,
   };
 
   return (

@@ -1,13 +1,17 @@
 import Link from "next/link";
 import {
-  FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
   FaWhatsapp,
 } from "react-icons/fa";
 import BrandLockup from "./BrandLockup";
 import CookieSettingsButton from "./CookieSettingsButton";
-import { contactEmail } from "@/data/site";
+import {
+  contactEmail,
+  instagramUrl,
+  linkedInUrl,
+  whatsAppUrl,
+} from "@/data/site";
 import "./footer.css";
 
 const serviceLinks = [
@@ -37,6 +41,7 @@ const companyLinks = [
   { label: "How we work", href: "/how-we-work" },
   { label: "Our work", href: "/work" },
   { label: "Blogs", href: "/blog" },
+  { label: "Careers", href: "/careers" },
   { label: "Clients", href: "/clients" },
   { label: "FAQ", href: "/faq" },
   { label: "Book a call", href: "/book-a-call" },
@@ -44,26 +49,9 @@ const companyLinks = [
 ];
 
 const socialLinks = [
-  {
-    href: "https://www.linkedin.com/company/webologyx",
-    icon: FaLinkedinIn,
-    label: "LinkedIn",
-  },
-  {
-    href: "https://www.instagram.com/webologyx/",
-    icon: FaInstagram,
-    label: "Instagram",
-  },
-  {
-    href: "https://facebook.com",
-    icon: FaFacebookF,
-    label: "Facebook",
-  },
-  {
-    href: "https://wa.me/919205210930",
-    icon: FaWhatsapp,
-    label: "WhatsApp",
-  },
+  { href: linkedInUrl, icon: FaLinkedinIn, label: "LinkedIn" },
+  { href: instagramUrl, icon: FaInstagram, label: "Instagram" },
+  { href: whatsAppUrl, icon: FaWhatsapp, label: "WhatsApp" },
 ];
 
 export default function Footer() {

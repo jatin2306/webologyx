@@ -1,7 +1,14 @@
 import { blogCategories } from "@/data/blogPosts";
 import { blogFaqs } from "@/data/blogFaqs";
 import { getBlogPosts } from "@/lib/blog";
-import { brandAlternateNames, brandName, brandShort, siteUrl } from "@/data/site";
+import {
+  brandAlternateNames,
+  brandName,
+  brandShort,
+  buildOrganizationSchema,
+  organizationRef,
+  siteUrl,
+} from "@/data/site";
 
 export { blogFaqs };
 
@@ -80,10 +87,8 @@ export function buildBlogIndexJsonLd(posts = getBlogPosts()) {
         description: `Practical articles from ${brandName} on software, AI, mobile, SEO, and product growth.`,
         inLanguage: "en-IN",
         isPartOf: { "@id": `${siteUrl}/#website` },
-        about: {
-          "@id": `${siteUrl}/#organization`,
-        },
-        publisher: { "@id": `${siteUrl}/#organization` },
+        about: organizationRef(),
+        publisher: organizationRef(),
         mainEntity: { "@id": `${blogIndexUrl}#post-list` },
         blogPost: posts.map((post) => ({
           "@type": "BlogPosting",
@@ -164,18 +169,7 @@ export function buildBlogArticleJsonLd(post) {
           "@type": "Person",
           name: post.author || brandName,
         },
-        publisher: {
-          "@type": "Organization",
-          "@id": `${siteUrl}/#organization`,
-          name: brandName,
-          url: `${siteUrl}/`,
-          logo: {
-            "@type": "ImageObject",
-            url: `${siteUrl}/images/logo-wordmark.png`,
-            width: 560,
-            height: 96,
-          },
-        },
+        publisher: buildOrganizationSchema(),
         image: {
           "@type": "ImageObject",
           url: imageUrl,
@@ -189,7 +183,7 @@ export function buildBlogArticleJsonLd(post) {
         about: [
           { "@type": "Thing", name: post.categoryLabel },
           { "@type": "Thing", name: "Software development" },
-          { "@type": "Organization", name: brandName },
+          organizationRef(),
         ],
       },
       buildBlogBreadcrumbJsonLd([

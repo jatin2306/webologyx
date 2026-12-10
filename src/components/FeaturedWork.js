@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Instrument_Serif } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
 import { portfolioProjects } from "@/data/portfolioProjects";
-import { siteUrl } from "@/data/site";
+import { buildOrganizationSchema, siteUrl } from "@/data/site";
 import "./featured-work.css";
 
 const wxSerif = Instrument_Serif({
@@ -178,10 +178,7 @@ export default function FeaturedWork() {
         name: project.name,
         description: project.description,
         url: `${siteUrl}${project.href}`,
-        creator: {
-          "@type": "Organization",
-          name: "Webologyx Technologies",
-        },
+        creator: buildOrganizationSchema(),
         about: project.category || undefined,
         keywords: [project.name, project.category, ...(project.tags || [])]
           .filter(Boolean)

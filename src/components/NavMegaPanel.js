@@ -26,6 +26,7 @@ import {
   Server,
   Palette,
   BookOpen,
+  Briefcase,
   Phone,
   Mail,
 } from "lucide-react";
@@ -154,6 +155,7 @@ const menus = {
     items: [
       { label: "Our story", desc: "How Webologyx Technologies builds", href: "/about-us#our-story", icon: BookOpen },
       { label: "Leadership", desc: `${founder.name}, Founder & CEO`, href: founder.href, icon: Users },
+      { label: "Careers", desc: "Open engineering roles in Noida", href: "/careers", icon: Briefcase },
       { label: "Blogs", desc: "Software, AI, and growth insights", href: "/blog", icon: BookOpen },
       { label: "Book a call", desc: "Talk through your roadmap", href: "/book-a-call", icon: Phone },
       { label: "Contact", desc: "Start a project with the team", href: "/contact-us", icon: Mail },

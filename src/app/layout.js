@@ -19,6 +19,9 @@ import {
   brandName,
   brandShort,
   contactEmail,
+  organizationId,
+  organizationLogo,
+  organizationRef,
   siteUrl,
   socialLinks,
 } from "@/data/site";
@@ -91,17 +94,12 @@ export default function RootLayout({ children }) {
     "@graph": [
       {
         "@type": ["Organization", "ProfessionalService"],
-        "@id": `${siteUrl}/#organization`,
+        "@id": organizationId,
         name: brandName,
         alternateName: [brandShort, ...brandAlternateNames],
         url: `${siteUrl}/`,
-        logo: {
-          "@type": "ImageObject",
-          url: `${siteUrl}/images/logo-wordmark.png`,
-          width: 560,
-          height: 96,
-        },
-        image: `${siteUrl}/images/logo-wordmark.png`,
+        logo: organizationLogo,
+        image: organizationLogo.url,
         description:
           "Webologyx Technologies is a product engineering and IT services company for custom software, web development, mobile apps, UI/UX, SaaS, AI, and cloud. Founded in 2015 by Neeraj Singh. Also searched as Webologix, Webologics, Webology, and Webologex.",
         slogan: "Product engineering for startups and enterprises.",
@@ -159,11 +157,12 @@ export default function RootLayout({ children }) {
         name: brandName,
         alternateName: [brandShort, ...brandAlternateNames],
         url: siteUrl,
-        publisher: { "@id": `${siteUrl}/#organization` },
+        publisher: organizationRef(),
         inLanguage: "en-IN",
         hasPart: [
           { "@type": "WebPage", name: "Home", url: `${siteUrl}/` },
           { "@type": "WebPage", name: "About us", url: `${siteUrl}/about-us` },
+          { "@type": "WebPage", name: "Careers", url: `${siteUrl}/careers` },
           { "@type": "WebPage", name: "Work", url: `${siteUrl}/work` },
           { "@type": "WebPage", name: "Blogs", url: `${siteUrl}/blog` },
           { "@type": "WebPage", name: "Contact", url: `${siteUrl}/contact-us` },

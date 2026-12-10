@@ -32,7 +32,37 @@ export const brandAlternateNames = [
   "Webologics India",
 ];
 
-export const socialLinks = [
-  "https://www.linkedin.com/company/webologyx",
-  "https://www.instagram.com/webologyx/",
-];
+/** Official social profiles (Organization sameAs / SEO). No Facebook. */
+export const linkedInUrl = "https://www.linkedin.com/company/webologyx";
+export const instagramUrl = "https://www.instagram.com/webologyx/";
+export const whatsAppUrl = "https://wa.me/919205210930";
+
+/** Schema.org sameAs — public brand profiles only. */
+export const socialLinks = [linkedInUrl, instagramUrl];
+
+export const organizationId = `${siteUrl}/#organization`;
+
+export const organizationLogo = {
+  "@type": "ImageObject",
+  url: `${siteUrl}/images/logo-wordmark.png`,
+  width: 560,
+  height: 96,
+};
+
+/** Compact Organization node for publishers / creators (includes sameAs). */
+export function buildOrganizationSchema(extra = {}) {
+  return {
+    "@type": "Organization",
+    "@id": organizationId,
+    name: brandName,
+    url: `${siteUrl}/`,
+    logo: organizationLogo,
+    sameAs: socialLinks,
+    ...extra,
+  };
+}
+
+/** Prefer referencing the root Organization graph node. */
+export function organizationRef() {
+  return { "@id": organizationId };
+}

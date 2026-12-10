@@ -21,7 +21,14 @@ import {
   aboutFaqs,
 } from "@/data/aboutPage";
 import { buildFaqPageJsonLd } from "@/data/seoCatalog";
-import { brandAlternateNames, brandName, brandShort, siteUrl } from "@/data/site";
+import {
+  brandAlternateNames,
+  brandName,
+  brandShort,
+  buildOrganizationSchema,
+  organizationRef,
+  siteUrl,
+} from "@/data/site";
 import "./about-page.css";
 
 const wxSerif = Instrument_Serif({
@@ -53,14 +60,11 @@ const aboutJsonLd = {
       name: `About ${brandName}`,
       description: aboutStory.lead,
       url: `${siteUrl}/about-us`,
-      mainEntity: {
-        "@type": "Organization",
-        name: brandName,
+      mainEntity: buildOrganizationSchema({
         alternateName: [brandShort, ...brandAlternateNames],
-        url: `${siteUrl}/`,
         foundingDate: String(founder.startedYear),
         founder: { "@id": `${siteUrl}/about-us#founder` },
-      },
+      }),
     },
     {
       "@type": "Person",
@@ -68,7 +72,7 @@ const aboutJsonLd = {
       name: founder.name,
       jobTitle: founder.role,
       image: `${siteUrl}${founder.photo}`,
-      worksFor: { "@id": `${siteUrl}/#organization` },
+      worksFor: organizationRef(),
       description: founder.shortBio,
       url: `${siteUrl}${founder.href}`,
     },

@@ -19,6 +19,7 @@ const blogDateBySlug = Object.fromEntries(
 const routes = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/about-us", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/careers", priority: 0.75, changeFrequency: "weekly" },
   { path: "/work", priority: 0.8, changeFrequency: "weekly" },
   {
     path: "/blog",

@@ -3,7 +3,13 @@ import {
   getPortfolioFaqs,
   getPortfolioMetaKeywords,
 } from "@/data/portfolioSeo";
-import { brandAlternateNames, brandName, brandShort, siteUrl } from "@/data/site";
+import {
+  brandAlternateNames,
+  brandName,
+  brandShort,
+  organizationRef,
+  siteUrl,
+} from "@/data/site";
 
 /** Deduplicate while preserving order. */
 export function uniqueKeywords(list = []) {
@@ -447,7 +453,7 @@ export function buildOfferCatalogJsonLd() {
             "@type": "Service",
             name: service.name,
             description: service.description,
-            provider: { "@id": `${siteUrl}/#organization` },
+            provider: organizationRef(),
             areaServed: ["IN", "US", "GB", "Worldwide"],
             serviceType: service.name,
             url: service.url,
